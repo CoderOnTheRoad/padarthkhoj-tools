@@ -37,7 +37,7 @@ export const PROTOCOLS = [
   },
   {
     id: 'phonon', name: 'Vibrational Energy',
-    desc: 'Phonon dispersion and density of states via density functional perturbation theory.',
+    desc: 'Prepare single-q vibrational inputs (Γ by default); full phonon sampling requires external configuration.',
     tag: 'ph.x — DFPT', color: '#ec4899',
   },
 ];
