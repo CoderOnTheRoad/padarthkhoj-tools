@@ -216,7 +216,7 @@ export function generateQEInput(protocol, cifData, params = {}) {
     out += `! DOS workflow — step 2/3: run this file with pw.x after a successful SCF step.\n`;
   } else if (protocol === 'bands-scf') {
     out += `! Bands workflow — step 1/3: converge the charge density with pw.x.\n`;
-  } else if (protocol === 'bands-nscf') {
+  } else if (protocol === 'bands-nscf' || protocol === 'band') {
     out += `! Bands workflow — step 2/3: run the non-self-consistent band path with pw.x.\n`;
     out += `! User-selected band path: independently verify symmetry, reciprocal basis and segment coverage. The application does not run SeeK-path or standardize the cell.\n`;
   } else if (protocol === 'charge-scf') {
@@ -357,7 +357,7 @@ export function generateQEInput(protocol, cifData, params = {}) {
   }
 
   // ── K_POINTS ──────────────────────────────────────────────────────────────────
-  if (protocol === 'bands-nscf') {
+  if (protocol === 'bands-nscf' || protocol === 'band') {
     const error = bandTemplateCellError(cifData, params);
     if (error) throw new Error(error);
     out += buildBandKPoints(params.kPath).text + '\n';
@@ -395,10 +395,6 @@ export function generateQEInput(protocol, cifData, params = {}) {
   out += `\n`;
 
   // ── Protocol-specific comments ───────────────────────────────────────────────
-  if (protocol === 'band') {
-    out += `\n! ─── Band structure k-path (edit as needed) ───\n`;
-    out += `! K_POINTS crystal_b\n! 5\n!  0.0 0.0 0.0  40  ! Gamma\n!  0.5 0.0 0.5  40  ! X\n!  0.5 0.5 0.5  40  ! L\n!  0.0 0.0 0.0  1   ! Gamma\n`;
-  }
   if (protocol === 'phonon') {
     out += `\n! ─── After SCF: run ph.x ───\n`;
     out += `! &inputph\n!   tr2_ph = 1.0e-14, prefix='pwscf', outdir='./tmp',\n!   epsil = .true., ldisp = .true.,\n!   nq1=4, nq2=4, nq3=4, fildyn='dyn',\n! /\n`;

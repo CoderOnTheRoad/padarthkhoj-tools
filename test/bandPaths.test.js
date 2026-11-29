@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
 import {bandPathError,bandTemplateCellError,buildBandKPoints,getSuggestedBandPath} from '../src/lib/bandPaths.js';
-import {generateBandsWorkflow} from '../src/lib/qeGenerator.js';
+import {generateBandsWorkflow,generateQEInput} from '../src/lib/qeGenerator.js';
 const references=JSON.parse(await readFile(new URL('./fixtures/band-path-reference.json',import.meta.url),'utf8'));
 const canonical=label=>label==='G'?'GAMMA':label;
 for(const reference of references.cases) test(`${reference.id} vertices, branches and emitted samples match external SeeK-path fixture`,()=>{
@@ -46,4 +46,11 @@ test('free-cell templates require compatible standard axes; manual paths remain 
   assert.equal(bandTemplateCellError(data,{bandPathPreset:'tetragonal',useIbrav:false}),'');
   assert.match(bandTemplateCellError(data,{bandPathPreset:'simple-cubic',useIbrav:false}),/standard primitive axes/);
   assert.equal(bandTemplateCellError(data,{bandPathPreset:'manual',ibrav:7}),'');
+});
+
+test('direct band protocol also requires and serializes user coordinates',()=>{
+  assert.throws(()=>generateQEInput('band',data),/at least two/);
+  const text=generateQEInput('band',data,{kPath:[{label:'GAMMA',x:0,y:0,z:0,points:2},{label:'K_custom',x:.2,y:.3,z:.4}]});
+  assert.match(text,/K_POINTS crystal\n3\n/);
+  assert.doesNotMatch(text,/K_POINTS crystal_b/);
 });

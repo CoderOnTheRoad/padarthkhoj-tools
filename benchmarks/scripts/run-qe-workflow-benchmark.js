@@ -17,7 +17,7 @@ const workflows=[
   {id:'scf',workflow:generatePWWorkflow('scf',cif,shared)},
   {id:'relax',workflow:generatePWWorkflow('relax',cif,shared)},
   {id:'dos',workflow:generateDOSWorkflow(cif,shared)},
-  {id:'bands',workflow:generateBandsWorkflow(cif,shared)},
+  {id:'bands',workflow:generateBandsWorkflow(cif,{...shared,kPath:[{label:'GAMMA',x:0,y:0,z:0,points:20},{label:'K_custom',x:0.1,y:0.2,z:0.3}]})},
   {id:'charge-density',workflow:generateChargeWorkflow(cif,shared)},
   {id:'bader',workflow:generateBaderWorkflow(cif,shared)},
   {id:'vibrational-d3',workflow:generateVibrationalWorkflow(cif,{...shared,vdw_corr:'"dft-d3"'})},
@@ -46,7 +46,7 @@ check('scf','species and pseudopotentials',/C\.pbe-n-kjpaw_psl\.1\.0\.0\.UPF/.te
 const dos=workflows[2].workflow,dosScf=file(dos,'_scf.in'),dosNscf=file(dos,'_nscf.in'),dosPost=file(dos,'_dos.in'),dosSubmit=file(dos,'_submit.sh');
 check('dos','file set',dos.files.length===4,dos.files.map(item=>item.filename).join(', '));check('dos','SCF smearing default',/occupations\s*=\s*"smearing"/.test(dosScf.text),'smearing');check('dos','NSCF tetrahedra default',/occupations\s*=\s*"tetrahedra"/.test(dosNscf.text)&&!/^\s*(?:smearing|degauss)\s*=/m.test(dosNscf.text),'tetrahedra without smearing/degauss');check('dos','DOS postprocessor',/^&DOS$/m.test(dosPost.text),'dos.x input');check('dos','execution order',/pw\.x[^\n]+_scf\.in[\s\S]*pw\.x[^\n]+_nscf\.in[\s\S]*dos\.x[^\n]+_dos\.in/.test(dosSubmit.text),'pw.x → pw.x → dos.x');
 
-const bands=workflows[3].workflow,bandsNscf=file(bands,'_nscf.in'),bandsPost=file(bands,'_bands.in'),bandsSubmit=file(bands,'_submit.sh');check('bands','crystal band path',/K_POINTS crystal_b\n\d+/.test(bandsNscf.text),'crystal_b path');check('bands','literature warning',/cross-check|cross.verify|WARNING/i.test(bandsNscf.text),'user warning present');check('bands','BANDS namelist without lsym',/^&BANDS$/m.test(bandsPost.text)&&!/^\s*lsym\s*=/m.test(bandsPost.text),'&BANDS, no lsym');check('bands','execution order',/pw\.x[^\n]+_scf\.in[\s\S]*pw\.x[^\n]+_nscf\.in[\s\S]*bands\.x/.test(bandsSubmit.text),'pw.x → pw.x → bands.x');
+const bands=workflows[3].workflow,bandsNscf=file(bands,'_nscf.in'),bandsPost=file(bands,'_bands.in'),bandsSubmit=file(bands,'_submit.sh');check('bands','crystal band path',/K_POINTS crystal\n\d+/.test(bandsNscf.text),'explicit custom path; file-generation stimulus, not a symmetry reference');check('bands','literature warning',/independently verify/i.test(bandsNscf.text),'user warning present');check('bands','BANDS namelist without lsym',/^&BANDS$/m.test(bandsPost.text)&&!/^\s*lsym\s*=/m.test(bandsPost.text),'&BANDS, no lsym');check('bands','execution order',/pw\.x[^\n]+_scf\.in[\s\S]*pw\.x[^\n]+_nscf\.in[\s\S]*bands\.x/.test(bandsSubmit.text),'pw.x → pw.x → bands.x');
 
 const charge=workflows[4].workflow,chargePost=file(charge,'_charge.in');check('charge-density','plot settings',/plot_num\s*=\s*0/.test(chargePost.text)&&/output_format\s*=\s*6/.test(chargePost.text),'plot_num 0, cube format');check('charge-density','execution order',/pw\.x[\s\S]*pp\.x/.test(file(charge,'_submit.sh').text),'pw.x → pp.x');
 
