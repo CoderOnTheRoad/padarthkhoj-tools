@@ -1,3 +1,5 @@
+import { bandPathError, bandTemplateCellError, buildBandKPoints, getSuggestedBandPath } from './bandPaths.js';
+export { BAND_PATH_PRESETS, getSuggestedBandPath } from './bandPaths.js';
 import { getAtomicMass } from '../data/elements.js';
 import { getPseudosForElement } from '../data/pseudos.js';
 import { buildCellVectors, getIbravLabel } from './cifSymmetry.js';
@@ -75,57 +77,6 @@ export const OCCUPATION_OPTIONS = [
   { value: '"fixed"', label: 'Fixed', note: 'For insulating systems with a gap' },
   { value: '"tetrahedra"', label: 'Tetrahedra (Blöchl)', note: 'Default for DOS NSCF; requires a uniform automatic k-grid' },
 ];
-
-// Common crystal-coordinate labels for the interactive band-path builder.
-// Users must verify that a selected path matches their structure's Bravais lattice.
-export const BAND_K_POINT_OPTIONS = [
-  { label: 'G', name: 'Γ (Gamma)', x: 0, y: 0, z: 0 },
-  { label: 'M', name: 'M', x: 0, y: 0.5, z: 0 },
-  { label: 'K', name: 'K', x: -1 / 3, y: 2 / 3, z: 0 },
-  { label: 'X', name: 'X', x: 0.5, y: 0, z: 0.5 },
-  { label: 'L', name: 'L', x: 0.5, y: 0.5, z: 0.5 },
-  { label: 'W', name: 'W', x: 0.5, y: 0.25, z: 0.75 },
-  { label: 'R', name: 'R', x: 0.5, y: 0.5, z: 0.5 },
-  { label: 'A', name: 'A', x: 0, y: 0, z: 0.5 },
-  { label: 'Z', name: 'Z', x: 0, y: 0, z: 0.5 },
-  { label: 'H', name: 'H', x: 1 / 3, y: 1 / 3, z: 0.5 },
-  { label: 'N', name: 'N', x: 0, y: 0.5, z: 0 },
-  { label: 'P', name: 'P', x: 0.25, y: 0.25, z: 0.25 },
-  { label: 'S', name: 'S', x: 0.5, y: 0.5, z: 0 },
-  { label: 'Y', name: 'Y', x: 0, y: 0.5, z: 0 },
-  { label: 'T', name: 'T', x: 0, y: 0.5, z: 0.5 },
-  { label: 'U', name: 'U', x: 0.5, y: 0, z: 0.5 },
-];
-
-export const DEFAULT_BAND_K_PATH = [
-  { label: 'G', x: 0, y: 0, z: 0, points: 20 },
-  { label: 'M', x: 0, y: 0.5, z: 0, points: 20 },
-  { label: 'K', x: -1 / 3, y: 2 / 3, z: 0, points: 20 },
-  { label: 'G', x: 0, y: 0, z: 0, points: 20 },
-];
-
-const pathFromLabels = labels => labels.map(label => {
-  const point = BAND_K_POINT_OPTIONS.find(option => option.label === label) || BAND_K_POINT_OPTIONS[0];
-  return { label: point.label, x: point.x, y: point.y, z: point.z, points: 20 };
-});
-
-export const BAND_PATH_PRESETS = [
-  { id: 'hexagonal', name: 'Hexagonal: Γ–M–K–Γ–A–L–H–A', ibravs: [4, 5, -5], labels: ['G','M','K','G','A','L','H','A'] },
-  { id: 'simple-cubic', name: 'Simple cubic: Γ–X–M–Γ–R–X', ibravs: [1], labels: ['G','X','M','G','R','X'] },
-  { id: 'fcc', name: 'FCC: Γ–X–W–K–Γ–L–U–W–L–K', ibravs: [2], labels: ['G','X','W','K','G','L','U','W','L','K'] },
-  { id: 'bcc', name: 'BCC: Γ–H–N–Γ–P–H–P–N', ibravs: [3], labels: ['G','H','N','G','P','H','P','N'] },
-  { id: 'tetragonal', name: 'Tetragonal: Γ–X–M–Γ–Z–R–A–Z', ibravs: [6, 7], labels: ['G','X','M','G','Z','R','A','Z'] },
-  { id: 'orthorhombic', name: 'Orthorhombic: Γ–X–S–Y–Γ–Z–U–R–T–Z', ibravs: [8, 9, 10, 11], labels: ['G','X','S','Y','G','Z','U','R','T','Z'] },
-  { id: 'low-symmetry', name: 'Monoclinic/triclinic starter: Γ–X–Y–Γ–Z', ibravs: [0, 12, -12, 13, 14], labels: ['G','X','Y','G','Z'] },
-];
-
-export function getSuggestedBandPath(cifData, presetId) {
-  const ibrav = Number(cifData?.symmetry?.ibrav ?? 0);
-  const preset = BAND_PATH_PRESETS.find(item => item.id === presetId)
-    || BAND_PATH_PRESETS.find(item => item.ibravs.includes(ibrav))
-    || BAND_PATH_PRESETS.find(item => item.id === 'low-symmetry');
-  return { presetId: preset.id, presetName: preset.name, kPath: pathFromLabels(preset.labels) };
-}
 
 const BOHR2ANG = 0.52917720859;
 function fmt(v)  { return v.toFixed(8).padStart(14); }
@@ -267,7 +218,7 @@ export function generateQEInput(protocol, cifData, params = {}) {
     out += `! Bands workflow — step 1/3: converge the charge density with pw.x.\n`;
   } else if (protocol === 'bands-nscf') {
     out += `! Bands workflow — step 2/3: run the non-self-consistent band path with pw.x.\n`;
-    out += `! WARNING: the suggested k path is only a starting point. Cross-verify it with literature or a trusted Brillouin-zone resource for this exact structure and cell convention.\n`;
+    out += `! User-selected band path: independently verify symmetry, reciprocal basis and segment coverage. The application does not run SeeK-path or standardize the cell.\n`;
   } else if (protocol === 'charge-scf') {
     out += `! Charge-density workflow — step 1/2: converge the ground-state density with pw.x.\n`;
   } else if (protocol === 'bader-scf') {
@@ -407,17 +358,9 @@ export function generateQEInput(protocol, cifData, params = {}) {
 
   // ── K_POINTS ──────────────────────────────────────────────────────────────────
   if (protocol === 'bands-nscf') {
-    const path = Array.isArray(params.kPath) && params.kPath.length >= 2 ? params.kPath : DEFAULT_BAND_K_PATH;
-    out += `K_POINTS crystal_b\n${path.length}\n`;
-    path.forEach(point => {
-      const x = Number.isFinite(Number(point.x)) ? Number(point.x) : 0;
-      const y = Number.isFinite(Number(point.y)) ? Number(point.y) : 0;
-      const z = Number.isFinite(Number(point.z)) ? Number(point.z) : 0;
-      const points = Math.max(1, parseInt(point.points) || 20);
-      const label = String(point.label || 'K').replace(/[^A-Za-z0-9Γ_-]/g, '');
-      out += `  ${x.toFixed(6)} ${y.toFixed(6)} ${z.toFixed(6)} ${points} !${label}\n`;
-    });
-    out += `\n`;
+    const error = bandTemplateCellError(cifData, params);
+    if (error) throw new Error(error);
+    out += buildBandKPoints(params.kPath).text + '\n';
   } else {
     out += `K_POINTS automatic\n  ${kpts.kx} ${kpts.ky} ${kpts.kz}   0 0 0\n\n`;
   }
@@ -588,11 +531,11 @@ export function generateBandsWorkflow(cifData, params = {}) {
     kz: Math.max(1, parseInt(params.scfKz ?? params.kz ?? autoK.kz) || 1),
   };
   const suggested = getSuggestedBandPath(cifData, params.bandPathPreset);
-  const kPath = (Array.isArray(params.kPath) && params.kPath.length >= 2 ? params.kPath : suggested.kPath)
-    .map(point => ({ ...point }));
+  const kPath = (Array.isArray(params.kPath) ? params.kPath : suggested.kPath).map(point => ({ ...point }));
+  const pathError = bandPathError(kPath) || bandTemplateCellError(cifData, { ...params, bandPathPreset:suggested.presetId });
   const shared = {
-    ...params, baseName, prefix, outdir, kPath,
-    bandPathPreset: params.bandPathPreset || suggested.presetId,
+    ...params, baseName, prefix, outdir, kPath, bandPathError:pathError,
+    bandPathPreset: suggested.presetId,
     scfKx: scfK.kx, scfKy: scfK.ky, scfKz: scfK.kz,
     occupations: params.occupations || '"smearing"',
     nscfOccupations: params.nscfOccupations || '"smearing"',
@@ -604,7 +547,7 @@ export function generateBandsWorkflow(cifData, params = {}) {
     ...shared, calculation: 'scf', occupations: shared.occupations,
     kx: scfK.kx, ky: scfK.ky, kz: scfK.kz,
   });
-  const nscfText = generateQEInput('bands-nscf', cifData, {
+  const nscfText = pathError ? `! BAND PATH DRAFT — choose your k points in the path panel before running QE.\n! ${pathError}\n` : generateQEInput('bands-nscf', cifData, {
     ...shared, calculation: 'bands', occupations: shared.nscfOccupations,
     smearing: shared.nscfSmearing, kPath,
   });
@@ -630,6 +573,7 @@ export function generateBandsWorkflow(cifData, params = {}) {
     `# OPTIONAL: add mpirun/srun and scheduler directives required by your computing environment.\n` +
     `# CAREFUL: cross-verify the selected k path and do not reuse stale data from another prefix/outdir.\n` +
     `set -euo pipefail\n\n` +
+    (pathError ? `echo 'Choose and verify a band path in the application before running this workflow.' >&2\nexit 2\n\n` : '') +
     `pw.x -i ${shellQuote(names.scf)} | tee ${shellQuote(`${baseName}_scf.out`)}\n` +
     `pw.x -i ${shellQuote(names.nscf)} | tee ${shellQuote(`${baseName}_nscf.out`)}\n` +
     `bands.x -i ${shellQuote(names.bands)} | tee ${shellQuote(`${baseName}_bands.out`)}\n`;
@@ -640,6 +584,7 @@ export function generateBandsWorkflow(cifData, params = {}) {
       { filename: names.nscf, protocolId: 'bands-nscf', text: nscfText },
       { filename: names.bands, protocolId: 'bands-post', text: bandsText },
       { filename: names.submit, protocolId: 'bands-submit', text: submitText },
+      { filename: `${baseName}_path.json`, protocolId:'bands-path', text:JSON.stringify({format:'padarthkhoj-band-path',version:1,ready:!pathError,message:pathError,basis:'Fractional reciprocal coordinates of the QE calculation cell; verify the SCF cell setting.',source:shared.bandPathPreset,vertices:kPath,segments:pathError?[]:buildBandKPoints(kPath).segments,plotting:'Zero-based row indices, both endpoints included. Plot each segment separately; do not connect branches.'},null,2)+'\n' },
     ],
   };
 }

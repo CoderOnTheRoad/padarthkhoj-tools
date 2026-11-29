@@ -546,9 +546,9 @@ test('occupation choices use smearing for SCF and tetrahedra for DOS NSCF', asyn
 test('Bands protocol generates SCF, band-path NSCF, bands.x, and submit inputs', async () => {
   const cifData = parseCIF(await fixture('triclinic.cif'));
   cifData.filename = 'first.cif';
-  const workflow = generateBandsWorkflow(cifData, { baseName: 'first', outdir: '"./out"' });
+  const workflow = generateBandsWorkflow(cifData, { baseName: 'first', outdir: '"./out"', kPath:[{label:'G',x:0,y:0,z:0,points:20},{label:'Y',x:0,y:.5,z:0,points:20}] });
   assert.deepEqual(workflow.files.map(file => file.filename), [
-    'first_scf.in', 'first_nscf.in', 'first_bands.in', 'first_submit.sh',
+    'first_scf.in', 'first_nscf.in', 'first_bands.in', 'first_submit.sh', 'first_path.json',
   ]);
   const [scf, nscf, bands, submit] = workflow.files.map(file => file.text);
   assert.match(scf, /calculation\s+=\s+'scf'/);
@@ -556,9 +556,9 @@ test('Bands protocol generates SCF, band-path NSCF, bands.x, and submit inputs',
   assert.match(nscf, /calculation\s+=\s+'bands'/);
   assert.match(nscf, /occupations\s+=\s+"smearing"/);
   assert.match(nscf, /smearing\s+=\s+"gaussian"/);
-  assert.match(nscf, /K_POINTS crystal_b\n5/);
-  assert.match(nscf, /0\.000000 0\.500000 0\.000000 20 !Y/);
-  assert.match(nscf, /WARNING: the suggested k path is only a starting point/);
+  assert.match(nscf, /K_POINTS crystal\n21/);
+  assert.match(nscf, /0\.000000000000 0\.500000000000 0\.000000000000 1\.0/);
+  assert.match(nscf, /User-selected band path/);
   assert.match(bands, /^&BANDS$/m);
   assert.match(bands, /prefix\s+=\s+'first'/);
   assert.match(bands, /filband\s+=\s+'first_H1\.out'/);
@@ -571,16 +571,14 @@ test('Bands protocol generates SCF, band-path NSCF, bands.x, and submit inputs',
   assert.match(submit, /bands\.x -i 'first_bands\.in' \| tee 'first_bands\.out'/);
 });
 
-test('Bands workflow recommends a path from detected lattice and keeps alternatives selectable', async () => {
+test('Bands workflow waits for user choice instead of assigning a detected-family path', async () => {
   const cifData = parseCIF(await fixture('triclinic.cif'));
   cifData.symmetry.ibrav = 4;
-  const recommended = generateBandsWorkflow(cifData, { baseName: 'hex' });
-  assert.equal(recommended.params.bandPathPreset, 'hexagonal');
-  assert.deepEqual(recommended.params.kPath.map(point => point.label), ['G','M','K','G','A','L','H','A']);
-
-  const alternative = generateBandsWorkflow(cifData, { baseName: 'hex', bandPathPreset: 'simple-cubic' });
-  assert.equal(alternative.params.bandPathPreset, 'simple-cubic');
-  assert.deepEqual(alternative.params.kPath.map(point => point.label), ['G','X','M','G','R','X']);
+  const workflow = generateBandsWorkflow(cifData, { baseName:'user-path' });
+  assert.equal(workflow.params.bandPathPreset,'manual');
+  assert.deepEqual(workflow.params.kPath,[]);
+  assert.match(workflow.files[1].text,/BAND PATH DRAFT/);
+  assert.match(workflow.files[3].text,/exit 2/);
 });
 
 test('QE inputs use readable angstrom lattice parameters for non-zero ibrav', async () => {

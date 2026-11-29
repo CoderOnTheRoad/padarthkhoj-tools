@@ -1,4 +1,4 @@
-import { BAND_K_POINT_OPTIONS, BAND_PATH_PRESETS, generateBaderWorkflow, generateBandsWorkflow, generateChargeWorkflow, generateDOSWorkflow, generatePWWorkflow, generateQEInput, generateVibrationalWorkflow, getSuggestedBandPath, IBRAV_OPTIONS, OCCUPATION_OPTIONS, SMEARING_OPTIONS } from '../lib/qeGenerator.js';
+import { BAND_PATH_PRESETS, generateBaderWorkflow, generateBandsWorkflow, generateChargeWorkflow, generateDOSWorkflow, generatePWWorkflow, generateQEInput, generateVibrationalWorkflow, getSuggestedBandPath, IBRAV_OPTIONS, OCCUPATION_OPTIONS, SMEARING_OPTIONS } from '../lib/qeGenerator.js';
 import { getPseudosForElement } from '../data/pseudos.js';
 import { getIbravLabel } from '../lib/cifSymmetry.js';
 
@@ -114,6 +114,7 @@ export class InputEditorPage {
     if (file.protocolId === 'dos-post' || file.protocolId === 'dos-submit') {
       return this._renderDOSUtilitySidebar(file, p);
     }
+    if (file.protocolId === 'bands-path') return `<div class="editor-sidebar" style="width:${this._sidebarWidth}px"><div class="sidebar-content">${this._renderBandPathBuilder(p)}</div></div>`;
     if (file.protocolId === 'bands-post' || file.protocolId === 'bands-submit') return this._renderBandsPostSidebar(file, p);
     if (file.protocolId === 'charge-post' || file.protocolId === 'charge-submit') return this._renderChargeUtilitySidebar(file, p);
     if (file.protocolId === 'bader-all' || file.protocolId === 'bader-valence' || file.protocolId === 'bader-submit') return this._renderBaderUtilitySidebar(file, p);
@@ -233,7 +234,7 @@ export class InputEditorPage {
               <div class="sidebar-section">
                 <div class="section-title">BANDS WORKFLOW — IMPORTANT</div>
                 <div style="font-size:0.67rem; color:var(--text-dim); line-height:1.5; margin-bottom:10px;">
-                  Keep prefix/outdir identical across all three files. Verify that the selected symmetry path belongs to this Bravais lattice.
+                  Keep prefix/outdir identical across the QE inputs. Choose your path in the NSCF or path JSON tab; no path is selected automatically. Verify the actual cell basis and motif symmetry.
                 </div>
                 ${file.protocolId === 'bands-scf' ? `<div class="field-row">
                   <div class="field"><label>SCF kx</label><input type="number" min="1" data-param="scfKx" value="${p.scfKx}"></div>
@@ -438,28 +439,18 @@ export class InputEditorPage {
 
   _renderBandPathBuilder(p) {
     return `<div style="margin-top:12px;">
-      <div class="field">
-        <label>Suggested path for detected lattice</label>
-        <select data-band-preset>
-          ${BAND_PATH_PRESETS.map(preset => `<option value="${preset.id}" ${p.bandPathPreset === preset.id ? 'selected' : ''}>${preset.name}${p.bandPathPreset === preset.id ? ' — selected' : ''}</option>`).join('')}
-        </select>
-      </div>
-      <div style="font-size:0.64rem; color:#f59e0b; line-height:1.5; padding:8px; border:1px solid rgba(245,158,11,.35); border-radius:6px; margin-bottom:10px;">
-        ⚠ Suggested paths are starting points only. Cross-verify the path, labels, coordinates, and cell convention with published literature or a trusted Brillouin-zone resource for this material.
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
-        <label style="font-size:0.7rem;">K_POINTS crystal_b path</label>
-        <button type="button" class="btn btn-ghost" data-k-action="add" style="padding:3px 8px; font-size:0.65rem;">+ Point</button>
-      </div>
-      ${(p.kPath || []).map((point, index) => `<div style="display:grid; grid-template-columns:24px 1fr 62px 26px; gap:5px; align-items:center; margin-bottom:6px;">
-        <span style="font-size:0.65rem; color:var(--text-dim);">${index + 1}</span>
-        <select data-k-index="${index}" data-k-field="label" title="High-symmetry point">
-          ${BAND_K_POINT_OPTIONS.map(option => `<option value="${option.label}" ${point.label === option.label ? 'selected' : ''}>${option.name} (${option.x.toFixed(3)}, ${option.y.toFixed(3)}, ${option.z.toFixed(3)})</option>`).join('')}
-        </select>
-        <input type="number" min="1" data-k-index="${index}" data-k-field="points" value="${point.points}" title="Interpolated points to the next vertex">
-        <button type="button" data-k-action="remove" data-k-index="${index}" title="Remove point" style="height:28px; border:1px solid var(--border); border-radius:5px; background:var(--bg-panel); color:var(--text-dim);">×</button>
+      <div class="field"><label>Choose your k-point path</label><select data-band-preset>
+      ${BAND_PATH_PRESETS.map(preset => `<option value="${preset.id}" ${p.bandPathPreset===preset.id?'selected':''}>${preset.name}</option>`).join('')}</select></div>
+      <p style="font-size:.75rem;line-height:1.5;">Use your own verified coordinates. Optional templates follow HPKOT/SeeK-path for standard primitive cells only. No path is chosen automatically, and no symmetry search or cell transformation is performed. For centred, low-symmetry, supercell or magnetic cases, generate the path independently and verify its QE cell basis.</p>
+      <p style="font-size:.75rem;">Coordinates use the actual QE reciprocal basis. Templates assume orthogonal a, b, c axes, or hexagonal a₁ along x and a₂ at 120°. Verify motif symmetry. Counts specify intervals per segment.</p>
+      <p role="status" data-band-path-status style="color:#f59e0b;" ${p.bandPathError?'':'hidden'}>${this._escapeHTML(p.bandPathError||'')} Band files remain drafts until the path is valid.</p>
+      <button type="button" class="btn btn-ghost" data-k-action="add">+ Point</button>
+      ${(p.kPath||[]).map((point,index)=>`<div style="margin-top:10px;padding:8px;border:1px solid var(--border);border-radius:6px;">
+        <div style="display:flex;gap:5px;align-items:center;"><span>${index+1}</span><input aria-label="Point ${index+1} label" data-k-index="${index}" data-k-field="label" value="${this._escapeHTML(point.label||'')}" style="width:70px;"><button type="button" data-k-action="up" data-k-index="${index}" ${index===0?'disabled':''} aria-label="Move point ${index+1} up">↑</button><button type="button" data-k-action="remove" data-k-index="${index}" aria-label="Remove point ${index+1}">×</button></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;">${['x','y','z'].map(key=>`<label>${key}<input type="number" step="any" aria-label="Point ${index+1} ${key}" data-k-index="${index}" data-k-field="${key}" value="${point[key]??''}" style="width:100%;"></label>`).join('')}</div>
+        ${index<(p.kPath||[]).length-1?`<label>Intervals to next<input type="number" min="1" max="10000" aria-label="Point ${index+1} intervals" data-k-index="${index}" data-k-field="points" value="${point.points??20}"></label><label style="display:block;"><input type="checkbox" data-k-index="${index}" data-k-field="breakAfter" ${point.breakAfter?'checked':''}> Break after this point</label>`:''}
       </div>`).join('')}
-      <div style="font-size:0.62rem; color:var(--text-dim); line-height:1.45;">The number is the interpolation count/weight to the next point. At least two path vertices are required.</div>
+      <p style="font-size:.75rem;">Export uses explicit K_POINTS crystal sampling to avoid interpolating across marked breaks. Download the path JSON and use its segment row ranges when plotting. Complete sidebar settings before any raw text edits; regeneration replaces generated text.</p>
     </div>`;
   }
 
@@ -571,7 +562,7 @@ export class InputEditorPage {
   }
 
   _escapeHTML(str) {
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   _emptyState() {
@@ -739,19 +730,22 @@ export class InputEditorPage {
     });
 
     sidebar.querySelectorAll('[data-k-field]').forEach(input => {
-      input.addEventListener('change', () => {
+      input.addEventListener(input.type==='checkbox'?'change':'input', () => {
         const file = this.files[this.activeIdx];
         const index = parseInt(input.dataset.kIndex);
         const point = file?.params?.kPath?.[index];
         if (!point) return;
-        if (input.dataset.kField === 'label') {
-          const selected = BAND_K_POINT_OPTIONS.find(option => option.label === input.value);
-          if (selected) Object.assign(point, { label: selected.label, x: selected.x, y: selected.y, z: selected.z });
-        } else {
-          point.points = Math.max(1, parseInt(input.value) || 20);
-        }
+        const field=input.dataset.kField;
+        point[field]=field==='breakAfter'?input.checked:field==='label'?input.value:input.value===''?'':Number(input.value);
+        file.params.bandPathPreset='manual';
         this._regenerateWorkflow(file);
-        this.render();
+        const editor=this.container.querySelector('#editor-textarea');
+        if(editor) editor.value=file.content;
+        this._refreshLineNumbers();
+        sidebar.querySelector('[data-band-preset]').value='manual';
+        const status=sidebar.querySelector('[data-band-path-status]');
+        status.hidden=!file.params.bandPathError;
+        status.textContent=(file.params.bandPathError||'')+' Band files remain drafts until the path is valid.';
       });
     });
 
@@ -770,11 +764,12 @@ export class InputEditorPage {
         const file = this.files[this.activeIdx];
         if (!file?.params?.kPath) return;
         if (button.dataset.kAction === 'add') {
-          const gamma = BAND_K_POINT_OPTIONS[0];
-          file.params.kPath.push({ label: gamma.label, x: gamma.x, y: gamma.y, z: gamma.z, points: 20 });
-        } else if (file.params.kPath.length > 2) {
-          file.params.kPath.splice(parseInt(button.dataset.kIndex), 1);
-        }
+          file.params.kPath.push({label:`K${file.params.kPath.length+1}`,x:'',y:'',z:'',points:20,breakAfter:false});
+        } else if (button.dataset.kAction==='up') {
+          const i=Number(button.dataset.kIndex);
+          if(i>0) [file.params.kPath[i-1],file.params.kPath[i]]=[file.params.kPath[i],file.params.kPath[i-1]];
+        } else { file.params.kPath.splice(Number(button.dataset.kIndex),1); }
+        file.params.bandPathPreset='manual';
         this._regenerateWorkflow(file);
         this.render();
       });
