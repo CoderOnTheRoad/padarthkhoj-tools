@@ -269,7 +269,7 @@ export class InputEditorPage {
               <div class="sidebar-section"><div class="section-title">VIBRATIONAL WORKFLOW</div>
                 <div style="font-size:0.67rem; color:var(--text-dim); line-height:1.5; margin-bottom:10px;">The Hessian step is generated and executed only for DFT-D3. Changing vdw_corr regenerates the Hessian, phonon, and submit files accordingly.</div>
                 <div class="field-row"><div class="field"><label>SCF kx</label><input type="number" min="1" data-param="scfKx" value="${p.scfKx}"></div><div class="field"><label>SCF ky</label><input type="number" min="1" data-param="scfKy" value="${p.scfKy}"></div><div class="field"><label>SCF kz</label><input type="number" min="1" data-param="scfKz" value="${p.scfKz}"></div></div>
-                ${/['"]dft-d3['"]/i.test(p.vdw_corr || '') ? `<div class="field"><label>dftd3_threebody</label><select data-param="dftd3_threebody"><option value=".false." ${p.dftd3_threebody !== '.true.' ? 'selected' : ''}>.false. (recommended for Hessian)</option><option value=".true." ${p.dftd3_threebody === '.true.' ? 'selected' : ''}>.true. (verify QE support)</option></select></div>` : ''}
+                ${/['"]dft-d3['"]/i.test(p.vdw_corr || '') ? `<div class="field"><label for="vib-d3-threebody">dftd3_threebody</label><input id="vib-d3-threebody" value=".false." readonly aria-describedby="vib-d3-restriction"><div id="vib-d3-restriction" style="font-size:0.67rem;line-height:1.5;">Required for this workflow: d3hess.x does not include three-body second derivatives. Use a geometry relaxed with the same two-body-D3 model.</div></div>` : ''}
               </div>
             ` : ''}
 
