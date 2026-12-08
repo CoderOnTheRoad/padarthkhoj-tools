@@ -1,3 +1,4 @@
+import { HomePage } from './pages/Home.js';
 import { CifEditorPage } from './pages/CifEditor.js';
 import { InputEditorPage } from './pages/InputEditor.js';
 import { OutputProcessorPage } from './pages/OutputProcessor.js';
@@ -26,6 +27,9 @@ const appState = {
 
 // ─── Page Registry ────────────────────────────────────────────────────────────
 const PAGE_CONFIG = {
+  'home': {
+    title: 'Home', mode: 'HOME', modeClass: 'mode-cif', Factory: HomePage,
+  },
   'cif-editor': {
     title: 'Structure-to-QE Studio',
     mode: 'CIF',
@@ -135,7 +139,7 @@ function navigate(pageId) {
     // Reset action button for non-CIF pages
     document.getElementById('topbar-action-btn').style.display = 'none';
     document.getElementById('topbar-mode').style.display = 'none';
-    document.getElementById('topbar-breadcrumb').textContent = pageId === 'input-editor'
+    document.getElementById('topbar-breadcrumb').textContent = pageId === 'home' ? 'Tool guides and getting started' : pageId === 'input-editor'
       ? (appState.generatedInput ? appState.generatedInput.filename : 'No file open')
       : 'Select a file and operation';
   }
@@ -280,7 +284,7 @@ function init() {
   setupGlobalModals();
   setupStatusbar();
   setupSidebar();
-  navigate('cif-editor');  // default page
+  navigate('home');  // tool overview and getting-started guides
 }
 
 init();

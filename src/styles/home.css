@@ -1,0 +1,15 @@
+.home-overview { height:100%; overflow-y:auto; padding:clamp(18px,3vw,40px); }
+.home-intro { max-width:850px; margin-bottom:30px; }
+.home-eyebrow { color:var(--accent); font-size:.8rem; font-weight:700; margin-bottom:10px; }
+.home-intro h1 { font-size:clamp(1.5rem,2.4vw,2.2rem); line-height:1.2; margin-bottom:14px; }
+.home-intro p { line-height:1.65; color:var(--text-mid); }
+.home-intro .home-scope { margin-top:14px; font-size:.85rem; color:var(--text-dim); }
+.home-group { margin-bottom:30px; }
+.home-group h2 { font-size:1.15rem; margin-bottom:14px; }
+.home-tool-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:16px; }
+.home-tool-card { display:flex; flex-direction:column; gap:12px; padding:22px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-panel); min-width:0; }
+.home-tool-card h3 { font-size:1.02rem; line-height:1.4; }
+.home-tool-card p { font-size:.88rem; line-height:1.65; color:var(--text-mid); overflow-wrap:anywhere; }
+.home-tool-card strong { display:block; color:var(--text); font-size:.8rem; margin-bottom:3px; }
+.home-tool-card button { align-self:flex-start; margin-top:auto; }
+.home-tool-card button:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
