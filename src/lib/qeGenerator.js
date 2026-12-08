@@ -228,6 +228,8 @@ export function generateQEInput(protocol, cifData, params = {}) {
     out += `! IMPORTANT: prefix and outdir must remain identical throughout this workflow.\n`;
   }
   out += `! IMPORTANT: verify ecutwfc/ecutrho, pseudopotentials, spin, and k-point convergence for your material.\n`;
+  out += `! Defaults are starting values, not converged recommendations. UPF contents and compatibility are not checked.\n`;
+  out += `! Verify XC consistency, valence/relativistic treatment, cutoff requirements, and files in pseudo_dir.\n`;
   if (sym) {
     out += `!   Space Group: ${sym.sgName || '–'}\n`;
     out += `!   IT Number:   ${sym.itNumber || '–'}\n`;
@@ -329,7 +331,10 @@ export function generateQEInput(protocol, cifData, params = {}) {
     const mass   = getAtomicMass(elem);
     const sp     = speciesParams[elem] || {};
     const allowedPseudos = getPseudosForElement(elem);
-    const pseudo = allowedPseudos.includes(sp.pseudo) ? sp.pseudo : allowedPseudos[0];
+    if (sp.pseudo !== undefined && !allowedPseudos.includes(sp.pseudo)) {
+      throw new Error(`Invalid pseudopotential selection for ${elem}: choose a filename from this element's catalogue. UPF compatibility must be verified independently.`);
+    }
+    const pseudo = sp.pseudo === undefined ? allowedPseudos[0] : sp.pseudo;
     if (!pseudo) throw new Error(`No allowed pseudopotential is configured for ${elem}`);
     out += `  ${elem.padEnd(4)} ${mass.toFixed(5)}   ${pseudo}\n`;
   });

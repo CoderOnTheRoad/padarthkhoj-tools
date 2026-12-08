@@ -288,6 +288,7 @@ export class InputEditorPage {
             </div>
             <div class="sidebar-section">
               <div class="section-title">SYSTEM</div>
+              <p style="font-size:0.7rem; color:var(--text-dim);">Starting values require independent convergence tests. Cutoffs are not read from UPF files; the cell-length k-mesh estimate is not a converged recommendation.</p>
               <div class="field-row">
                 <div class="field">
                   <label>ecutwfc (Ry)</label>
@@ -359,7 +360,8 @@ export class InputEditorPage {
                   ${uniqueElems.map(sym => {
                     const sp = (p.speciesParams && p.speciesParams[sym]) || {};
                     const availablePseudos = getPseudosForElement(sym);
-                    const selectedPseudo = availablePseudos.includes(sp.pseudo) ? sp.pseudo : availablePseudos[0];
+                    const selectedPseudo = sp.pseudo === undefined ? availablePseudos[0] : sp.pseudo;
+                    const invalidPseudo = sp.pseudo !== undefined && !availablePseudos.includes(sp.pseudo);
                     return `
                       <div class="species-card">
                         <div class="species-header">
@@ -367,12 +369,14 @@ export class InputEditorPage {
                           <span class="species-name">${sym} settings</span>
                         </div>
                         <div class="field">
-                          <label>Pseudopotential</label>
+                          <label>Pseudopotential (element-filtered catalogue)</label>
                           <select data-species="${sym}" data-field="pseudo" style="display: block !important;" ${availablePseudos.length ? '' : 'disabled'}>
+                            ${invalidPseudo ? `<option value="${this._escapeHTML(String(sp.pseudo))}" selected disabled>Invalid selection — choose a catalogue entry</option>` : ''}
                             ${availablePseudos.length
                               ? availablePseudos.map(ps => `<option value="${ps}" ${selectedPseudo === ps ? 'selected' : ''}>${ps}</option>`).join('')
                               : '<option disabled selected>No allowed pseudopotential available</option>'}
                           </select>
+                          <p style="font-size:0.7rem; color:var(--text-dim);">The initial catalogue entry is not a recommendation. UPF contents are not checked. Verify XC consistency, valence and relativistic treatment, cutoff requirements, and availability in pseudo_dir.</p>
                         </div>
                         ${p.nspin == '2' || !p.nspin ? `
                           <div class="field">
