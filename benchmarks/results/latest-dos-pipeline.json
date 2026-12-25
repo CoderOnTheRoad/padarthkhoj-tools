@@ -3,12 +3,12 @@
   "benchmarkType": "End-to-end QE and VASP projected DOS data pipeline",
   "scope": "Raw PDOS/DOSCAR and POSCAR → selection → Fermi alignment → CSV → DOS Plotter → orbital metrics",
   "environment": {
-    "timestampUtc": "2026-08-14T10:10:58.726Z",
-    "node": "v24.15.0",
-    "platform": "darwin",
-    "architecture": "arm64",
-    "osRelease": "25.5.0",
-    "cpu": "Apple M2"
+    "timestampUtc": "2026-12-25T19:39:09.997Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
   },
   "summary": {
     "datasets": 6,
@@ -16,11 +16,14 @@
     "vaspDatasets": 2,
     "spinDatasets": 5,
     "nonSpinDatasets": 1,
-    "rules": 83,
-    "passed": 83,
+    "rules": 128,
+    "passed": 128,
     "failed": 0,
     "maximumOccupancyError": 0,
-    "maximumCentreErrorEv": 0
+    "maximumCentreErrorEv": 0,
+    "integrationDatasets": 2,
+    "maximumWindowIntegralRelativeError": 1.037280754735409e-15,
+    "maximumSmoothingVsPymatgenPct": 0.1498734912248517
   },
   "rules": [
     {
@@ -510,6 +513,138 @@
       "detail": "DOSCAR_species_Mo_d_p_s_pdos.csv"
     },
     {
+      "scope": "VASP-real-spin-001 integration",
+      "rule": "∫ total DOS to E_F = NumPy trapezoid",
+      "status": "pass",
+      "detail": "531.983794 vs 531.983794"
+    },
+    {
+      "scope": "VASP-real-spin-001 integration",
+      "rule": "∫ total DOS to E_F ≈ VASP integrated DOS (valence electrons)",
+      "status": "pass",
+      "detail": "531.9838 vs VASP IDOS 532.0000 (Δ -0.0162)"
+    },
+    {
+      "scope": "VASP-real-spin-001 integration",
+      "rule": "electron count (nearest integer)",
+      "status": "pass",
+      "detail": "532 electrons"
+    },
+    {
+      "scope": "VASP-real-spin-001 integration",
+      "rule": "window integrals = NumPy (4 windows, up/|down|/sum)",
+      "status": "pass",
+      "detail": "max relative error 4.27e-16"
+    },
+    {
+      "scope": "VASP-real-spin-001 integration",
+      "rule": "cumulative ∫DOS end = NumPy full-grid trapezoid",
+      "status": "pass",
+      "detail": "1.32e-16"
+    },
+    {
+      "scope": "VASP-real-spin-001 integration",
+      "rule": "smoothing keeps the area (Gaussian and Lorentzian, σ = 0.1 eV)",
+      "status": "pass",
+      "detail": "max relative change 6.58e-16"
+    },
+    {
+      "scope": "VASP-real-spin-001 integration",
+      "rule": "Gaussian smoothing = pymatgen get_smeared_densities (interior)",
+      "status": "pass",
+      "detail": "max deviation 0.150 % of peak"
+    },
+    {
+      "scope": "VASP-real-spin-001 integration",
+      "rule": "Savitzky–Golay (11 points, order 3) = SciPy savgol_filter, ends included",
+      "status": "pass",
+      "detail": "max deviation 3.03e-15 of peak"
+    },
+    {
+      "scope": "VASP-real-spin-001 integration",
+      "rule": "adjacent averaging (11 points) = SciPy uniform_filter1d (interior)",
+      "status": "pass",
+      "detail": "max deviation 7.20e-15 of peak"
+    },
+    {
+      "scope": "VASP-real-spin-001 integration",
+      "rule": "Savitzky–Golay and averaging keep the area (≤ 0.01 %)",
+      "status": "pass",
+      "detail": "max relative change 3.58e-5"
+    },
+    {
+      "scope": "VASP-real-spin-001 integration",
+      "rule": "band gap = pymatgen get_gap (±2 grid steps)",
+      "status": "pass",
+      "detail": "app 1.2110 eV vs pymatgen 1.2333 eV"
+    },
+    {
+      "scope": "VASP-real-nonspin-001 integration",
+      "rule": "∫ total DOS to E_F = NumPy trapezoid",
+      "status": "pass",
+      "detail": "191.801463 vs 191.801463"
+    },
+    {
+      "scope": "VASP-real-nonspin-001 integration",
+      "rule": "∫ total DOS to E_F ≈ VASP integrated DOS (valence electrons)",
+      "status": "pass",
+      "detail": "191.8015 vs VASP IDOS 192.0048 (Δ -0.2033)"
+    },
+    {
+      "scope": "VASP-real-nonspin-001 integration",
+      "rule": "electron count (nearest integer)",
+      "status": "pass",
+      "detail": "192 electrons"
+    },
+    {
+      "scope": "VASP-real-nonspin-001 integration",
+      "rule": "window integrals = NumPy (4 windows)",
+      "status": "pass",
+      "detail": "max relative error 1.04e-15"
+    },
+    {
+      "scope": "VASP-real-nonspin-001 integration",
+      "rule": "cumulative ∫DOS end = NumPy full-grid trapezoid",
+      "status": "pass",
+      "detail": "3.55e-16"
+    },
+    {
+      "scope": "VASP-real-nonspin-001 integration",
+      "rule": "smoothing keeps the area (Gaussian and Lorentzian, σ = 0.1 eV)",
+      "status": "pass",
+      "detail": "max relative change 7.11e-16"
+    },
+    {
+      "scope": "VASP-real-nonspin-001 integration",
+      "rule": "Gaussian smoothing = pymatgen get_smeared_densities (interior)",
+      "status": "pass",
+      "detail": "max deviation 0.070 % of peak"
+    },
+    {
+      "scope": "VASP-real-nonspin-001 integration",
+      "rule": "Savitzky–Golay (11 points, order 3) = SciPy savgol_filter, ends included",
+      "status": "pass",
+      "detail": "max deviation 3.72e-15 of peak"
+    },
+    {
+      "scope": "VASP-real-nonspin-001 integration",
+      "rule": "adjacent averaging (11 points) = SciPy uniform_filter1d (interior)",
+      "status": "pass",
+      "detail": "max deviation 2.82e-15 of peak"
+    },
+    {
+      "scope": "VASP-real-nonspin-001 integration",
+      "rule": "Savitzky–Golay and averaging keep the area (≤ 0.01 %)",
+      "status": "pass",
+      "detail": "max relative change 1.80e-5"
+    },
+    {
+      "scope": "VASP-real-nonspin-001 integration",
+      "rule": "band gap = pymatgen get_gap (±2 grid steps)",
+      "status": "pass",
+      "detail": "app metal vs pymatgen 0.0000 eV"
+    },
+    {
       "scope": "negative controls",
       "rule": "mixed spin modes rejected",
       "status": "pass",
@@ -520,6 +655,135 @@
       "rule": "descending plot grid rejected",
       "status": "pass",
       "detail": "descending.csv energy values must be strictly increasing"
+    },
+    {
+      "scope": "PNG export",
+      "rule": "3.3 × 2.5 in at 600 DPI: 1980 × 1500 px, same layout as the SVG, 12-px text = 75.00 px (9.0 pt)",
+      "status": "pass",
+      "detail": "scale 6.2500"
+    },
+    {
+      "scope": "PNG export",
+      "rule": "6 × 4 in at 300 DPI: 1800 × 1200 px, same layout as the SVG, 12-px text = 37.50 px (9.0 pt)",
+      "status": "pass",
+      "detail": "scale 3.1250"
+    },
+    {
+      "scope": "PNG export",
+      "rule": "7 × 5 in at 150 DPI: 1050 × 750 px, same layout as the SVG, 12-px text = 18.75 px (9.0 pt)",
+      "status": "pass",
+      "detail": "scale 1.5625"
+    },
+    {
+      "scope": "PNG export",
+      "rule": "6 × 4 in at 72 DPI: 432 × 288 px, same layout as the SVG, 12-px text = 9.00 px (9.0 pt)",
+      "status": "pass",
+      "detail": "scale 0.7500"
+    },
+    {
+      "scope": "Overlay",
+      "rule": "shift and scale act on the drawn copy only: energy + shift and values × scale exactly; the dataset is unchanged",
+      "status": "pass",
+      "detail": "18 curves × 2001 points"
+    },
+    {
+      "scope": "Overlay",
+      "rule": "peak normalisation: the largest |value| over the drawn curves is exactly 1",
+      "status": "pass"
+    },
+    {
+      "scope": "Overlay",
+      "rule": "difference curve: A − A = 0 and A − A/2 = A/2 on all 2001 points (s_up)",
+      "status": "pass"
+    },
+    {
+      "scope": "Overlay",
+      "rule": "difference curve: B is linearly interpolated onto A’s energies (B = 3 + 2E)",
+      "status": "pass"
+    },
+    {
+      "scope": "Overlay",
+      "rule": "one spin convention: a file storing spin-down as negative numbers is drawn exactly like the positive file",
+      "status": "pass"
+    },
+    {
+      "scope": "Overlay",
+      "rule": "short legend names drop the words shared by every name",
+      "status": "pass"
+    },
+    {
+      "scope": "Figure renderer",
+      "rule": "vector output (SVG/PDF) zoomed to −2…1 eV, −1…2: all 2350 curve and fill points inside the plot box, normal and rotated",
+      "status": "pass",
+      "detail": "0 outside"
+    },
+    {
+      "scope": "Figure renderer",
+      "rule": "clipping cuts curves exactly on their straight segments (90 run ends checked)",
+      "status": "pass",
+      "detail": "90/90"
+    },
+    {
+      "scope": "Figure renderer",
+      "rule": "peak labels: the 4 highest maxima in −6…3 eV, 0.4 eV apart, equal a brute-force search",
+      "status": "pass",
+      "detail": "0.04, 0.94, 1.54, 2.00"
+    },
+    {
+      "scope": "Figure renderer",
+      "rule": "\"Export plotted data\": 18 curves × 2001 rows read back exactly as drawn (after scale and offset)",
+      "status": "pass"
+    },
+    {
+      "scope": "Plot values",
+      "rule": "occupation in −3.2…0.4 eV = the window integral (↑, |↓|, ↑+↓) for all 27 rows",
+      "status": "pass",
+      "detail": "27/27"
+    },
+    {
+      "scope": "Plot values",
+      "rule": "centre ε and width W = the PDOS Analyzer band analysis (bandMoments) for all 18 spin rows",
+      "status": "pass",
+      "detail": "18/18"
+    },
+    {
+      "scope": "Plot values",
+      "rule": "↑+↓ rows: occ = ↑ + ↓ and ε = occupation-weighted ↑/↓ centre (9 orbitals)",
+      "status": "pass",
+      "detail": "9/9"
+    },
+    {
+      "scope": "Plot values",
+      "rule": "overlay scale ×3 is undone: the values are those of the original data",
+      "status": "pass"
+    },
+    {
+      "scope": "Plot values",
+      "rule": "linked text and centre line follow the window; a text edited by hand is kept",
+      "status": "pass",
+      "detail": "s↑_{occ}[−1, 0.4] = 1.40"
+    },
+    {
+      "scope": "Plot values",
+      "rule": "the occupation text and centre line are in the vector (SVG/PDF) output",
+      "status": "pass"
+    },
+    {
+      "scope": "Plot values",
+      "rule": "plotted-data CSV header carries the values as # lines",
+      "status": "pass"
+    },
+    {
+      "scope": "Legend",
+      "rule": "long names shortened to 24 letters, still different and keeping start and end",
+      "status": "pass",
+      "detail": "2NCB_Fe_ato…_relaxed_run | 2NCB_Fe_ato…nrelaxed_run"
+    },
+    {
+      "scope": "Legend",
+      "rule": "automatic columns: outside-bottom legend fits the width and is shorter than one column",
+      "status": "pass",
+      "detail": "4 columns, 558 px of 640"
     }
   ],
   "datasets": [
@@ -540,7 +804,7 @@
       "reference_centre_eV": -4.7731646572120425,
       "centre_error_eV": 0,
       "csv_filename": "full_species_C_p_pdos.csv",
-      "elapsed_ms": 13.160249999999998
+      "elapsed_ms": 18.716194
     },
     {
       "dataset": "QE-Cu-pd",
@@ -559,7 +823,7 @@
       "reference_centre_eV": -0.4425170318191936,
       "centre_error_eV": 0,
       "csv_filename": "1D_relax_species_Cu_d_p_pdos.csv",
-      "elapsed_ms": 20.79504200000001
+      "elapsed_ms": 29.800742
     },
     {
       "dataset": "QE-Ag-pd",
@@ -578,7 +842,7 @@
       "reference_centre_eV": 4.432333425317789,
       "centre_error_eV": 0,
       "csv_filename": "2NCB_Ag_species_Ag_d_p_pdos.csv",
-      "elapsed_ms": 19.847291999999996
+      "elapsed_ms": 28.29203100000001
     },
     {
       "dataset": "QE-Fe-pd",
@@ -597,7 +861,7 @@
       "reference_centre_eV": 3.8407806671342537,
       "centre_error_eV": 0,
       "csv_filename": "2NCB_Fe_species_Fe_d_p_pdos.csv",
-      "elapsed_ms": 20.044167
+      "elapsed_ms": 27.779511000000014
     },
     {
       "dataset": "VASP-real-spin-001",
@@ -616,7 +880,7 @@
       "reference_centre_eV": -0.5674262083705763,
       "centre_error_eV": 0,
       "csv_filename": "DOSCAR_species_Cu_d_p_s_pdos.csv",
-      "elapsed_ms": 19.882041999999956
+      "elapsed_ms": 46.941069999999854
     },
     {
       "dataset": "VASP-real-nonspin-001",
@@ -635,7 +899,44 @@
       "reference_centre_eV": -52.67077965485113,
       "centre_error_eV": 0,
       "csv_filename": "DOSCAR_species_Mo_d_p_s_pdos.csv",
-      "elapsed_ms": 8.985875000000078
+      "elapsed_ms": 16.53931599999987
     }
-  ]
+  ],
+  "integration": [
+    {
+      "dataset": "VASP-real-spin-001",
+      "spin_mode": "spin",
+      "fermi_energy_eV": -3.3484874,
+      "integrated_dos_to_fermi": 531.9837935995627,
+      "numpy_trapz_to_fermi": 531.9837935995625,
+      "vasp_idos_at_fermi": 532,
+      "electrons": 532,
+      "max_window_relative_error": 4.274071436046618e-16,
+      "smoothing_area_relative_change": 6.579178089339585e-16,
+      "smoothing_vs_pymatgen_max_dev_pct": 0.1498734912248517,
+      "savgol_vs_scipy_max_dev": 3.032326049095425e-15,
+      "average_vs_scipy_max_dev": 7.201774366601634e-15,
+      "point_smoothing_area_relative_change": 0.00003577209936244034,
+      "gap_eV": 1.2109999999999999,
+      "pymatgen_gap_eV": 1.2332726394159441
+    },
+    {
+      "dataset": "VASP-real-nonspin-001",
+      "spin_mode": "non-spin",
+      "fermi_energy_eV": 12.3955736,
+      "integrated_dos_to_fermi": 191.80146272315326,
+      "numpy_trapz_to_fermi": 191.80146272315346,
+      "vasp_idos_at_fermi": 192.00478,
+      "electrons": 192,
+      "max_window_relative_error": 1.037280754735409e-15,
+      "smoothing_area_relative_change": 7.105758256317405e-16,
+      "smoothing_vs_pymatgen_max_dev_pct": 0.0697841911770045,
+      "savgol_vs_scipy_max_dev": 3.722115076640485e-15,
+      "average_vs_scipy_max_dev": 2.8160739066687884e-15,
+      "point_smoothing_area_relative_change": 0.0000179538303206753,
+      "gap_eV": 0,
+      "pymatgen_gap_eV": 0
+    }
+  ],
+  "integrationReference": "NumPy 2.2.6, SciPy 1.15.3, pymatgen 2025.10.7"
 }

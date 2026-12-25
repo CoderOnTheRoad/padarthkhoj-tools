@@ -1,6 +1,7 @@
-import { PROTOCOLS, IBRAV_OPTIONS, generateBaderWorkflow, generateBandsWorkflow, generateChargeWorkflow, generateDOSWorkflow, generatePWWorkflow, generateQEInput, generateVibrationalWorkflow } from '../lib/qeGenerator.js';
+import { PROTOCOLS, IBRAV_OPTIONS, defaultCellChoice, resolveQECell, generateBaderWorkflow, generateBandsWorkflow, generateChargeWorkflow, generateDOSWorkflow, generatePWWorkflow, generateQEInput, generateVibrationalWorkflow } from '../lib/qeGenerator.js';
 import { getIbravLabel } from '../lib/cifSymmetry.js';
 
+import { showMessage } from '../lib/notify.js';
 export class ProtocolSelectorPage {
   constructor(container, appState, onNavigate) {
     this.container = container;
@@ -31,14 +32,21 @@ export class ProtocolSelectorPage {
         <!-- ibrav Override Panel (shown after protocol selected) -->
         <div id="ibrav-panel" style="display:none; background:var(--bg-panel); border:1px solid var(--border); border-radius:12px; padding:24px; margin-top:8px;">
           <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
-            <div style="font-size:1.2rem;">⚙️</div>
+            <div style="font-size:1.2rem;">⚙︎</div>
             <div>
               <div style="font-weight:700; font-size:0.95rem; color:var(--text);">ibrav — Bravais Lattice Index</div>
-              <div style="font-size:0.75rem; color:var(--text-dim);">Auto-detected from space group. You can override before generating the input file.</div>
+              <div style="font-size:0.75rem; color:var(--text-dim);">Lattice found from the file. The cell choice decides what is written; an override here replaces it.</div>
             </div>
           </div>
 
           <div style="display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;">
+            <!-- Full or primitive cell -->
+            <div style="flex:1; min-width:220px; background:var(--bg-deep); border-radius:8px; padding:14px; border:1px solid var(--border);">
+              <label for="cell-choice" style="display:block; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin-bottom:8px;">Cell in QE input</label>
+              <select id="cell-choice" style="width:100%; background:var(--bg-panel); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 8px; font-size:0.8rem;"></select>
+              <div id="cell-choice-note" style="font-size:max(11px, 0.68rem); color:var(--text-dim); margin-top:6px; line-height:1.5;"></div>
+            </div>
+
             <!-- Auto-detected info -->
             <div style="flex:1; min-width:220px; background:var(--bg-deep); border-radius:8px; padding:14px; border:1px solid var(--border);">
               <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin-bottom:8px;">Auto-Detected</div>
@@ -49,7 +57,7 @@ export class ProtocolSelectorPage {
             <div style="flex:1; min-width:220px; background:var(--bg-deep); border-radius:8px; padding:14px; border:1px solid var(--border);">
               <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin-bottom:8px;">Override ibrav</div>
               <select id="ibrav-select" style="width:100%; background:var(--bg-panel); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 8px; font-family:var(--font-mono); font-size:0.8rem;">
-                <option value="auto">↩ Keep auto-detected</option>
+                <option value="auto">↩ Follow the cell choice</option>
                 ${IBRAV_OPTIONS.map(o => `<option value="${o.value}">${o.label}</option>`).join('')}
               </select>
               <div id="ibrav-override-note" style="font-size:0.7rem; color:var(--text-dim); margin-top:6px; display:none;">
@@ -62,19 +70,19 @@ export class ProtocolSelectorPage {
               <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent); margin-bottom:8px;">K-Points Mesh (automatic)</div>
               <div style="display:flex; gap:8px;">
                 <div style="flex:1; text-align:center;">
-                  <div style="font-size:0.65rem; color:var(--text-dim); margin-bottom:4px;">kx</div>
+                  <div style="font-size:max(11px, 0.65rem); color:var(--text-dim); margin-bottom:4px;">kx</div>
                   <input id="kx-input" type="number" min="1" value="" placeholder="auto" style="width:100%; text-align:center; background:var(--bg-panel); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:5px; font-family:var(--font-mono); font-size:0.82rem;">
                 </div>
                 <div style="flex:1; text-align:center;">
-                  <div style="font-size:0.65rem; color:var(--text-dim); margin-bottom:4px;">ky</div>
+                  <div style="font-size:max(11px, 0.65rem); color:var(--text-dim); margin-bottom:4px;">ky</div>
                   <input id="ky-input" type="number" min="1" value="" placeholder="auto" style="width:100%; text-align:center; background:var(--bg-panel); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:5px; font-family:var(--font-mono); font-size:0.82rem;">
                 </div>
                 <div style="flex:1; text-align:center;">
-                  <div style="font-size:0.65rem; color:var(--text-dim); margin-bottom:4px;">kz</div>
+                  <div style="font-size:max(11px, 0.65rem); color:var(--text-dim); margin-bottom:4px;">kz</div>
                   <input id="kz-input" type="number" min="1" value="" placeholder="auto" style="width:100%; text-align:center; background:var(--bg-panel); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:5px; font-family:var(--font-mono); font-size:0.82rem;">
                 </div>
               </div>
-              <div style="font-size:0.65rem; color:var(--text-dim); margin-top:6px;">Leave blank for auto (separation = 0.07 Å⁻¹)</div>
+              <div style="font-size:max(11px, 0.65rem); color:var(--text-dim); margin-top:6px;">Leave blank for auto (separation = 0.07 Å⁻¹)</div>
             </div>
 
             <!-- Coordinate format -->
@@ -84,9 +92,9 @@ export class ProtocolSelectorPage {
                 <option value="angstrom">ATOMIC_POSITIONS {angstrom}</option>
                 <option value="crystal">ATOMIC_POSITIONS {crystal}</option>
               </select>
-              <div style="font-size:0.65rem; color:var(--text-dim); margin-top:6px;">
+              <div style="font-size:max(11px, 0.65rem); color:var(--text-dim); margin-top:6px;">
                 angstrom = Cartesian coordinates in Å<br>
-                crystal = fractional coordinates (a, b, c)
+                crystal = fractions of the cell pw.x builds (its primitive vectors for a centred ibrav)
               </div>
             </div>
           </div>
@@ -124,7 +132,7 @@ export class ProtocolSelectorPage {
       <div style="background: linear-gradient(135deg, rgba(0,212,255,0.08), rgba(124,58,237,0.06));
                   border:1px solid rgba(0,212,255,0.25); border-radius:12px; padding:18px 24px;
                   display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start;">
-        <div style="font-size:2rem; opacity:0.6;">🔬</div>
+        <div style="font-size:2rem; opacity:0.6;">⌬</div>
         <div style="flex:1; min-width:240px;">
           <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin-bottom:8px; font-weight:700;">Detected Crystallographic Info</div>
           <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:8px 24px; font-family:var(--font-mono); font-size:0.8rem; color:var(--text);">
@@ -159,7 +167,7 @@ export class ProtocolSelectorPage {
   // ─── When a protocol card is clicked ─────────────────────────────────────────
   _selectProtocol(proto) {
     if (!this.appState.cifData) {
-      alert('No structure loaded. Please open Structure-to-QE Studio and load a CIF file first.');
+      showMessage('No structure loaded. Please open Structure-to-QE Studio and load a CIF file first.', 'warning');
       return;
     }
     this._pendingProto = proto;
@@ -177,6 +185,30 @@ export class ProtocolSelectorPage {
     panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     this._populateIbravInfo(this.appState.cifData?.symmetry);
+    this._populateCellChoice(proto);
+  }
+
+  // ─── Full or primitive cell, checked on the atoms as they are now ─────────────
+  _populateCellChoice(proto) {
+    const select = this.container.querySelector('#cell-choice');
+    if (!select) return;
+    const cifData = this.appState.cifData, info = resolveQECell(proto.id, cifData, {}).primitive;
+    const wanted = info.available ? defaultCellChoice(proto.id) : 'full';
+    select.innerHTML = `<option value="full">Full cell (${cifData.atoms.length} atoms)</option><option value="primitive" ${info.available ? '' : 'disabled'}>Primitive cell${info.available ? ` (${info.atoms} atoms)` : ' — not available'}</option>`;
+    select.value = wanted;
+    this._cellNote(proto, info);
+  }
+
+  _cellNote(proto = this._pendingProto, info = resolveQECell(proto.id, this.appState.cifData, {}).primitive) {
+    const select = this.container.querySelector('#cell-choice'), note = this.container.querySelector('#cell-choice-note');
+    if (!select || !note) return;
+    const byIbrav = this._ibravOverride !== null && this._ibravOverride !== undefined;
+    select.disabled = byIbrav;
+    note.textContent = byIbrav ? 'Set by the ibrav override.'
+      : !info.available ? info.reason
+        : select.value === 'primitive' ? 'Same crystal with fewer atoms. Use a denser k mesh than for the full cell.'
+          : proto.id === 'band' ? 'All atoms are written with ibrav = 0. The bands of this cell are folded.'
+            : 'All atoms are written with ibrav = 0. The primitive cell is the same crystal and runs faster.';
   }
 
   // ─── Populate ibrav info panel ────────────────────────────────────────────────
@@ -222,10 +254,13 @@ export class ProtocolSelectorPage {
           this._ibravOverride = parseInt(select.value);
           if (note) note.style.display = 'block';
         }
+        if (this._pendingProto) this._cellNote();
       });
     }
 
 
+
+    this.container.querySelector('#cell-choice')?.addEventListener('change', () => this._cellNote());
 
     const cancelBtn = this.container.querySelector('#btn-ibrav-cancel');
     if (cancelBtn) {
@@ -239,7 +274,9 @@ export class ProtocolSelectorPage {
 
     const confirmBtn = this.container.querySelector('#btn-ibrav-confirm');
     if (confirmBtn) {
-      confirmBtn.addEventListener('click', () => this._generate());
+      confirmBtn.addEventListener('click', () => {
+        try { this._generate(); } catch (error) { showMessage(error.message, 'error'); }
+      });
     }
   }
 
@@ -248,7 +285,6 @@ export class ProtocolSelectorPage {
     const proto = this._pendingProto;
     if (!proto || !this.appState.cifData) return;
 
-    const sym     = this.appState.cifData.symmetry;
     const baseName = (this.appState.cifFilename || 'structure').replace('.cif', '');
     const prefix  = ['dos', 'band', 'charge', 'bader', 'phonon'].includes(proto.id) ? `'${baseName}'` : `'${baseName}_${proto.id}'`;
     const fname   = `${baseName}_${proto.id}.in`;
@@ -272,6 +308,7 @@ export class ProtocolSelectorPage {
     const genParams = {
       prefix,
       ibrav: ibravOverride !== null && ibravOverride !== undefined ? ibravOverride : undefined,
+      cellChoice: this.container.querySelector('#cell-choice')?.value || undefined,
       kx, ky, kz,
       coordFormat,
     };
@@ -389,7 +426,8 @@ export class ProtocolSelectorPage {
       cifData:    this.appState.cifData,
       params: {
         prefix,
-        ibrav:    ibravOverride !== null && ibravOverride !== undefined ? ibravOverride : (sym?.ibrav ?? 0),
+        ibrav:    genParams.ibrav,
+        cellChoice: genParams.cellChoice,
         kx, ky, kz,
         speciesParams: {},
       },

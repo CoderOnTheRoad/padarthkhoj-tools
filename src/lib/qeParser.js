@@ -145,72 +145,66 @@ export function parseQEOutput(text) {
   if (initVecs && initAtoms.length > 0)
     R.initial = { vecs: initVecs, params: cellVecsToParams(...initVecs), atoms: initAtoms, coordType: 'angstrom' };
 
-  // Only complete coordinate snapshots can be selected for display or export.
+  // ── Complete geometries only ────────────────────────────────────────────────
+  // An interrupted run can stop anywhere, also inside a list of atoms or in the middle of a number. A geometry is used
+  // only when it has the atom count pw.x printed, finite numbers and a whole cell.
   const declared = text.match(/number of atoms\/cell\s*=\s*(\d+)/i) || text.match(/\bnat\s*=\s*(\d+)/i);
   const expected = declared ? Number(declared[1]) : initAtoms.length || null;
   R.expectedAtomCount = expected;
-  const validCell = vecs => vecs?.length === 3 && vecs.every(v => v.length === 3 && v.every(Number.isFinite))
-    && Math.abs(dot(vecs[0], cross(vecs[1], vecs[2]))) > 1e-12;
-  const validAtoms = atoms => atoms.length > 0 && (!expected || atoms.length === expected)
-    && atoms.every(atom => [atom.x, atom.y, atom.z].every(Number.isFinite));
+  const wholeLine = j => j < lines.length - 1;   // the last line has no line end: its last number may be cut
+  const validCell = v => v?.length === 3 && v.flat().length === 9 && v.flat().every(Number.isFinite) && Math.abs(dot(v[0], cross(v[1], v[2]))) > 1e-12;
+  const validAtoms = a => a.length > 0 && (!expected || a.length === expected) && a.every(atom => [atom.x, atom.y, atom.z].every(Number.isFinite));
   if (R.initial && (!validCell(initVecs) || !validAtoms(initAtoms))) {
-    R.warnings.push('Initial coordinates are incomplete or invalid and were not selected.');
+    R.warnings.push(`The starting geometry is incomplete (${initAtoms.length} of ${expected ?? '?'} atoms) and was not used.`);
     R.initial = null;
   }
-  let currentCell = validCell(initVecs) ? initVecs : null;
-  let lastFinalBlock = null, openFinalBlock = null;
+  let cell = validCell(initVecs) ? initVecs : null, lastBlock = null, openBlock = null;
   const snapshots = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (/Begin final coordinates/i.test(line)) {
-      openFinalBlock = { closed: false, valid: true, snapshots: [] };
-      lastFinalBlock = openFinalBlock;
-    } else if (/End final coordinates/i.test(line)) {
-      if (openFinalBlock) { openFinalBlock.closed = true; openFinalBlock = null; }
-    } else if (/^\s*CELL_PARAMETERS/i.test(line)) {
+    if (/Begin final coordinates/i.test(line)) lastBlock = openBlock = { closed: false, valid: true, snapshot: null };
+    else if (/End final coordinates/i.test(line)) { if (openBlock) { openBlock.closed = true; openBlock = null; } }
+    else if (/^\s*CELL_PARAMETERS/i.test(line)) {
       const vecs = [], scale = cellParamScale(line, alat);
-      for (let j = i+1; j < lines.length && vecs.length < 3; j++) {
+      for (let j = i + 1; j < lines.length && vecs.length < 3; j++) {
         if (!lines[j].trim()) continue;
         const m = lines[j].match(/^\s*([-\d.Ee+]+)\s+([-\d.Ee+]+)\s+([-\d.Ee+]+)/);
-        if (!m) break;
-        vecs.push(m.slice(1,4).map(value => Number(value)*scale));
+        if (!m || !wholeLine(j)) break;
+        vecs.push(m.slice(1, 4).map(value => Number(value) * scale));
       }
-      currentCell = validCell(vecs) ? vecs : null;
-      if (!currentCell) {
-        R.warnings.push('Incomplete or invalid CELL_PARAMETERS block; dependent coordinates were not selected.');
-        if (openFinalBlock) openFinalBlock.valid = false;
-      }
+      cell = validCell(vecs) ? vecs : null;   // never pair new positions with an older cell
+      if (!cell) { R.warnings.push('An incomplete CELL_PARAMETERS block was skipped, with the positions that belong to it.'); if (openBlock) openBlock.valid = false; }
     } else if (/^\s*ATOMIC_POSITIONS/i.test(line)) {
-      const {scale, isCrystal} = atomPosUnit(line, alat), atoms = [];
-      for (let j = i+1; j < lines.length; j++) {
+      const { scale, isCrystal } = atomPosUnit(line, alat), atoms = [];
+      for (let j = i + 1; j < lines.length; j++) {
         if (!lines[j].trim() && !atoms.length) continue;
-        const m = lines[j].match(/^\s*([A-Za-z]+[0-9]*)\s+([-\d.Ee+]+)\s+([-\d.Ee+]+)\s+([-\d.Ee+]+)/);
-        if (!m) break;
-        atoms.push({elem:m[1].replace(/[0-9]+$/, ''),x:Number(m[2])*scale,y:Number(m[3])*scale,z:Number(m[4])*scale});
+        const m = lines[j].match(/^\s*([A-Za-z][\w-]*)\s+([-\d.Ee+]+)\s+([-\d.Ee+]+)\s+([-\d.Ee+]+)/);
+        if (!m || !wholeLine(j)) break;
+        atoms.push({ elem: m[1].replace(/[\d_-].*$/, ''), x: Number(m[2]) * scale, y: Number(m[3]) * scale, z: Number(m[4]) * scale });
       }
-      if (currentCell && validAtoms(atoms)) {
-        const snapshot = {vecs:currentCell,params:cellVecsToParams(...currentCell),atoms,coordType:isCrystal?'crystal':'angstrom'};
+      if (cell && validAtoms(atoms)) {
+        const snapshot = { vecs: cell, params: cellVecsToParams(...cell), atoms, coordType: isCrystal ? 'crystal' : 'angstrom' };
         snapshots.push(snapshot);
-        if (openFinalBlock) openFinalBlock.snapshots.push(snapshot);
+        if (openBlock) openBlock.snapshot = snapshot;
       } else {
-        R.warnings.push(`Incomplete or invalid ATOMIC_POSITIONS block (${atoms.length} rows; expected ${expected ?? 'unknown'}); it was not selected.`);
-        if (openFinalBlock) openFinalBlock.valid = false;
+        if (cell) R.warnings.push(`An incomplete ATOMIC_POSITIONS block was skipped (${atoms.length} of ${expected ?? '?'} atoms).`);
+        if (openBlock) openBlock.valid = false;
       }
     }
   }
   R.nSteps = snapshots.length;
-  const finalSnapshot = lastFinalBlock?.snapshots.at(-1);
-  R.finalCoordinatesComplete = Boolean(expected && lastFinalBlock?.closed && lastFinalBlock.valid && finalSnapshot);
-  // isRelaxed is retained for compatibility and denotes a complete final-coordinate
-  // block, not independent certification of electronic or ionic convergence.
+  const latest = snapshots.at(-1);
+  // Final only when the last final block is whole, closed, and nothing was written after it (pw.x may go on relaxing)
+  R.finalCoordinatesComplete = Boolean(expected && lastBlock?.closed && lastBlock.valid && lastBlock.snapshot && lastBlock.snapshot === latest);
+  // isRelaxed means "complete final coordinates"; it does not certify electronic or ionic convergence
   R.isRelaxed = R.finalCoordinatesComplete;
-  if (R.finalCoordinatesComplete) R.final = {...finalSnapshot,source:'final'};
+  if (R.finalCoordinatesComplete) R.final = { ...latest, source: 'final' };
   else {
-    if (lastFinalBlock) R.warnings.push('Final-coordinate block is incomplete or cannot be validated; using the latest complete geometry.');
-    if (!expected) R.warnings.push('Expected atom count is unavailable; final-coordinate completeness cannot be certified.');
-    const latest = snapshots.at(-1);
-    if (latest) R.final = {...latest,source:'latest'};
-    else if (R.initial) R.final = {...R.initial,source:'initial'};
+    if (lastBlock?.closed && lastBlock.valid && lastBlock.snapshot && lastBlock.snapshot !== latest) R.warnings.push('The run went on after its final coordinates and stopped, so the newest complete geometry is used.');
+    else if (lastBlock) R.warnings.push('The final coordinates are incomplete, so they are not used as final.');
+    if (!expected) R.warnings.push('The file does not say how many atoms there are, so completeness cannot be checked.');
+    if (latest) R.final = { ...latest, source: 'latest' };
+    else if (R.initial) R.final = { ...R.initial, source: 'initial' };
   }
 
   return R;
@@ -240,7 +234,7 @@ export function generateCIF(structure, filename) {
 
   const fn = (filename || 'structure').replace(/\.(out|log|pwout|txt)$/i, '');
 
-  let cif = `# Generated by QE Studio\n# Source: ${filename}\n# Date: ${date}\n\n`;
+  let cif = `# Generated by Padarthkhoj Tools\n# Source: ${filename}\n# Date: ${date}\n\n`;
   cif += `data_${fn.replace(/[^A-Za-z0-9_]/g, '_')}\n\n`;
   cif += `_cell_length_a  ${a.toFixed(8)}\n`;
   cif += `_cell_length_b  ${b.toFixed(8)}\n`;

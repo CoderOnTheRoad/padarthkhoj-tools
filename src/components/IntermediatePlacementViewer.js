@@ -5,6 +5,7 @@ import { VisSelectViewer } from './VisSelectViewer.js';
 export class IntermediatePlacementViewer extends VisSelectViewer {
   constructor(canvas) {
     super(canvas);
+    this.singleSelect = true;   // one anchor atom at a time: no box, All or Invert in the toolbar
     this.activeIndex = -1;
     this.viewLocked = false;
     this.placementObjects = [];
@@ -27,6 +28,15 @@ export class IntermediatePlacementViewer extends VisSelectViewer {
     this.activeIndex = index;
     this._refreshVisuals();
     this.onSelectionChange?.([index]);
+  }
+
+  /** Mark an atom as the active site without telling the page (undo, opening a project). */
+  selectActive(index) {
+    this.selected.clear();
+    this._selOrder = index >= 0 ? [index] : [];
+    if (index >= 0) this.selected.set(index, 0);
+    this.activeIndex = index;
+    this._refreshVisuals();
   }
 
   setViewLocked(locked) {
@@ -86,7 +96,7 @@ export class IntermediatePlacementViewer extends VisSelectViewer {
     const atomMeshes = showAtoms ? atoms.map((atom,index) => {
       const element = ELEMENTS[atom.element] || { r:1,color:'#aaa' };
       const mesh = new THREE.Mesh(new THREE.SphereGeometry(Math.min(element.r*.58,.75),20,16), new THREE.MeshPhongMaterial({ color:valid?new THREE.Color(element.color):0xf87171, emissive:atom.binding?0xf59e0b:0x8b5cf6, emissiveIntensity:atom.binding?.95:.58 }));
-      mesh.position.set(atom.x-centre.cx,atom.y-centre.cy,atom.z-centre.cz); mesh.userData.intermediateAtom=index; this.scene.add(mesh); this.placementObjects.push(mesh); return mesh;
+      mesh.position.set(atom.x-centre.cx,atom.y-centre.cy,atom.z-centre.cz); mesh.userData.intermediateAtom=index; mesh.userData.keyElement=atom.element; this.scene.add(mesh); this.placementObjects.push(mesh); return mesh;
     }) : [];
     this.dragTargets = [anchorMesh, ...atomMeshes];
   }

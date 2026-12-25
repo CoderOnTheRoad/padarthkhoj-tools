@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structure Builder methods · PadarthKhoj</title>
+<meta name="description" content="How the PadarthKhoj Surface & Molecule Builder makes slabs, finds and imposes symmetry, builds and places molecules, passivates dangling bonds, cuts clusters and matches heterostructure lattices — with references.">
+<link rel="icon" href="../favicon.svg">
+<style>
+:root { --bg:#fbfaf7; --panel:#ffffff; --ink:#1d2129; --muted:#5d6472; --line:#e3e1db; --accent:#2f5fa8; --accent-soft:#e8eef8; --warn:#8a5a00; --warn-soft:#fbf1dc; --code:#f3f2ee; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14161b; --panel:#1b1e24; --ink:#e6e8ec; --muted:#9aa2b1; --line:#2c313a; --accent:#8ab0ee; --accent-soft:#1e2a3d; --warn:#e8bd6a; --warn-soft:#2e2615; --code:#22262e; } }
+:root[data-theme="dark"] { --bg:#14161b; --panel:#1b1e24; --ink:#e6e8ec; --muted:#9aa2b1; --line:#2c313a; --accent:#8ab0ee; --accent-soft:#1e2a3d; --warn:#e8bd6a; --warn-soft:#2e2615; --code:#22262e; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+h1, h2, h3, nav, .toc, table th, .tag { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.01em; }
+.lede { color: var(--muted); font-size: 1.08rem; margin: 0 0 24px; }
+h2 { font-size: 1.3rem; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+h3 { font-size: 1.02rem; margin: 22px 0 6px; }
+a { color: var(--accent); }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .86em; background: var(--code); padding: 1px 5px; border-radius: 4px; }
+.formula { display:block; margin: 8px 0; padding: 8px 12px; background: var(--accent-soft); border-radius: 6px; font-family: ui-monospace, Menlo, monospace; font-size: .9em; overflow-x:auto; }
+.note { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+.back { display:inline-block; margin-bottom: 20px; font: 14px system-ui, sans-serif; text-decoration: none; }
+.toc { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 18px; font-size: .92rem; }
+.toc a { text-decoration: none; }
+.checked { font: .9rem system-ui, sans-serif; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+.checked b { color: var(--ink); }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .92rem; }
+td, th { padding: 4px 12px 4px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: .85rem; }
+.refs li { margin-bottom: 10px; } .refs .why { display:block; color: var(--muted); font-size: .92rem; }
+.cite { text-decoration: none; font-size: .85em; }
+@media (max-width: 560px) { h1 { font-size: 1.5rem; } }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← PadarthKhoj</a>
+<h1>Surface &amp; Molecule Builder: methods</h1>
+<p class="lede">What each tool of the builder does, the method behind it, how it was checked, and when to be careful. Every structure it makes is a starting point for DFT: relax it before you trust energies.</p>
+<ul class="toc">
+  <li><a href="#windows">Several windows</a></li><li><a href="#measure">Measuring and the scale bar</a></li><li><a href="#editing">Editing, selection, bonds</a></li><li><a href="#supercell">Supercells and vacuum</a></li><li><a href="#slabs">Slabs and terminations</a></li>
+  <li><a href="#symmetry">Finding and imposing symmetry</a></li><li><a href="#molecules">Molecule library and PubChem</a></li><li><a href="#build">Building molecules</a></li>
+  <li><a href="#sites">Adsorption sites and live bonding</a></li><li><a href="#passivation">Passivation</a></li><li><a href="#clusters">Clusters, nanoparticles, flakes</a></li>
+  <li><a href="#hetero">Heterostructures and lattice mismatch</a></li><li><a href="#qe">Writing the pw.x input</a></li><li><a href="#references">References</a></li>
+</ul>
+
+<h2 id="windows">Several windows</h2>
+<p>Every file, example, molecule, empty box and tool result opens in its own <b>window</b>; opening another one never replaces what you have. The windows are listed as tabs above the viewer (＋ opens a new one, × closes one, ↺ Reopen brings back the last one closed). Show them as <b>tabs</b>, <b>two side by side</b>, <b>four</b>, or as <b>floating windows</b> you can move and resize. Each window keeps its own view, selection and undo history; the side panel always works on the active window (highlighted). With <b>Link views</b>, rotating one window rotates the others the same way.</p>
+<p>The windows work together:</p>
+<ul><li>one <b>clipboard</b> for all windows: copy in one, paste in another;</li>
+<li><b>drag</b> selected atoms out of one window and drop them on another window (they are copied where you drop them) or on a window’s tab;</li>
+<li><b>Send to another window</b> (Edit tab) sends the selection or the whole structure to any window or to a new one;</li>
+<li>tools take their inputs from open windows: the bulk for a slab, the top layer of a heterostructure, the molecule to place on a surface;</li>
+<li><b>Compare two windows</b> (Structure tab): formula, cell lengths and the shift of every atom, e.g. before and after a relaxation;</li>
+<li>results (slab, cluster, heterostructure, standard cells) open in a new window, so the original stays as it was (this can be switched off).</li></ul>
+<p><b>⇱ Pop out</b> moves a window into its own browser window, for example onto a second monitor. It stays connected to the main builder through the browser’s BroadcastChannel: edits there show up in the main builder, the clipboard and “Send to” work both ways, and “Back to the main window” returns it. This works between windows of the same browser on the same computer. The open windows are kept when you switch to another tool or reload the page, and “Save project” stores them all. Other tools can send a structure here with “Open in Builder” (Structure Gallery, Structure-to-QE Studio, QE Output Studio).</p>
+
+<h2 id="measure">Measuring and the scale bar</h2>
+<p>The ruler button of every 3D viewer on the site (in the builder: top right of each window) opens the same tools:</p>
+<ul><li><b>Distance, angle, dihedral</b>: pick the type and click 2, 3 or 4 atoms (for an angle the middle atom is the corner). The value is drawn on the structure and listed; measurements can be removed or saved as CSV. With “Periodic” on, each atom is taken at its nearest image, so a bond across the cell edge gives the bond length. In the builder the values follow the atoms while you move them, and a measurement is dropped when its atoms are deleted.</li>
+<li><b>Scale bar</b> (off by default): a bar of a round length (1, 2, 5, 10 Å …) that follows the zoom. One pixel at the view centre covers 2·d·tan(fov/2)/H ångström (d: camera distance, H: view height in pixels).</li>
+<li><b>Orthographic / perspective</b>: switching the scale bar on switches to the orthographic view, where the bar holds at every depth (a 3° lens seen from far away: sizes differ by about 1 % across a cell). You can switch back to perspective; the bar then holds at the depth of the view centre only, and says so.</li>
+<li><b>Cell lengths on the edges</b>: a, b and c written on the cell edges.</li>
+<li><b>Tick marks on the cell edges</b>: a tick every 1 Å (longer and numbered every 5 Å) along a, b and c, drawn in 3D, so the cell itself is a ruler.</li>
+<li><b>Ruler</b>: “Add ruler” puts a graduated line on the view. Drag it to move it; drag an end to stretch or turn it. An end dropped on an atom sticks to that atom (yellow end). Between two atoms the ruler reads the true distance between them and follows the structure when you rotate it. With a free end it reads the distance <i>as seen on the screen</i>: right for things that lie across the view — layer spacings, slab thickness, the vacuum gap when you look along a cell axis — and too short for anything tilted towards you. Adding a ruler switches to the orthographic view, where the reading does not depend on depth. Double-click a ruler to remove it.</li></ul>
+<p>The scale bar is drawn on images saved from the viewers while it is on; measurements and cell lengths are part of the picture.</p>
+
+<h2 id="editing">Editing, selection and bonds</h2>
+<p>Select atoms by clicking (Shift adds), by dragging a box over empty space (Shift adds, Ctrl/⌘ removes), by element, by height (a layer), by distance from an atom, or as a whole molecule (all atoms connected by bonds). Selected atoms can be copied, cut, pasted, deleted, changed to another element, fixed for relaxations, moved by a vector or turned about an axis — or dragged with the mouse (Shift-drag turns them). Every step can be undone.</p>
+<p>Pasting puts the atoms where they were copied from, at the centre of the view or next to a selected atom. A pasted atom that lands within 0.3 Å of an existing atom of the same element is merged with it (no duplicates); atoms closer than 0.6 × the sum of covalent radii to anything else are reported as clashes. Copied groups that cross the cell edge are made whole first, by walking along their bonds.</p>
+<h3>What “deleting a bond” means</h3>
+<p>DFT codes do not store bonds: the viewer draws one when two atoms are closer than 1.15 × the sum of their covalent radii (Cordero <i>et al.</i> <a class="cite" href="#ref-cordero">[1]</a>). So the builder offers two different things:</p>
+<ul><li><b>Hide bond</b> — the picture only; the atoms stay where they are. Hidden bonds are saved in the project file.</li>
+<li><b>Break bond</b> — a real change: the side of the second atom is moved away along the bond by the distance you choose (only that atom if the bond is part of a ring, which cannot be split). Optionally both new ends get a hydrogen along the old bond direction.</li></ul>
+<p>In the molecule builder bonds are explicit (with orders), because they decide where hydrogens go and how the force field treats the molecule.</p>
+
+<h2 id="supercell">Supercells and vacuum</h2>
+<p>A supercell is written as a whole-number matrix <i>M</i> whose rows give the new vectors in terms of the old ones:</p>
+<span class="formula">a′ᵢ = Σⱼ Mᵢⱼ aⱼ,   atoms × |det M|</span>
+<p>Presets include the common surface cells (2×2, 3×3, √3×√3 R30°, √2×√2 R45° / c(2×2), √7×√7 R19.1°). The builder checks that the result holds exactly |det M| times the atoms.</p>
+<p>Vacuum is set as the empty gap measured <b>perpendicular to the other two cell vectors</b>, so a tilted (monoclinic, hexagonal) cell gets the gap you ask for, not a shorter one. The atoms are first made contiguous along that axis (the largest empty gap is moved to the cell edge), then the axis is stretched without changing its direction. With a real gap the structure is treated as a slab: no bonds across the vacuum and one k-point along it.</p>
+
+<h2 id="slabs">Slabs and terminations</h2>
+<h3>The surface cell</h3>
+<p>For a plane (h k l) the builder finds two shortest lattice vectors lying in the plane and a third lattice vector out of it, such that the three hold exactly one bulk cell (|det| = 1). This is the algorithm of ASE’s <code>ase.build.surface</code> <a class="cite" href="#ref-ase">[2]</a>, related to the slab generator of pymatgen <a class="cite" href="#ref-sun">[3]</a>. The height of this oriented cell along the surface normal is the interplanar spacing</p>
+<span class="formula">d(hkl) = 1 / |h b₁ + k b₂ + l b₃|   (bᵢ: reciprocal vectors without 2π)</span>
+<p>Four-index hexagonal notation (h k i l) is accepted (i must equal −(h + k)); indices with a common factor are reduced. Miller indices refer to the cell as loaded — for the conventional indices of a centred lattice, first convert to the conventional standard cell in the Symmetry tab.</p>
+<h3>Terminations</h3>
+<p>The atoms of one oriented cell lie on a few <b>atomic planes</b> (heights within 0.2 Å are one plane). Every gap between two neighbouring planes is a possible cut, i.e. a termination. Terminations whose planes come in the same order with the same spacings are the same and are listed once. For each the builder shows:</p>
+<ul><li>the top and bottom plane and the full sequence of planes;</li>
+<li>the gap width — wide gaps are natural cleavage planes;</li>
+<li>the number of bulk bonds cut, per nm² — fewer broken bonds usually means a lower surface energy;</li>
+<li>Tasker’s classification <a class="cite" href="#ref-tasker">[4]</a>, when formal oxidation states can be assigned (anions from the most electronegative elements, cations from their common states, total charge zero): <b>type I</b> neutral planes; <b>type II</b> charged planes but no dipole in the repeat unit (e.g. F–Ca–F in CaF₂(111)); <b>type III</b> a dipole in the repeat unit — a polar surface, e.g. NaCl(111), which in reality reconstructs and in DFT needs care.</li></ul>
+<p>The slab is built from the chosen number of atomic planes. “Same plane on top and bottom” removes top planes until both surfaces match (this also removes most of the slab’s dipole). The bottom planes can be fixed for relaxations. In the Surface tab the plane is drawn through the crystal — orange for the cut, faint blue for every atomic plane — before you build.</p>
+<div class="checked"><b>Checked</b> against ASE 3.29 for 77 planes of 24 crystals (fcc, bcc, hcp metals, diamond and zincblende semiconductors, rocksalt, fluorite, perovskite, rutile, anatase, corundum, wurtzite, graphite, MoS₂, h-BN): surface cell, d, the atoms of one cell, and every interatomic distance of a three-repeat slab. One difference is deliberate: when the surface basis is left-handed, ASE’s final rotation is a mirror (z → −z); the builder reverses the third vector instead, so the crystal’s handedness is kept (it matters for chiral crystals).</div>
+
+<h2 id="symmetry">Finding and imposing symmetry</h2>
+<p>Crystals and slabs: <b>moyo</b>, the successor of spglib by the same developers <a class="cite" href="#ref-spglib">[5]</a>, runs in the browser (WebAssembly). It returns the space group (Hermann–Mauguin symbol and number), point group, crystal system, Pearson symbol, Wyckoff letters and site symmetries, and every operation in the input basis. The tolerance (Å) is how far atoms may be from exact symmetric positions: a larger value finds the intended symmetry of a relaxed or noisy structure; too large a value finds symmetry that is not there. For a slab the space group of the slab cell is shown, and whether top and bottom are equivalent.</p>
+<p><b>Imposing</b> a space group keeps the crystal’s orientation and origin. The cell’s metric tensor is averaged over the operations, <span class="formula">G′ = (1/|G|) Σ Rᵀ G R</span>and the new cell is rotated back onto the old one. Each atom is moved to the average of its images under all operations (with the right lattice translation), which is exactly symmetric. The builder reports the largest shift and refuses when atoms do not map onto each other at the tolerance. “Conventional” and “primitive standard cell” give moyo’s standardised cells.</p>
+<p>Molecules: the <b>point group</b> is found from the operations that map the molecule onto itself within the tolerance. Candidate axes and planes come from the principal axes of inertia and from the atoms of the smallest shells (atoms of one element at one distance from the centre of mass); rotations up to C₈, mirror planes, inversion and the improper axis S₂ₙ are tested, and the group is named with the usual Schoenflies flow chart (cubic groups T, Td, Th, O, Oh, I, Ih when there are several axes of order ≥ 3; Dₙ, Dₙh, Dₙd when there are n C₂ axes perpendicular to the main axis; otherwise Cₙ, Cₙv, Cₙh, S₂ₙ, Cs, Ci, C₁; linear molecules C∞v or D∞h). The axes and mirror planes are drawn in the viewer. Imposing a point group averages each atom over its images, repeated until the group is exact.</p>
+<div class="checked"><b>Checked</b>: space groups and numbers of operations equal spglib’s for every CIF in the benchmark set (40 crystals); for eight crystals, random displacements of ±2 mÅ lower the symmetry, the right group is found at 0.02 Å, and after imposing it holds at 10⁻⁵ Å. Point groups of 33 library molecules (C₂v water to Oₕ cubane and D₆ₕ coronene) are as known.</div>
+
+<h2 id="molecules">Molecule library and PubChem</h2>
+<p>The library holds about a hundred molecules. Their geometries are of two kinds, and each entry says which:</p>
+<ul><li><b>Experimental</b> (25 small molecules: H₂ … benzene): gas-phase geometries from the NIST Computational Chemistry Comparison and Benchmark Database <a class="cite" href="#ref-cccbdb">[6]</a>, written from the listed bond lengths and angles (e.g. water: O–H 0.958 Å, H–O–H 104.5°).</li>
+<li><b>Force field</b> (about 70 larger molecules: alcohols, acids, aromatics, heterocycles, solvents, MOF linkers, ligands): 3D structures generated from SMILES <a class="cite" href="#ref-smiles">[7]</a> with OpenChemLib <a class="cite" href="#ref-ocl">[8]</a> and minimised with the MMFF94s force field <a class="cite" href="#ref-mmff">[9]</a>. These are good starting geometries, not experimental structures.</li>
+<li>The adsorbate fragments (*OH, *OOH, *COOH, *NNH …) of the Reaction Pathways tools, with their binding atom.</li></ul>
+<p><b>PubChem search</b> (online) asks PubChem’s PUG REST service <a class="cite" href="#ref-pubchem">[10]</a> for the compound, and uses PubChem’s 3D conformer when there is one (computed by PubChem, also with MMFF94s); otherwise the 3D structure is built here from PubChem’s SMILES. The PubChem compound ID and a link are shown. The source stays with the atoms — through placing, copying and pasting, slabs, clusters and heterostructures — and is written into every file you save: a <code># Source:</code> line in CIF and XSF, a <code>! Source:</code> comment inside &amp;CONTROL of the pw.x input, the title line of POSCAR, a <code>source=</code> key in XYZ and the comment line of MOL (PubChem CID, link, retrieval date). PubChem data come from the U.S. National Library of Medicine; please credit PubChem when you use them.</p>
+
+<h2 id="build">Building molecules</h2>
+<ul><li><b>SMILES</b>: type a SMILES string (e.g. <code>CCO</code> ethanol, <code>c1ccccc1</code> benzene, <code>OC(=O)c1ccccc1</code> benzoic acid); hydrogens are added and a 3D structure is generated and minimised (OpenChemLib, MMFF94s).</li>
+<li><b>Grow</b>: select an atom, pick an element and bond order; the new atom goes in the free direction of the ideal shape for the atom’s neighbours (linear, trigonal or tetrahedral), at the sum of covalent radii (shortened for double and triple bonds).</li>
+<li><b>Bond orders</b> between two selected atoms (single, double, triple, none).</li>
+<li><b>Add hydrogens</b> fills the usual valences (C 4, N 3, O 2, S 2 …, counting bond orders), along the ideal shape.</li>
+<li><b>Clean geometry</b> minimises with MMFF94s. It works for organic molecules (H, C, N, O, F, Si, P, S, Cl, Br, I) with complete valences; it has no parameters for metals.</li></ul>
+
+<h2 id="sites">Adsorption sites and live bonding</h2>
+<p>The top layer of a slab is treated as a 2D periodic set of points. Sites are: <b>top</b> (on an atom), <b>bridge</b> (half way between nearest neighbours) and <b>hollow</b> — the vertices of the Voronoi diagram of the top layer, i.e. centres of empty circles through three or four atoms. Three-fold hollows are named <b>hcp</b> when an atom of the second layer lies directly below and <b>fcc</b> otherwise on close-packed surfaces (the usual convention; cf. <a class="cite" href="#ref-montoya">[11]</a>). Equivalent sites are listed once per cell.</p>
+<p>The molecule is put with its binding atom over the site, “upright” (pointing away from the surface), “flat” (its plane parallel to the surface) or as it is, then turned by the spin and tilt angles. The default height places the binding atom at the sum of covalent radii from the site’s atoms: h = √(L² − ρ²), with ρ the in-plane distance from the site to those atoms. Afterwards the molecule stays selected: drag it to move it, Shift-drag to turn it; the bonds are recomputed while you move, and the nearest contact is shown (green: bonded, red: too close).</p>
+
+<h2 id="passivation">Passivation</h2>
+<p>Slabs and clusters made by the builder remember, for each atom, the bulk site it came from. A bond that site has in the bulk but the atom no longer has is a <b>dangling bond</b>. It gets a hydrogen along exactly that bulk bond direction, at the element’s X–H bond length (Si–H 1.48 Å, C–H 1.09 Å, Ge–H 1.53 Å, N–H 1.01 Å, O–H 0.97 Å …). This is how H-terminated nanocrystals are usually built (e.g. <a class="cite" href="#ref-ogut">[12]</a>). For a structure opened from a file (no bulk reference) the missing directions complete the ideal shape (tetrahedral, trigonal …) of the element’s highest coordination; check those.</p>
+<ul><li><b>Pseudo-hydrogens</b> for compound semiconductors: an atom with Zv valence electrons and N bulk neighbours puts Zv/N electrons into each bond, so the passivating atom gets nuclear charge <span class="formula">q = 2 − Zv / N</span>(Ga 1.25, As 0.75; Zn 1.5, Se 0.5) and every bond holds two electrons <a class="cite" href="#ref-huang">[13]</a>. They are labelled (H1p25, H0p75) and need pseudopotentials generated for those charges.</li>
+<li><b>H / OH</b> for oxides: H on under-coordinated anions, OH on under-coordinated cations (a water-like termination). The M–O–H geometry is linear to start with; relax it.</li>
+<li>“Remove atoms that would need 3 or more” drops atoms that would become XH₃ groups (and repeats), the usual way to avoid crowded corners. Added H closer than 1.4 Å to each other are reported.</li></ul>
+<div class="checked"><b>Checked</b>: Si(100) gets dihydrides (2 H per surface atom), Si(111) monohydrides along the normal; GaAs pseudo-hydrogens 1.25 / 0.75; rutile TiO₂(110) gets OH on Ti and H on O.</div>
+
+<h2 id="clusters">Clusters, nanoparticles and flakes (removing periodicity)</h2>
+<p>A finite piece is cut from a crystal that is large enough around the chosen centre:</p>
+<ul><li><b>Sphere</b> of a given radius. Atom-centred and between-atom centres give different clusters.</li>
+<li><b>Polyhedron</b>: planes (h k l) at chosen distances from the centre; optionally every plane of the family {h k l} under the crystal’s point group (found with moyo).</li>
+<li><b>Wulff shape</b> <a class="cite" href="#ref-wulff">[14]</a>: the equilibrium shape for surface energies γ — each plane at a distance proportional to its γ. Use surface energies from your own slab calculations.</li>
+<li><b>Flake</b> of a 2D layer (graphene, h-BN, MoS₂ …): hexagon, triangle, square or circle in the a–b plane through the whole layer; rotate a hexagon by 30° to switch zigzag and armchair edges.</li>
+<li>Or keep the <b>selected atoms</b>.</li></ul>
+<p>Atoms left with fewer neighbours than a threshold are removed (repeatedly). The dangling bonds are then passivated against the bulk as above, and the cluster can be put in a box with vacuum on every side. In pw.x use a Γ-point calculation and <code>assume_isolated = 'mt'</code> (Martyna–Tuckerman <a class="cite" href="#ref-mt">[15]</a>) for an isolated cluster.</p>
+<div class="checked"><b>Checked</b>: atom-centred Si spheres of radius 4.6, 5.6 and 7.2 Å give the well-known Si₂₉H₃₆, Si₃₅H₃₆ and Si₈₇H₇₆, with Si–H 1.48 Å and no H closer than 1.4 Å; a graphene flake around a hexagon centre gives coronene C₂₄H₁₂.</div>
+
+<h2 id="hetero">Heterostructures and lattice mismatch</h2>
+<p>Two layers fit together periodically only when a supercell of one is (almost) the same as a supercell of the other. The search follows Zur and McGill <a class="cite" href="#ref-zur">[16]</a> (also used by pymatgen <a class="cite" href="#ref-pmg">[17]</a>; a related method is CellMatch <a class="cite" href="#ref-cellmatch">[18]</a>):</p>
+<ol><li>All supercells of each surface lattice up to a maximum area are listed once each, in Hermite normal form <span class="formula">M = [[a, b], [0, d]],  a·d = n,  0 ≤ b &lt; d</span></li>
+<li>Each supercell is reduced to its shortest vectors (Lagrange–Gauss reduction).</li>
+<li>Supercells of A and B with nearly equal areas are compared: the two vector lengths and the angle between them.</li></ol>
+<p>For a match, the deformation that makes B fit A exactly is <span class="formula">F = U_A · U_B⁻¹,   F = R · U  (polar decomposition),   ε = U − 1</span>R is the rotation between the layers (the <b>twist</b>), and ε the strain (2×2, symmetric). The table reports the largest and the mean principal strain, the mismatch along each matched vector, (|a_A| − |a_B|) / |a_B| (the familiar f = (a_s − a_l)/a_l in the simplest case), the number of atoms and the twist. A ★ marks the Pareto front: no other match is both smaller and less strained. Twists that differ by a rotation symmetry of the layers (found with moyo) are the same interface and are listed once; plain multiples of a smaller match are dropped.</p>
+<p>When building, the strain can go into the top layer, the bottom layer, or be split (both meet half way). B is placed at the chosen interlayer distance above A (about 3.2–3.5 Å for van der Waals stacks) with an optional lateral shift (stacking registry). For twisted identical layers the moiré period is L = a / (2 sin(θ/2)). Turn on a dispersion correction such as DFT-D3 <a class="cite" href="#ref-d3">[19]</a> for van der Waals interfaces.</p>
+<div class="checked"><b>Checked</b> against pymatgen’s ZSLGenerator with the same tolerances for eight interfaces (graphene/h-BN, Ni(111)/graphene, Cu(111)/graphene, MoS₂/graphene, Pt(111)/MoS₂, Au(111)/MoS₂, SrTiO₃/Si(001), TiO₂(110)/SrTiO₃(001)): the same smallest coincidence cell. Graphene/h-BN: 1×1 with 1.6 % mismatch; twisted bilayer graphene: the commensurate angles 21.79° and 13.17° without strain.</div>
+
+<h2 id="qe">Writing the pw.x input</h2>
+<p>“Save as” writes CIF, POSCAR, the pw.x input, XSF, XYZ or MOL; fixed atoms are kept where the format allows (pw.x <code>if_pos</code>, POSCAR selective dynamics, extended XYZ). Slabs get one k-point along c. When the two surfaces differ, the <b>dipole correction</b> <a class="cite" href="#ref-bengtsson">[20]</a> can be switched on: <code>tefield</code> and <code>dipfield</code> in &amp;CONTROL, <code>edir = 3</code>, and the sawtooth (<code>emaxpos</code>, <code>eopreg</code>) placed in the middle of the vacuum.</p>
+<div class="note"><b>Remember:</b> force-field molecules, starting adsorption heights, passivating atoms and the strained layer of a heterostructure are starting points. Relax with DFT, check convergence with slab thickness and vacuum, and use pseudopotentials made for any pseudo-hydrogens.</div>
+
+<h2 id="references">References</h2>
+<ol class="refs">
+<li id="ref-cordero">B. Cordero <i>et al.</i>, “Covalent radii revisited”, <i>Dalton Trans.</i> 2832 (2008). <a href="https://doi.org/10.1039/b801115j">doi:10.1039/b801115j</a><span class="why">Covalent radii used for bonds, clashes and default heights.</span></li>
+<li id="ref-ase">A. H. Larsen <i>et al.</i>, “The atomic simulation environment — a Python library for working with atoms”, <i>J. Phys.: Condens. Matter</i> <b>29</b>, 273002 (2017). <a href="https://doi.org/10.1088/1361-648X/aa680e">doi:10.1088/1361-648X/aa680e</a><span class="why">Surface-cell algorithm; reference for the slab benchmark.</span></li>
+<li id="ref-sun">W. Sun and G. Ceder, “Efficient creation and convergence of surface slabs”, <i>Surf. Sci.</i> <b>617</b>, 53–59 (2013). <a href="https://doi.org/10.1016/j.susc.2013.05.016">doi:10.1016/j.susc.2013.05.016</a><span class="why">Slab generation and terminations as in pymatgen.</span></li>
+<li id="ref-tasker">P. W. Tasker, “The stability of ionic crystal surfaces”, <i>J. Phys. C: Solid State Phys.</i> <b>12</b>, 4977 (1979). <a href="https://doi.org/10.1088/0022-3719/12/22/036">doi:10.1088/0022-3719/12/22/036</a><span class="why">Type I / II / III surfaces.</span></li>
+<li id="ref-spglib">A. Togo, K. Shinohara and I. Tanaka, “Spglib: a software library for crystal symmetry search”, <i>Sci. Technol. Adv. Mater.: Methods</i> <b>4</b>, 2384822 (2024). <a href="https://doi.org/10.1080/27660400.2024.2384822">doi:10.1080/27660400.2024.2384822</a> · moyo: <a href="https://github.com/spglib/moyo">github.com/spglib/moyo</a><span class="why">Space groups, Wyckoff positions, standard cells.</span></li>
+<li id="ref-cccbdb">R. D. Johnson III (ed.), <i>NIST Computational Chemistry Comparison and Benchmark Database</i>, NIST Standard Reference Database 101. <a href="https://cccbdb.nist.gov">cccbdb.nist.gov</a><span class="why">Experimental geometries of the small library molecules.</span></li>
+<li id="ref-smiles">D. Weininger, “SMILES, a chemical language and information system”, <i>J. Chem. Inf. Comput. Sci.</i> <b>28</b>, 31 (1988). <a href="https://doi.org/10.1021/ci00057a005">doi:10.1021/ci00057a005</a></li>
+<li id="ref-ocl">T. Sander, J. Freyss, M. von Korff and C. Rufener, “DataWarrior: an open-source program for chemistry aware data visualization and analysis”, <i>J. Chem. Inf. Model.</i> <b>55</b>, 460 (2015) (OpenChemLib is its chemistry library). <a href="https://doi.org/10.1021/ci500588j">doi:10.1021/ci500588j</a> · <a href="https://github.com/cheminfo/openchemlib-js">openchemlib-js</a><span class="why">SMILES, 3D conformers and the force field in the browser.</span></li>
+<li id="ref-mmff">T. A. Halgren, “Merck molecular force field. I.”, <i>J. Comput. Chem.</i> <b>17</b>, 490 (1996); “MMFF VI. MMFF94s option for energy minimization studies”, <i>J. Comput. Chem.</i> <b>17</b>, 616 (1996).<span class="why">MMFF94s, the force field of the library and of “Clean geometry”.</span></li>
+<li id="ref-pubchem">S. Kim <i>et al.</i>, “PubChem 2023 update”, <i>Nucleic Acids Res.</i> <b>51</b>, D1373 (2023). <a href="https://doi.org/10.1093/nar/gkac956">doi:10.1093/nar/gkac956</a><span class="why">Online molecule search.</span></li>
+<li id="ref-montoya">J. H. Montoya and K. A. Persson, “A high-throughput framework for determining adsorption energies on solid surfaces”, <i>npj Comput. Mater.</i> <b>3</b>, 14 (2017). <a href="https://doi.org/10.1038/s41524-017-0017-z">doi:10.1038/s41524-017-0017-z</a><span class="why">Adsorption sites from the Delaunay / Voronoi construction (pymatgen AdsorbateSiteFinder).</span></li>
+<li id="ref-ogut">S. Öğüt, J. R. Chelikowsky and S. G. Louie, “Quantum confinement and optical gaps in Si nanocrystals”, <i>Phys. Rev. Lett.</i> <b>79</b>, 1770 (1997). <a href="https://doi.org/10.1103/PhysRevLett.79.1770">doi:10.1103/PhysRevLett.79.1770</a><span class="why">H-passivated spherical clusters cut from bulk Si.</span></li>
+<li id="ref-huang">X. Huang, E. Lindgren and J. R. Chelikowsky, “Surface passivation method for semiconductor nanostructures”, <i>Phys. Rev. B</i> <b>71</b>, 165328 (2005). <a href="https://doi.org/10.1103/PhysRevB.71.165328">doi:10.1103/PhysRevB.71.165328</a><span class="why">Fractionally charged pseudo-hydrogens.</span></li>
+<li id="ref-wulff">G. Wulff, “Zur Frage der Geschwindigkeit des Wachsthums und der Auflösung der Krystallflächen”, <i>Z. Kristallogr.</i> <b>34</b>, 449 (1901).<span class="why">The Wulff construction.</span></li>
+<li id="ref-mt">G. J. Martyna and M. E. Tuckerman, “A reciprocal space based method for treating long range interactions in ab initio and force-field-based calculations in clusters”, <i>J. Chem. Phys.</i> <b>110</b>, 2810 (1999). <a href="https://doi.org/10.1063/1.477923">doi:10.1063/1.477923</a><span class="why">pw.x assume_isolated = 'mt'.</span></li>
+<li id="ref-zur">A. Zur and T. C. McGill, “Lattice match: an application to heteroepitaxy”, <i>J. Appl. Phys.</i> <b>55</b>, 378 (1984). <a href="https://doi.org/10.1063/1.333084">doi:10.1063/1.333084</a><span class="why">The coincidence-lattice search.</span></li>
+<li id="ref-pmg">S. P. Ong <i>et al.</i>, “Python Materials Genomics (pymatgen)”, <i>Comput. Mater. Sci.</i> <b>68</b>, 314 (2013). <a href="https://doi.org/10.1016/j.commatsci.2012.10.028">doi:10.1016/j.commatsci.2012.10.028</a><span class="why">ZSLGenerator, the reference of the heterostructure benchmark.</span></li>
+<li id="ref-cellmatch">P. Lazić, “CellMatch: Combining two unit cells into a common supercell with minimal strain”, <i>Comput. Phys. Commun.</i> <b>197</b>, 324 (2015).<span class="why">An alternative coincidence-cell method.</span></li>
+<li id="ref-d3">S. Grimme, J. Antony, S. Ehrlich and H. Krieg, “A consistent and accurate ab initio parametrization of density functional dispersion correction (DFT-D) for the 94 elements H–Pu”, <i>J. Chem. Phys.</i> <b>132</b>, 154104 (2010). <a href="https://doi.org/10.1063/1.3382344">doi:10.1063/1.3382344</a></li>
+<li id="ref-bengtsson">L. Bengtsson, “Dipole correction for surface supercell calculations”, <i>Phys. Rev. B</i> <b>59</b>, 12301 (1999). <a href="https://doi.org/10.1103/PhysRevB.59.12301">doi:10.1103/PhysRevB.59.12301</a></li>
+</ol>
+</main>
+</body>
+</html>

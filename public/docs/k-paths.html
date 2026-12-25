@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the band path is chosen · PadarthKhoj</title>
+<meta name="description" content="How PadarthKhoj chooses the k-point path for a Quantum ESPRESSO band structure: Setyawan–Curtarolo lattice types, special points, and how they are written for pw.x.">
+<link rel="icon" href="../favicon.svg">
+<style>
+:root { --bg:#fbfaf7; --panel:#ffffff; --ink:#1d2129; --muted:#5d6472; --line:#e3e1db; --accent:#2f5fa8; --accent-soft:#e8eef8; --warn:#8a5a00; --warn-soft:#fbf1dc; --code:#f3f2ee; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14161b; --panel:#1b1e24; --ink:#e6e8ec; --muted:#9aa2b1; --line:#2c313a; --accent:#8ab0ee; --accent-soft:#1e2a3d; --warn:#e8bd6a; --warn-soft:#2e2615; --code:#22262e; } }
+:root[data-theme="dark"] { --bg:#14161b; --panel:#1b1e24; --ink:#e6e8ec; --muted:#9aa2b1; --line:#2c313a; --accent:#8ab0ee; --accent-soft:#1e2a3d; --warn:#e8bd6a; --warn-soft:#2e2615; --code:#22262e; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font: 16px/1.6 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 80px; }
+h1, h2, h3, h4, .tag, .facts dt, .path span, nav, table th, .toc span { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.01em; }
+.lede { color: var(--muted); font-size: 1.08rem; margin: 0 0 28px; }
+h2 { font-size: 1.3rem; margin: 48px 0 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 1.08rem; margin: 0 0 10px; }
+h4 { font-size: .92rem; margin: 16px 0 6px; color: var(--muted); font-weight: 600; }
+h4 small { font-weight: 400; }
+a { color: var(--accent); }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .86em; }
+code { background: var(--code); padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+pre { background: var(--code); padding: 14px 16px; border-radius: 8px; overflow-x: auto; line-height: 1.45; border: 1px solid var(--line); }
+.back { display:inline-block; margin-bottom: 20px; font: 14px system-ui, sans-serif; text-decoration: none; }
+ol.steps { padding-left: 1.3em; } ol.steps > li { margin-bottom: 14px; } ol.steps b { font-family: system-ui, sans-serif; }
+.formula { display:block; margin: 8px 0; padding: 8px 12px; background: var(--accent-soft); border-radius: 6px; font-family: ui-monospace, Menlo, monospace; font-size: .9em; overflow-x:auto; }
+.note { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 14px 0; }
+.toc { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 18px; }
+.toc li { display:flex; flex-wrap: wrap; align-items: baseline; gap: 6px; padding: 4px 0; border-bottom: 1px dotted var(--line); }
+.toc span { font-size: .88rem; color: var(--muted); margin-right: auto; }
+.toc a { font: 600 .8rem system-ui, sans-serif; text-decoration: none; background: var(--accent-soft); padding: 1px 7px; border-radius: 10px; }
+.variant { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 16px 0; scroll-margin-top: 16px; }
+.variant:target, .variant:has(> span:target) { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.tag { display:inline-block; font-size: .78rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 1px 8px; border-radius: 10px; margin-right: 6px; vertical-align: 2px; }
+.facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: .95rem; }
+.facts dt { color: var(--muted); font-size: .84rem; padding-top: 2px; }
+.facts dd { margin: 0; min-width: 0; } .facts dd code { margin: 0 4px 4px 0; display:inline-block; white-space: normal; max-width: 100%; }
+.params { margin: 0; padding-left: 1.1em; font-family: ui-monospace, Menlo, monospace; font-size: .88rem; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; font-size: .92rem; }
+.pts th, .pts td { padding: 3px 14px 3px 0; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.pts td { font-family: ui-monospace, Menlo, monospace; font-size: .88rem; }
+.pts thead th { color: var(--muted); font-weight: 500; font-size: .8rem; }
+.path { margin: 12px 0 0; font-size: 1rem; }
+.path span { font-size: .8rem; color: var(--muted); margin-right: 8px; text-transform: uppercase; letter-spacing: .05em; }
+.ibrav td, .ibrav th { padding: 4px 12px 4px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.ibrav td:last-child { font-family: ui-monospace, Menlo, monospace; font-size: .82rem; }
+.refs li { margin-bottom: 10px; } .refs .why { display:block; color: var(--muted); font-size: .92rem; }
+.cite { text-decoration: none; font-size: .85em; }
+@media (max-width: 560px) { .facts { grid-template-columns: 1fr; } .facts dt { padding-top: 6px; } h1 { font-size: 1.5rem; } .variant { padding: 14px; } }
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">← PadarthKhoj</a>
+<h1>How the band path is chosen</h1>
+<p class="lede">A band structure plots the electron energies along lines through the Brillouin zone that join its high-symmetry (“special”) points. Which points, and in what order, depends on the crystal lattice. This page explains how the Input Editor picks the path for a Quantum ESPRESSO <code>bands</code> calculation, and lists every case it can produce, so you can check the path before you run it.</p>
+
+<h2 id="summary">In short</h2>
+<p>The site follows the convention of Setyawan and Curtarolo <a class="cite" href="#ref-sc2010">[1]</a>, the one used by AFLOW, the Materials Project and ASE <a class="cite" href="#ref-ase2017">[6]</a>. It finds the Bravais lattice from the cell that pw.x will actually use, takes that lattice’s standard path from the paper, and rewrites the points in the reciprocal vectors of your input so they can go straight into <code>K_POINTS crystal_b</code> <a class="cite" href="#ref-inputpw">[5]</a>. You can still edit, add or remove points by hand; “↺ Use the standard path” brings the standard one back.</p>
+
+<h2 id="steps">Step by step</h2>
+<ol class="steps">
+<li><b>Start from the cell pw.x builds.</b> For <code>ibrav = 0</code> this is <code>CELL_PARAMETERS</code>. For any other ibrav it is the primitive cell that pw.x generates from <code>celldm</code> or <code>A, B, C, cosAB…</code> <a class="cite" href="#ref-inputpw">[5]</a> (table <a href="#ibrav">below</a>). For centred lattices (fcc, bcc, C-centred …) that cell is the primitive one, so the site also places the atoms in it and drops the copies that a conventional cell would repeat.</li>
+<li><b>Find the Bravais lattice from the cell’s shape alone.</b> The cell is first reduced (shortest vectors, Gauss reduction plus face and body diagonals), then tested for the metric of each of the 14 lattices: rhombohedral, the cubic, tetragonal and orthorhombic families (P, I, F, C), hexagonal, monoclinic (P and C) and, if none fits, triclinic. Only lengths and angles are used, so a rotated cell or an unusual choice of vectors gives the same answer.</li>
+<li><b>Pick the variant.</b> Several lattices have Brillouin zones whose shape changes with the axis ratios, so the paper splits them into variants (for example BCT1 when c &lt; a and BCT2 when c &gt; a). The conditions are given with each variant below; for monoclinic and triclinic they use the angles k<sub>α</sub>, k<sub>β</sub>, k<sub>γ</sub> between the reciprocal vectors.</li>
+<li><b>Take the standard points and path.</b> Each variant comes with a standard primitive cell, a list of special points given as fractions of that cell’s reciprocal vectors (some depend on the lattice parameters through η, ζ, ν …), and a path. A “|” in a path is a jump: the line stops at one point and starts again at the next.</li>
+<li><b>Rewrite the points for your input.</b> Your cell and the standard cell describe the same lattice, so their vectors are related by a whole-number matrix M with |det M| = 1:
+<span class="formula">a<sub>i</sub>(yours) = Σ<sub>j</sub> M<sub>ij</sub> a<sub>j</sub>(standard)</span>
+A k-point with fractional coordinates f (k = Σ f<sub>j</sub> b<sub>j</sub>) has f<sub>j</sub> = k·a<sub>j</sub>/2π, so the coordinates of a special point in your basis are
+<span class="formula">f(yours) = M · f(standard)</span>
+These are the numbers written in <code>K_POINTS crystal_b</code>. The site searches for M among small integer matrices and, when there are several, keeps the one that does not rotate the crystal.</li>
+<li><b>Spread the points.</b> The number of k-points on each line is proportional to its length in reciprocal space (about 20 on an average line, at least 4), so the plot has an even density. A jump gets weight 1, which in pw.x’s <code>crystal_b</code> format means no points are generated between the two ends <a class="cite" href="#ref-inputpw">[5]</a>.</li>
+</ol>
+
+<h2 id="example">Worked example: CeO₂ (fluorite)</h2>
+<p>The CIF gives the conventional cubic cell (a = 5.41 Å, 12 atoms). The scf input uses <code>ibrav = 2</code>, so pw.x builds the fcc primitive cell with 3 atoms. Its metric is face-centred cubic, so the site picks <b>FCC</b> and the path <b>Γ–X–W–K–Γ–L–U–W–L–K | U–X</b>. pw.x’s ibrav = 2 vectors are a different (but equivalent) choice from the paper’s, so the coordinates differ from the table in the <a href="#FCC">FCC section</a> but describe the same points. The generated <code>bands</code> input contains:</p>
+<pre>K_POINTS crystal_b
+12
+  0.000000 0.000000 0.000000 31 !G
+  -0.500000 0.000000 -0.500000 16 !X
+  -0.500000 0.250000 -0.250000 11 !W
+  -0.375000 0.375000 0.000000 33 !K
+  0.000000 0.000000 0.000000 27 !G
+  -0.500000 0.000000 0.000000 19 !L
+  -0.625000 0.000000 -0.375000 11 !U
+  -0.500000 0.250000 -0.250000 22 !W
+  -0.500000 0.000000 0.000000 19 !L
+  -0.375000 0.375000 0.000000 1 !K
+  -0.625000 0.000000 -0.375000 11 !U
+  -0.500000 0.000000 -0.500000 1 !X</pre>
+
+<h2 id="checks">How it is checked</h2>
+<p>The site’s band-path benchmark compares the lattice, variant, path and every special point against ASE 3.29 <a class="cite" href="#ref-ase2017">[6]</a> for 299 cells covering all variants, including rotated cells, non-reduced bases and every pw.x ibrav, and checks that each point lies at the right distance from Γ. The tables on this page are produced from the same definitions the code uses, and a test fails if the page and the code ever disagree.</p>
+
+<h2 id="limits">Limits — when to choose the path yourself</h2>
+<div class="note"><b>Folded bands.</b> If the cell holds more than one primitive cell (a conventional cell of a centred lattice, a supercell, or a rhombohedral crystal written in hexagonal axes with ibrav = 4 or 0), the bands are folded and will not look like the textbook ones. The Input Editor warns when this happens. Use the primitive cell, or treat the path as a guide only.</div>
+<ul>
+<li><b>Lattice symmetry only.</b> The convention uses the symmetry of the Bravais lattice, not of the full space group. When the atoms lower the symmetry, some lines that are equivalent for the lattice are no longer equivalent for the crystal and may be worth adding. Hinuma <i>et al.</i> <a class="cite" href="#ref-hinuma2017">[2]</a> (SeeK-path) build the path from the space group. QE Input Studio finds the space group of the atoms and names the segments that are missing, for example X–M in pyrite (P a −3); it does not change the path.</li>
+<li><b>Your own path.</b> In the band-path panel you can type the label and coordinates of any point (numbers or fractions such as 1/3), change the order and set breaks. An incomplete path gives a draft, and the submit script stops before pw.x. The file <code>…_path.json</code> lists the rows of each segment in the band output.</li>
+<li><b>No inversion or time-reversal symmetry.</b> The paths assume E(k) = E(−k). For magnetic systems with spin–orbit coupling, or non-centrosymmetric crystals with spin–orbit coupling, add the −k segments yourself or use the approach of <a class="cite" href="#ref-hinuma2017">[2]</a>.</li>
+<li><b>Slabs and 2D materials.</b> A slab with vacuum is classified as a 3D lattice, so the path includes lines along the vacuum direction (for a hexagonal slab, Γ–A, L–H …) that carry no physics. Keep only the in-plane points (for a hexagonal surface Γ–M–K–Γ).</li>
+<li><b>Triclinic cells.</b> The variant is taken from the reduced reciprocal cell; the paper allows other equally valid choices, so another code may label the axes differently.</li>
+<li><b>Near a variant boundary</b> (for example c ≈ a in BCT) the choice can switch with a small change of the cell, and the path changes with it.</li>
+</ul>
+
+<h2 id="lattices">All lattices and variants</h2>
+<p>Coordinates are fractions of the reciprocal vectors of the paper’s standard primitive cell (listed with each variant) <a class="cite" href="#ref-sc2010">[1]</a>. The Input Editor converts them to your cell as in step 5. The conventional-cell settings (for example a &lt; b &lt; c for orthorhombic, the unique axis a for monoclinic) are the paper’s; the site reorders your axes to match before choosing the variant.</p>
+<ul class="toc"><li><span>Cubic</span><a href="#CUB">CUB</a></li><li><span>Face-centred cubic</span><a href="#FCC">FCC</a></li><li><span>Body-centred cubic</span><a href="#BCC">BCC</a></li><li><span>Tetragonal</span><a href="#TET">TET</a></li><li><span>Body-centred tetragonal</span><a href="#BCT1">BCT1</a><a href="#BCT2">BCT2</a></li><li><span>Orthorhombic</span><a href="#ORC">ORC</a></li><li><span>Face-centred orthorhombic</span><a href="#ORCF1">ORCF1</a><a href="#ORCF3">ORCF3</a><a href="#ORCF2">ORCF2</a></li><li><span>Body-centred orthorhombic</span><a href="#ORCI">ORCI</a></li><li><span>C-centred orthorhombic</span><a href="#ORCC">ORCC</a></li><li><span>Hexagonal</span><a href="#HEX">HEX</a></li><li><span>Rhombohedral</span><a href="#RHL1">RHL1</a><a href="#RHL2">RHL2</a></li><li><span>Monoclinic</span><a href="#MCL">MCL</a></li><li><span>C-centred monoclinic</span><a href="#MCLC1">MCLC1</a><a href="#MCLC2">MCLC2</a><a href="#MCLC3">MCLC3</a><a href="#MCLC4">MCLC4</a><a href="#MCLC5">MCLC5</a></li><li><span>Triclinic</span><a href="#TRI1a">TRI1a</a><a href="#TRI1b">TRI1b</a></li></ul>
+
+<section class="variant" id="CUB">
+  <h3><span class="tag">CUB</span> Simple cubic</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a = b = c, α = β = γ = 90°</dd>
+    
+    <dt>Standard primitive vectors</dt><dd><code>(a, 0, 0)</code> <code>(0, a, 0)</code> <code>(0, 0, a)</code></dd>
+  </dl>
+  
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>M</th><td>½</td><td>½</td><td>0</td></tr><tr><th>R</th><td>½</td><td>½</td><td>½</td></tr><tr><th>X</th><td>0</td><td>½</td><td>0</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–X–M–Γ–R–X | M–R</p>
+</section>
+
+<section class="variant" id="FCC">
+  <h3><span class="tag">FCC</span> Face-centred cubic</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a = b = c, α = β = γ = 90°</dd>
+    
+    <dt>Standard primitive vectors</dt><dd><code>(0, a/2, a/2)</code> <code>(a/2, 0, a/2)</code> <code>(a/2, a/2, 0)</code></dd>
+  </dl>
+  
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>K</th><td>⅜</td><td>⅜</td><td>¾</td></tr><tr><th>L</th><td>½</td><td>½</td><td>½</td></tr><tr><th>U</th><td>⅝</td><td>¼</td><td>⅝</td></tr><tr><th>W</th><td>½</td><td>¼</td><td>¾</td></tr><tr><th>X</th><td>½</td><td>0</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–X–W–K–Γ–L–U–W–L–K | U–X</p>
+</section>
+
+<section class="variant" id="BCC">
+  <h3><span class="tag">BCC</span> Body-centred cubic</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a = b = c, α = β = γ = 90°</dd>
+    
+    <dt>Standard primitive vectors</dt><dd><code>(−a/2, a/2, a/2)</code> <code>(a/2, −a/2, a/2)</code> <code>(a/2, a/2, −a/2)</code></dd>
+  </dl>
+  
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>H</th><td>½</td><td>−½</td><td>½</td></tr><tr><th>P</th><td>¼</td><td>¼</td><td>¼</td></tr><tr><th>N</th><td>0</td><td>0</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–H–N–Γ–P–H | P–N</p>
+</section>
+
+<section class="variant" id="TET">
+  <h3><span class="tag">TET</span> Tetragonal</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a = b ≠ c, α = β = γ = 90°</dd>
+    
+    <dt>Standard primitive vectors</dt><dd><code>(a, 0, 0)</code> <code>(0, a, 0)</code> <code>(0, 0, c)</code></dd>
+  </dl>
+  
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>A</th><td>½</td><td>½</td><td>½</td></tr><tr><th>M</th><td>½</td><td>½</td><td>0</td></tr><tr><th>R</th><td>0</td><td>½</td><td>½</td></tr><tr><th>X</th><td>0</td><td>½</td><td>0</td></tr><tr><th>Z</th><td>0</td><td>0</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–X–M–Γ–Z–R–A–Z | X–R | M–A</p>
+</section>
+
+<section class="variant" id="BCT1">
+  <h3><span class="tag">BCT1</span> Body-centred tetragonal, c < a</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a = b ≠ c, α = β = γ = 90°</dd>
+    <dt>This variant when</dt><dd>c < a</dd>
+    <dt>Standard primitive vectors</dt><dd><code>(−a/2, a/2, c/2)</code> <code>(a/2, −a/2, c/2)</code> <code>(a/2, a/2, −c/2)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>η = (1 + c²/a²) / 4</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>M</th><td>−½</td><td>½</td><td>½</td></tr><tr><th>N</th><td>0</td><td>½</td><td>0</td></tr><tr><th>P</th><td>¼</td><td>¼</td><td>¼</td></tr><tr><th>X</th><td>0</td><td>0</td><td>½</td></tr><tr><th>Z</th><td>η</td><td>η</td><td>−η</td></tr><tr><th>Z₁</th><td>−η</td><td>1−η</td><td>η</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–X–M–Γ–Z–P–N–Z₁–M | X–P</p>
+</section>
+
+<section class="variant" id="BCT2">
+  <h3><span class="tag">BCT2</span> Body-centred tetragonal, c > a</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a = b ≠ c, α = β = γ = 90°</dd>
+    <dt>This variant when</dt><dd>c > a</dd>
+    <dt>Standard primitive vectors</dt><dd><code>(−a/2, a/2, c/2)</code> <code>(a/2, −a/2, c/2)</code> <code>(a/2, a/2, −c/2)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>η = (1 + a²/c²) / 4</li><li>ζ = a² / (2c²)</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>N</th><td>0</td><td>½</td><td>0</td></tr><tr><th>P</th><td>¼</td><td>¼</td><td>¼</td></tr><tr><th>Σ</th><td>−η</td><td>η</td><td>η</td></tr><tr><th>Σ₁</th><td>η</td><td>1−η</td><td>−η</td></tr><tr><th>X</th><td>0</td><td>0</td><td>½</td></tr><tr><th>Y</th><td>−ζ</td><td>ζ</td><td>½</td></tr><tr><th>Y₁</th><td>½</td><td>½</td><td>−ζ</td></tr><tr><th>Z</th><td>½</td><td>½</td><td>−½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–X–Y–Σ–Γ–Z–Σ₁–N–P–Y₁–Z | X–P</p>
+</section>
+
+<section class="variant" id="ORC">
+  <h3><span class="tag">ORC</span> Orthorhombic</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a < b < c, α = β = γ = 90°</dd>
+    
+    <dt>Standard primitive vectors</dt><dd><code>(a, 0, 0)</code> <code>(0, b, 0)</code> <code>(0, 0, c)</code></dd>
+  </dl>
+  
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>R</th><td>½</td><td>½</td><td>½</td></tr><tr><th>S</th><td>½</td><td>½</td><td>0</td></tr><tr><th>T</th><td>0</td><td>½</td><td>½</td></tr><tr><th>U</th><td>½</td><td>0</td><td>½</td></tr><tr><th>X</th><td>½</td><td>0</td><td>0</td></tr><tr><th>Y</th><td>0</td><td>½</td><td>0</td></tr><tr><th>Z</th><td>0</td><td>0</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–X–S–Y–Γ–Z–U–R–T–Z | Y–T | U–X | S–R</p>
+</section>
+
+<section class="variant" id="ORCF1">
+  <h3><span class="tag">ORCF1</span> Face-centred orthorhombic, 1/a² > 1/b² + 1/c²</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a < b < c, α = β = γ = 90°</dd>
+    <dt>This variant when</dt><dd>1/a² > 1/b² + 1/c²</dd>
+    <dt>Standard primitive vectors</dt><dd><code>(0, b/2, c/2)</code> <code>(a/2, 0, c/2)</code> <code>(a/2, b/2, 0)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>ζ = (1 + a²/b² − a²/c²) / 4</li><li>η = (1 + a²/b² + a²/c²) / 4</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>A</th><td>½</td><td>½+ζ</td><td>ζ</td></tr><tr><th>A₁</th><td>½</td><td>½−ζ</td><td>1−ζ</td></tr><tr><th>L</th><td>½</td><td>½</td><td>½</td></tr><tr><th>T</th><td>1</td><td>½</td><td>½</td></tr><tr><th>X</th><td>0</td><td>η</td><td>η</td></tr><tr><th>X₁</th><td>1</td><td>1−η</td><td>1−η</td></tr><tr><th>Y</th><td>½</td><td>0</td><td>½</td></tr><tr><th>Z</th><td>½</td><td>½</td><td>0</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–Y–T–Z–Γ–X–A₁–Y | T–X₁ | X–A–Z | L–Γ</p>
+</section>
+
+<section class="variant" id="ORCF3">
+  <h3><span class="tag">ORCF3</span> Face-centred orthorhombic, 1/a² = 1/b² + 1/c²</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a < b < c, α = β = γ = 90°</dd>
+    <dt>This variant when</dt><dd>1/a² = 1/b² + 1/c²</dd>
+    <dt>Standard primitive vectors</dt><dd><code>(0, b/2, c/2)</code> <code>(a/2, 0, c/2)</code> <code>(a/2, b/2, 0)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>ζ = (1 + a²/b² − a²/c²) / 4</li><li>η = (1 + a²/b² + a²/c²) / 4</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>A</th><td>½</td><td>½+ζ</td><td>ζ</td></tr><tr><th>A₁</th><td>½</td><td>½−ζ</td><td>1−ζ</td></tr><tr><th>L</th><td>½</td><td>½</td><td>½</td></tr><tr><th>T</th><td>1</td><td>½</td><td>½</td></tr><tr><th>X</th><td>0</td><td>η</td><td>η</td></tr><tr><th>X₁</th><td>1</td><td>1−η</td><td>1−η</td></tr><tr><th>Y</th><td>½</td><td>0</td><td>½</td></tr><tr><th>Z</th><td>½</td><td>½</td><td>0</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–Y–T–Z–Γ–X–A₁–Y | X–A–Z | L–Γ</p>
+</section>
+
+<section class="variant" id="ORCF2">
+  <h3><span class="tag">ORCF2</span> Face-centred orthorhombic, 1/a² < 1/b² + 1/c²</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a < b < c, α = β = γ = 90°</dd>
+    <dt>This variant when</dt><dd>1/a² < 1/b² + 1/c²</dd>
+    <dt>Standard primitive vectors</dt><dd><code>(0, b/2, c/2)</code> <code>(a/2, 0, c/2)</code> <code>(a/2, b/2, 0)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>η = (1 + a²/b² − a²/c²) / 4</li><li>φ = (1 + c²/b² − c²/a²) / 4</li><li>δ = (1 + b²/a² − b²/c²) / 4</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>C</th><td>½</td><td>½−η</td><td>1−η</td></tr><tr><th>C₁</th><td>½</td><td>½+η</td><td>η</td></tr><tr><th>D</th><td>½−δ</td><td>½</td><td>1−δ</td></tr><tr><th>D₁</th><td>½+δ</td><td>½</td><td>δ</td></tr><tr><th>L</th><td>½</td><td>½</td><td>½</td></tr><tr><th>H</th><td>1−φ</td><td>½−φ</td><td>½</td></tr><tr><th>H₁</th><td>φ</td><td>½+φ</td><td>½</td></tr><tr><th>X</th><td>0</td><td>½</td><td>½</td></tr><tr><th>Y</th><td>½</td><td>0</td><td>½</td></tr><tr><th>Z</th><td>½</td><td>½</td><td>0</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–Y–C–D–X–Γ–Z–D₁–H–C | C₁–Z | X–H₁ | H–Y | L–Γ</p>
+</section>
+
+<section class="variant" id="ORCI">
+  <h3><span class="tag">ORCI</span> Body-centred orthorhombic</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a < b < c, α = β = γ = 90°</dd>
+    
+    <dt>Standard primitive vectors</dt><dd><code>(−a/2, b/2, c/2)</code> <code>(a/2, −b/2, c/2)</code> <code>(a/2, b/2, −c/2)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>ζ = (1 + a²/c²) / 4</li><li>η = (1 + b²/c²) / 4</li><li>δ = (b² − a²) / (4c²)</li><li>μ = (a² + b²) / (4c²)</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>L</th><td>−μ</td><td>μ</td><td>½−δ</td></tr><tr><th>L₁</th><td>μ</td><td>−μ</td><td>½+δ</td></tr><tr><th>L₂</th><td>½−δ</td><td>½+δ</td><td>−μ</td></tr><tr><th>R</th><td>0</td><td>½</td><td>0</td></tr><tr><th>S</th><td>½</td><td>0</td><td>0</td></tr><tr><th>T</th><td>0</td><td>0</td><td>½</td></tr><tr><th>W</th><td>¼</td><td>¼</td><td>¼</td></tr><tr><th>X</th><td>−ζ</td><td>ζ</td><td>ζ</td></tr><tr><th>X₁</th><td>ζ</td><td>1−ζ</td><td>−ζ</td></tr><tr><th>Y</th><td>η</td><td>−η</td><td>η</td></tr><tr><th>Y₁</th><td>1−η</td><td>η</td><td>−η</td></tr><tr><th>Z</th><td>½</td><td>½</td><td>−½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–X–L–T–W–R–X₁–Z–Γ–Y–S–W | L₁–Y | Y₁–Z</p>
+</section>
+
+<section class="variant" id="ORCC">
+  <h3><span class="tag">ORCC</span> C-centred orthorhombic</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a < b, α = β = γ = 90°</dd>
+    
+    <dt>Standard primitive vectors</dt><dd><code>(a/2, −b/2, 0)</code> <code>(a/2, b/2, 0)</code> <code>(0, 0, c)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>ζ = (1 + a²/b²) / 4</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>A</th><td>ζ</td><td>ζ</td><td>½</td></tr><tr><th>A₁</th><td>−ζ</td><td>1−ζ</td><td>½</td></tr><tr><th>R</th><td>0</td><td>½</td><td>½</td></tr><tr><th>S</th><td>0</td><td>½</td><td>0</td></tr><tr><th>T</th><td>−½</td><td>½</td><td>½</td></tr><tr><th>X</th><td>ζ</td><td>ζ</td><td>0</td></tr><tr><th>X₁</th><td>−ζ</td><td>1−ζ</td><td>0</td></tr><tr><th>Y</th><td>−½</td><td>½</td><td>0</td></tr><tr><th>Z</th><td>0</td><td>0</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–X–S–R–A–Z–Γ–Y–X₁–A₁–T–Y | Z–T</p>
+</section>
+
+<section class="variant" id="HEX">
+  <h3><span class="tag">HEX</span> Hexagonal</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a = b ≠ c, α = β = 90°, γ = 120°</dd>
+    
+    <dt>Standard primitive vectors</dt><dd><code>(a/2, −a√3/2, 0)</code> <code>(a/2, a√3/2, 0)</code> <code>(0, 0, c)</code></dd>
+  </dl>
+  
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>A</th><td>0</td><td>0</td><td>½</td></tr><tr><th>H</th><td>⅓</td><td>⅓</td><td>½</td></tr><tr><th>K</th><td>⅓</td><td>⅓</td><td>0</td></tr><tr><th>L</th><td>½</td><td>0</td><td>½</td></tr><tr><th>M</th><td>½</td><td>0</td><td>0</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–M–K–Γ–A–L–H–A | L–M | K–H</p>
+</section>
+
+<section class="variant" id="RHL1">
+  <h3><span class="tag">RHL1</span> Rhombohedral, α < 90°</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a = b = c, α = β = γ ≠ 90°</dd>
+    <dt>This variant when</dt><dd>α < 90°</dd>
+    <dt>Standard primitive vectors</dt><dd><code>(a cos(α/2), −a sin(α/2), 0)</code> <code>(a cos(α/2), a sin(α/2), 0)</code> <code>(a cos α / cos(α/2), 0, a √(1 − cos²α / cos²(α/2)))</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>η = (1 + 4 cos α) / (2 + 4 cos α)</li><li>ν = ¾ − η/2</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>B</th><td>η</td><td>½</td><td>1−η</td></tr><tr><th>B₁</th><td>½</td><td>1−η</td><td>η−1</td></tr><tr><th>F</th><td>½</td><td>½</td><td>0</td></tr><tr><th>L</th><td>½</td><td>0</td><td>0</td></tr><tr><th>L₁</th><td>0</td><td>0</td><td>−½</td></tr><tr><th>P</th><td>η</td><td>ν</td><td>ν</td></tr><tr><th>P₁</th><td>1−ν</td><td>1−ν</td><td>1−η</td></tr><tr><th>P₂</th><td>ν</td><td>ν</td><td>η−1</td></tr><tr><th>Q</th><td>1−ν</td><td>ν</td><td>0</td></tr><tr><th>X</th><td>ν</td><td>0</td><td>−ν</td></tr><tr><th>Z</th><td>½</td><td>½</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–L–B₁ | B–Z–Γ–X | Q–F–P₁–Z | L–P</p>
+</section>
+
+<section class="variant" id="RHL2">
+  <h3><span class="tag">RHL2</span> Rhombohedral, α > 90°</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>a = b = c, α = β = γ ≠ 90°</dd>
+    <dt>This variant when</dt><dd>α > 90°</dd>
+    <dt>Standard primitive vectors</dt><dd><code>(a cos(α/2), −a sin(α/2), 0)</code> <code>(a cos(α/2), a sin(α/2), 0)</code> <code>(a cos α / cos(α/2), 0, a √(1 − cos²α / cos²(α/2)))</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>η = 1 / (2 tan²(α/2))</li><li>ν = ¾ − η/2</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>F</th><td>½</td><td>−½</td><td>0</td></tr><tr><th>L</th><td>½</td><td>0</td><td>0</td></tr><tr><th>P</th><td>1−ν</td><td>−ν</td><td>1−ν</td></tr><tr><th>P₁</th><td>ν</td><td>ν−1</td><td>ν−1</td></tr><tr><th>Q</th><td>η</td><td>η</td><td>η</td></tr><tr><th>Q₁</th><td>1−η</td><td>−η</td><td>−η</td></tr><tr><th>Z</th><td>½</td><td>−½</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–P–Z–Q–Γ–F–P₁–Q₁–L–Z</p>
+</section>
+
+<section class="variant" id="MCL">
+  <h3><span class="tag">MCL</span> Monoclinic</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>unique axis a; b ≤ c, α < 90°, β = γ = 90°</dd>
+    
+    <dt>Standard primitive vectors</dt><dd><code>(a, 0, 0)</code> <code>(0, b, 0)</code> <code>(0, c cos α, c sin α)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>η = (1 − b cos α / c) / (2 sin²α)</li><li>ν = ½ − η c cos α / b</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>A</th><td>½</td><td>½</td><td>0</td></tr><tr><th>C</th><td>0</td><td>½</td><td>½</td></tr><tr><th>D</th><td>½</td><td>0</td><td>½</td></tr><tr><th>D₁</th><td>½</td><td>0</td><td>−½</td></tr><tr><th>E</th><td>½</td><td>½</td><td>½</td></tr><tr><th>H</th><td>0</td><td>η</td><td>1−ν</td></tr><tr><th>H₁</th><td>0</td><td>1−η</td><td>ν</td></tr><tr><th>H₂</th><td>0</td><td>η</td><td>−ν</td></tr><tr><th>M</th><td>½</td><td>η</td><td>1−ν</td></tr><tr><th>M₁</th><td>½</td><td>1−η</td><td>ν</td></tr><tr><th>M₂</th><td>½</td><td>η</td><td>−ν</td></tr><tr><th>X</th><td>0</td><td>½</td><td>0</td></tr><tr><th>Y</th><td>0</td><td>0</td><td>½</td></tr><tr><th>Y₁</th><td>0</td><td>0</td><td>−½</td></tr><tr><th>Z</th><td>½</td><td>0</td><td>0</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–Y–H–C–E–M₁–A–X–H₁ | M–D–Z | Y–D</p>
+</section>
+
+<section class="variant" id="MCLC1">
+  <h3><span class="tag">MCLC1</span> C-centred monoclinic, k<sub>γ</sub> > 90°</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>unique axis a; b ≤ c, α < 90°, β = γ = 90°</dd>
+    <dt>This variant when</dt><dd>k<sub>γ</sub> > 90° (angle between the first two reciprocal vectors)</dd>
+    <dt>Standard primitive vectors</dt><dd><code>(a/2, b/2, 0)</code> <code>(−a/2, b/2, 0)</code> <code>(0, c cos α, c sin α)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>ζ = (2 − b cos α / c) / (4 sin²α)</li><li>η = ½ + 2ζ c cos α / b</li><li>ψ = ¾ − a² / (4 b² sin²α)</li><li>φ = ψ + (¾ − ψ) b cos α / c</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>N</th><td>½</td><td>0</td><td>0</td></tr><tr><th>N₁</th><td>0</td><td>−½</td><td>0</td></tr><tr><th>F</th><td>1−ζ</td><td>1−ζ</td><td>1−η</td></tr><tr><th>F₁</th><td>ζ</td><td>ζ</td><td>η</td></tr><tr><th>F₂</th><td>−ζ</td><td>−ζ</td><td>1−η</td></tr><tr><th>F₃</th><td>1−ζ</td><td>−ζ</td><td>1−η</td></tr><tr><th>I</th><td>φ</td><td>1−φ</td><td>½</td></tr><tr><th>I₁</th><td>1−φ</td><td>φ−1</td><td>½</td></tr><tr><th>L</th><td>½</td><td>½</td><td>½</td></tr><tr><th>M</th><td>½</td><td>0</td><td>½</td></tr><tr><th>X</th><td>1−ψ</td><td>ψ−1</td><td>0</td></tr><tr><th>X₁</th><td>ψ</td><td>1−ψ</td><td>0</td></tr><tr><th>X₂</th><td>ψ−1</td><td>−ψ</td><td>0</td></tr><tr><th>Y</th><td>½</td><td>½</td><td>0</td></tr><tr><th>Y₁</th><td>−½</td><td>−½</td><td>0</td></tr><tr><th>Z</th><td>0</td><td>0</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–Y–F–L–I | I₁–Z–F₁ | Y–X₁ | X–Γ–N | M–Γ</p>
+</section>
+
+<section class="variant" id="MCLC2">
+  <h3><span class="tag">MCLC2</span> C-centred monoclinic, k<sub>γ</sub> = 90°</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>unique axis a; b ≤ c, α < 90°, β = γ = 90°</dd>
+    <dt>This variant when</dt><dd>k<sub>γ</sub> = 90°</dd>
+    <dt>Standard primitive vectors</dt><dd><code>(a/2, b/2, 0)</code> <code>(−a/2, b/2, 0)</code> <code>(0, c cos α, c sin α)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>ζ = (2 − b cos α / c) / (4 sin²α)</li><li>η = ½ + 2ζ c cos α / b</li><li>ψ = ¾ − a² / (4 b² sin²α)</li><li>φ = ψ + (¾ − ψ) b cos α / c</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>N</th><td>½</td><td>0</td><td>0</td></tr><tr><th>N₁</th><td>0</td><td>−½</td><td>0</td></tr><tr><th>F</th><td>1−ζ</td><td>1−ζ</td><td>1−η</td></tr><tr><th>F₁</th><td>ζ</td><td>ζ</td><td>η</td></tr><tr><th>F₂</th><td>−ζ</td><td>−ζ</td><td>1−η</td></tr><tr><th>F₃</th><td>1−ζ</td><td>−ζ</td><td>1−η</td></tr><tr><th>I</th><td>φ</td><td>1−φ</td><td>½</td></tr><tr><th>I₁</th><td>1−φ</td><td>φ−1</td><td>½</td></tr><tr><th>L</th><td>½</td><td>½</td><td>½</td></tr><tr><th>M</th><td>½</td><td>0</td><td>½</td></tr><tr><th>X</th><td>1−ψ</td><td>ψ−1</td><td>0</td></tr><tr><th>X₁</th><td>ψ</td><td>1−ψ</td><td>0</td></tr><tr><th>X₂</th><td>ψ−1</td><td>−ψ</td><td>0</td></tr><tr><th>Y</th><td>½</td><td>½</td><td>0</td></tr><tr><th>Y₁</th><td>−½</td><td>−½</td><td>0</td></tr><tr><th>Z</th><td>0</td><td>0</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–Y–F–L–I | I₁–Z–F₁ | N–Γ–M</p>
+</section>
+
+<section class="variant" id="MCLC3">
+  <h3><span class="tag">MCLC3</span> C-centred monoclinic, k<sub>γ</sub> < 90°, b cos α / c + b² sin²α / a² < 1</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>unique axis a; b ≤ c, α < 90°, β = γ = 90°</dd>
+    <dt>This variant when</dt><dd>k<sub>γ</sub> < 90° and b cos α / c + b² sin²α / a² < 1</dd>
+    <dt>Standard primitive vectors</dt><dd><code>(a/2, b/2, 0)</code> <code>(−a/2, b/2, 0)</code> <code>(0, c cos α, c sin α)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>μ = (1 + b²/a²) / 4</li><li>δ = b c cos α / (2a²)</li><li>ζ = μ − ¼ + (1 − b cos α / c) / (4 sin²α)</li><li>η = ½ + 2ζ c cos α / b</li><li>φ = 1 + ζ − 2μ</li><li>ψ = η − 2δ</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>F</th><td>1−φ</td><td>1−φ</td><td>1−ψ</td></tr><tr><th>F₁</th><td>φ</td><td>φ−1</td><td>ψ</td></tr><tr><th>F₂</th><td>1−φ</td><td>−φ</td><td>1−ψ</td></tr><tr><th>H</th><td>ζ</td><td>ζ</td><td>η</td></tr><tr><th>H₁</th><td>1−ζ</td><td>−ζ</td><td>1−η</td></tr><tr><th>H₂</th><td>−ζ</td><td>−ζ</td><td>1−η</td></tr><tr><th>I</th><td>½</td><td>−½</td><td>½</td></tr><tr><th>M</th><td>½</td><td>0</td><td>½</td></tr><tr><th>N</th><td>½</td><td>0</td><td>0</td></tr><tr><th>N₁</th><td>0</td><td>−½</td><td>0</td></tr><tr><th>X</th><td>½</td><td>−½</td><td>0</td></tr><tr><th>Y</th><td>μ</td><td>μ</td><td>δ</td></tr><tr><th>Y₁</th><td>1−μ</td><td>−μ</td><td>−δ</td></tr><tr><th>Y₂</th><td>−μ</td><td>−μ</td><td>−δ</td></tr><tr><th>Y₃</th><td>μ</td><td>μ−1</td><td>δ</td></tr><tr><th>Z</th><td>0</td><td>0</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–Y–F–H–Z–I–F₁ | H₁–Y₁–X–Γ–N | M–Γ</p>
+</section>
+
+<section class="variant" id="MCLC4">
+  <h3><span class="tag">MCLC4</span> C-centred monoclinic, k<sub>γ</sub> < 90°, b cos α / c + b² sin²α / a² = 1</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>unique axis a; b ≤ c, α < 90°, β = γ = 90°</dd>
+    <dt>This variant when</dt><dd>k<sub>γ</sub> < 90° and b cos α / c + b² sin²α / a² = 1</dd>
+    <dt>Standard primitive vectors</dt><dd><code>(a/2, b/2, 0)</code> <code>(−a/2, b/2, 0)</code> <code>(0, c cos α, c sin α)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>μ = (1 + b²/a²) / 4</li><li>δ = b c cos α / (2a²)</li><li>ζ = μ − ¼ + (1 − b cos α / c) / (4 sin²α)</li><li>η = ½ + 2ζ c cos α / b</li><li>φ = 1 + ζ − 2μ</li><li>ψ = η − 2δ</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>F</th><td>1−φ</td><td>1−φ</td><td>1−ψ</td></tr><tr><th>F₁</th><td>φ</td><td>φ−1</td><td>ψ</td></tr><tr><th>F₂</th><td>1−φ</td><td>−φ</td><td>1−ψ</td></tr><tr><th>H</th><td>ζ</td><td>ζ</td><td>η</td></tr><tr><th>H₁</th><td>1−ζ</td><td>−ζ</td><td>1−η</td></tr><tr><th>H₂</th><td>−ζ</td><td>−ζ</td><td>1−η</td></tr><tr><th>I</th><td>½</td><td>−½</td><td>½</td></tr><tr><th>M</th><td>½</td><td>0</td><td>½</td></tr><tr><th>N</th><td>½</td><td>0</td><td>0</td></tr><tr><th>N₁</th><td>0</td><td>−½</td><td>0</td></tr><tr><th>X</th><td>½</td><td>−½</td><td>0</td></tr><tr><th>Y</th><td>μ</td><td>μ</td><td>δ</td></tr><tr><th>Y₁</th><td>1−μ</td><td>−μ</td><td>−δ</td></tr><tr><th>Y₂</th><td>−μ</td><td>−μ</td><td>−δ</td></tr><tr><th>Y₃</th><td>μ</td><td>μ−1</td><td>δ</td></tr><tr><th>Z</th><td>0</td><td>0</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–Y–F–H–Z–I | H₁–Y₁–X–Γ–N | M–Γ</p>
+</section>
+
+<section class="variant" id="MCLC5">
+  <h3><span class="tag">MCLC5</span> C-centred monoclinic, k<sub>γ</sub> < 90°, b cos α / c + b² sin²α / a² > 1</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>unique axis a; b ≤ c, α < 90°, β = γ = 90°</dd>
+    <dt>This variant when</dt><dd>k<sub>γ</sub> < 90° and b cos α / c + b² sin²α / a² > 1</dd>
+    <dt>Standard primitive vectors</dt><dd><code>(a/2, b/2, 0)</code> <code>(−a/2, b/2, 0)</code> <code>(0, c cos α, c sin α)</code></dd>
+  </dl>
+  <h4>Parameters</h4><ul class="params"><li>ζ = [b²/a² + (1 − b cos α / c) / sin²α] / 4</li><li>η = ½ + 2ζ c cos α / b</li><li>μ = η/2 + b²/(4a²) − b c cos α / (2a²)</li><li>ν = 2μ − ζ</li><li>ω = (4ν − 1 − b² sin²α / a²) c / (2 b cos α)</li><li>δ = ζ c cos α / b + ω/2 − ¼</li><li>ρ = 1 − ζ a²/b²</li></ul>
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>F</th><td>ν</td><td>ν</td><td>ω</td></tr><tr><th>F₁</th><td>1−ν</td><td>1−ν</td><td>1−ω</td></tr><tr><th>F₂</th><td>ν</td><td>ν−1</td><td>ω</td></tr><tr><th>H</th><td>ζ</td><td>ζ</td><td>η</td></tr><tr><th>H₁</th><td>1−ζ</td><td>−ζ</td><td>1−η</td></tr><tr><th>H₂</th><td>−ζ</td><td>−ζ</td><td>1−η</td></tr><tr><th>I</th><td>ρ</td><td>1−ρ</td><td>½</td></tr><tr><th>I₁</th><td>1−ρ</td><td>ρ−1</td><td>½</td></tr><tr><th>L</th><td>½</td><td>½</td><td>½</td></tr><tr><th>M</th><td>½</td><td>0</td><td>½</td></tr><tr><th>N</th><td>½</td><td>0</td><td>0</td></tr><tr><th>N₁</th><td>0</td><td>−½</td><td>0</td></tr><tr><th>X</th><td>½</td><td>−½</td><td>0</td></tr><tr><th>Y</th><td>μ</td><td>μ</td><td>δ</td></tr><tr><th>Y₁</th><td>1−μ</td><td>−μ</td><td>−δ</td></tr><tr><th>Y₂</th><td>−μ</td><td>−μ</td><td>−δ</td></tr><tr><th>Y₃</th><td>μ</td><td>μ−1</td><td>δ</td></tr><tr><th>Z</th><td>0</td><td>0</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> Γ–Y–F–L–I | I₁–Z–H–F₁ | H₁–Y₁–X–Γ–N | M–Γ</p>
+</section>
+
+<section class="variant" id="TRI1a"><span id="TRI2a"></span>
+  <h3><span class="tag">TRI1a</span> Triclinic, reciprocal angles all > 90°</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>any a, b, c, α, β, γ</dd>
+    <dt>This variant when</dt><dd>k<sub>α</sub>, k<sub>β</sub>, k<sub>γ</sub> > 90°, k<sub>γ</sub> the smallest (TRI2a: k<sub>γ</sub> = 90°, same points)</dd>
+    <dt>Standard primitive vectors</dt><dd><code>the reduced cell</code></dd>
+  </dl>
+  
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>L</th><td>½</td><td>½</td><td>0</td></tr><tr><th>M</th><td>0</td><td>½</td><td>½</td></tr><tr><th>N</th><td>½</td><td>0</td><td>½</td></tr><tr><th>R</th><td>½</td><td>½</td><td>½</td></tr><tr><th>X</th><td>½</td><td>0</td><td>0</td></tr><tr><th>Y</th><td>0</td><td>½</td><td>0</td></tr><tr><th>Z</th><td>0</td><td>0</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> X–Γ–Y | L–Γ–Z | N–Γ–M | R–Γ</p>
+</section>
+
+<section class="variant" id="TRI1b"><span id="TRI2b"></span>
+  <h3><span class="tag">TRI1b</span> Triclinic, reciprocal angles all < 90°</h3>
+  <dl class="facts">
+    <dt>Conventional cell</dt><dd>any a, b, c, α, β, γ</dd>
+    <dt>This variant when</dt><dd>k<sub>α</sub>, k<sub>β</sub>, k<sub>γ</sub> < 90°, k<sub>γ</sub> the largest (TRI2b: k<sub>γ</sub> = 90°, same points)</dd>
+    <dt>Standard primitive vectors</dt><dd><code>the reduced cell</code></dd>
+  </dl>
+  
+  <h4>Special points <small>(fractions of the standard cell’s reciprocal vectors b₁, b₂, b₃)</small></h4>
+  <div class="table-wrap"><table class="pts"><thead><tr><th>Point</th><th>× b₁</th><th>× b₂</th><th>× b₃</th></tr></thead><tbody><tr><th>Γ</th><td>0</td><td>0</td><td>0</td></tr><tr><th>L</th><td>½</td><td>−½</td><td>0</td></tr><tr><th>M</th><td>0</td><td>0</td><td>½</td></tr><tr><th>N</th><td>−½</td><td>−½</td><td>½</td></tr><tr><th>R</th><td>0</td><td>−½</td><td>½</td></tr><tr><th>X</th><td>0</td><td>−½</td><td>0</td></tr><tr><th>Y</th><td>½</td><td>0</td><td>0</td></tr><tr><th>Z</th><td>−½</td><td>0</td><td>½</td></tr></tbody></table></div>
+  <p class="path"><span>Path</span> X–Γ–Y | L–Γ–Z | N–Γ–M | R–Γ</p>
+</section>
+
+<h2 id="ibrav">The cells pw.x builds</h2>
+<p>From the pw.x input description <a class="cite" href="#ref-inputpw">[5]</a>; a, b, c are the lattice lengths. For ibrav 5: tx = √((1−cos α)/2), ty = √((1−cos α)/6), tz = √((1+2 cos α)/3); for −5: a′ = a/√3, u = tz − 2√2·ty, v = tz + √2·ty.</p>
+<div class="table-wrap"><table class="ibrav"><thead><tr><th>ibrav</th><th>Lattice</th><th>Primitive vectors</th></tr></thead><tbody>
+<tr><td>1</td><td>cubic P (sc)</td><td>v1 = a(1, 0, 0), v2 = a(0, 1, 0), v3 = a(0, 0, 1)</td></tr>
+<tr><td>2</td><td>cubic F (fcc)</td><td>v1 = (a/2)(−1, 0, 1), v2 = (a/2)(0, 1, 1), v3 = (a/2)(−1, 1, 0)</td></tr>
+<tr><td>3</td><td>cubic I (bcc)</td><td>v1 = (a/2)(1, 1, 1), v2 = (a/2)(−1, 1, 1), v3 = (a/2)(−1, −1, 1)</td></tr>
+<tr><td>-3</td><td>cubic I (bcc), symmetric axes</td><td>v1 = (a/2)(−1, 1, 1), v2 = (a/2)(1, −1, 1), v3 = (a/2)(1, 1, −1)</td></tr>
+<tr><td>4</td><td>hexagonal and trigonal P</td><td>v1 = a(1, 0, 0), v2 = a(−1/2, √3/2, 0), v3 = a(0, 0, c/a)</td></tr>
+<tr><td>5</td><td>trigonal R, 3-fold axis c</td><td>v1 = a(tx, −ty, tz), v2 = a(0, 2ty, tz), v3 = a(−tx, −ty, tz)</td></tr>
+<tr><td>-5</td><td>trigonal R, 3-fold axis ⟨111⟩</td><td>v1 = a′(u, v, v), v2 = a′(v, u, v), v3 = a′(v, v, u)</td></tr>
+<tr><td>6</td><td>tetragonal P</td><td>v1 = a(1, 0, 0), v2 = a(0, 1, 0), v3 = a(0, 0, c/a)</td></tr>
+<tr><td>7</td><td>tetragonal I (bct)</td><td>v1 = (a/2)(1, −1, c/a), v2 = (a/2)(1, 1, c/a), v3 = (a/2)(−1, −1, c/a)</td></tr>
+<tr><td>8</td><td>orthorhombic P</td><td>v1 = (a, 0, 0), v2 = (0, b, 0), v3 = (0, 0, c)</td></tr>
+<tr><td>9</td><td>orthorhombic base-centred (C)</td><td>v1 = (a/2, b/2, 0), v2 = (−a/2, b/2, 0), v3 = (0, 0, c)</td></tr>
+<tr><td>-9</td><td>orthorhombic base-centred, other choice</td><td>v1 = (a/2, −b/2, 0), v2 = (a/2, b/2, 0), v3 = (0, 0, c)</td></tr>
+<tr><td>91</td><td>orthorhombic one-face base-centred (A)</td><td>v1 = (a, 0, 0), v2 = (0, b/2, −c/2), v3 = (0, b/2, c/2)</td></tr>
+<tr><td>10</td><td>orthorhombic face-centred</td><td>v1 = (a/2, 0, c/2), v2 = (a/2, b/2, 0), v3 = (0, b/2, c/2)</td></tr>
+<tr><td>11</td><td>orthorhombic body-centred</td><td>v1 = (a/2, b/2, c/2), v2 = (−a/2, b/2, c/2), v3 = (−a/2, −b/2, c/2)</td></tr>
+<tr><td>12</td><td>monoclinic P, unique axis c</td><td>v1 = (a, 0, 0), v2 = (b cos γ, b sin γ, 0), v3 = (0, 0, c)</td></tr>
+<tr><td>-12</td><td>monoclinic P, unique axis b</td><td>v1 = (a, 0, 0), v2 = (0, b, 0), v3 = (c cos β, 0, c sin β)</td></tr>
+<tr><td>13</td><td>monoclinic base-centred, unique axis c</td><td>v1 = (a/2, 0, −c/2), v2 = (b cos γ, b sin γ, 0), v3 = (a/2, 0, c/2)</td></tr>
+<tr><td>-13</td><td>monoclinic base-centred, unique axis b</td><td>v1 = (a/2, b/2, 0), v2 = (−a/2, b/2, 0), v3 = (c cos β, 0, c sin β)</td></tr>
+<tr><td>14</td><td>triclinic</td><td>v1 = (a, 0, 0), v2 = (b cos γ, b sin γ, 0), v3 = (c cos β, c(cos α − cos β cos γ)/sin γ, c√(1 + 2 cos α cos β cos γ − cos²α − cos²β − cos²γ)/sin γ)</td></tr>
+</tbody></table></div>
+
+<h2 id="references">References</h2>
+<ol class="refs">
+<li id="ref-sc2010">W. Setyawan and S. Curtarolo, “High-throughput electronic band structure calculations: Challenges and tools”, <i>Comput. Mater. Sci.</i> <b>49</b>, 299–312 (2010). <a href="https://doi.org/10.1016/j.commatsci.2010.05.010">doi:10.1016/j.commatsci.2010.05.010</a> · <a href="https://arxiv.org/abs/1004.2974">arXiv:1004.2974</a><span class="why">The convention used on this site: lattice types, variants, standard primitive cells, special points and paths (Tables 2–24 and Figures 1–23).</span></li>
+<li id="ref-hinuma2017">Y. Hinuma, G. Pizzi, Y. Kumagai, F. Oba and I. Tanaka, “Band structure diagram paths based on crystallography”, <i>Comput. Mater. Sci.</i> <b>128</b>, 140–184 (2017). <a href="https://doi.org/10.1016/j.commatsci.2016.10.015">doi:10.1016/j.commatsci.2016.10.015</a> · <a href="https://arxiv.org/abs/1602.06402">arXiv:1602.06402</a><span class="why">An alternative convention built on the space group (implemented in SeeK-path); handles crystals without inversion symmetry and the cases the 2010 convention does not.</span></li>
+<li id="ref-qe2009">P. Giannozzi <i>et al.</i>, “QUANTUM ESPRESSO: a modular and open-source software project for quantum simulations of materials”, <i>J. Phys.: Condens. Matter</i> <b>21</b>, 395502 (2009). <a href="https://doi.org/10.1088/0953-8984/21/39/395502">doi:10.1088/0953-8984/21/39/395502</a><span class="why">Quantum ESPRESSO.</span></li>
+<li id="ref-qe2017">P. Giannozzi <i>et al.</i>, “Advanced capabilities for materials modelling with Quantum ESPRESSO”, <i>J. Phys.: Condens. Matter</i> <b>29</b>, 465901 (2017). <a href="https://doi.org/10.1088/1361-648X/aa8f79">doi:10.1088/1361-648X/aa8f79</a><span class="why">Quantum ESPRESSO.</span></li>
+<li id="ref-inputpw">Quantum ESPRESSO, <i>Input File Description: pw.x</i> (INPUT_PW). <a href="https://www.quantum-espresso.org/Doc/INPUT_PW.html">https://www.quantum-espresso.org/Doc/INPUT_PW.html</a><span class="why">Definitions of ibrav, celldm, the primitive vectors pw.x builds, and K_POINTS crystal_b.</span></li>
+<li id="ref-ase2017">A. H. Larsen <i>et al.</i>, “The atomic simulation environment — a Python library for working with atoms”, <i>J. Phys.: Condens. Matter</i> <b>29</b>, 273002 (2017). <a href="https://doi.org/10.1088/1361-648X/aa680e">doi:10.1088/1361-648X/aa680e</a><span class="why">ASE implements the same 2010 convention; its results (ASE 3.29) are the reference in this site’s band-path benchmark.</span></li>
+</ol>
+<p>If you publish band structures made with these inputs, please cite Setyawan &amp; Curtarolo <a class="cite" href="#ref-sc2010">[1]</a> for the path and Quantum ESPRESSO <a class="cite" href="#ref-qe2009">[3]</a> <a class="cite" href="#ref-qe2017">[4]</a>.</p>
+</main>
+</body>
+</html>

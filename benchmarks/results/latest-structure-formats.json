@@ -1,0 +1,1458 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Structure file formats — reading, writing and converting",
+  "scopeNote": "Checks reading and writing of CIF, POSCAR, pw.x input/output, XSF, XYZ/extended XYZ and MOL against files and values from ASE, closed-form pw.x lattices, round trips and the Save-as loss reports. It does not check that a converted file is a sensible calculation setup (cutoffs, pseudopotentials and k-points in a written QE input are placeholders).",
+  "references": [
+    "ASE 3.29.0 (Larsen et al., J. Phys.: Condens. Matter 29 (2017) 273002)",
+    "pw.x input documentation (Quantum ESPRESSO): ibrav, celldm, CELL_PARAMETERS, ATOMIC_POSITIONS",
+    "CODATA 2018: bohr = 0.529177210903 Å, Hartree = 27.211386245988 eV"
+  ],
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:19.237Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "summary": {
+    "cases": 9,
+    "aseFiles": 31,
+    "qeOutputs": 3,
+    "roundTripSources": 17,
+    "formats": 6,
+    "ibravValues": 20,
+    "maximumGeometryError": 0.00005479051012718287,
+    "rules": 197,
+    "passed": 197,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "ASE fixtures",
+      "rule": "SHA-256 of every frozen file",
+      "status": "pass",
+      "detail": "31/31",
+      "error": null
+    },
+    {
+      "scope": "ASE vasp",
+      "rule": "rutile.vasp: elements, cell and positions",
+      "status": "pass",
+      "detail": "6 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE espresso-in",
+      "rule": "rutile.pwi: elements, cell and positions",
+      "status": "pass",
+      "detail": "6 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE xsf",
+      "rule": "rutile.xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "6 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE extxyz",
+      "rule": "rutile.extxyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "6 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE cif",
+      "rule": "rutile.cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "6 atoms; volume 0.0e+0 (relative), distances 8.9e-16 Å (tolerance 0.0005 Å)",
+      "error": 8.881784197001252e-16
+    },
+    {
+      "scope": "ASE vasp",
+      "rule": "corundum.vasp: elements, cell and positions",
+      "status": "pass",
+      "detail": "30 atoms; cell 0.0e+0 Å, positions 4.4e-16 Å (tolerance 0.000001 Å)",
+      "error": 4.440892098500626e-16
+    },
+    {
+      "scope": "ASE espresso-in",
+      "rule": "corundum.pwi: elements, cell and positions",
+      "status": "pass",
+      "detail": "30 atoms; cell 0.0e+0 Å, positions 6.1e-17 Å (tolerance 0.000001 Å)",
+      "error": 6.118148580743983e-17
+    },
+    {
+      "scope": "ASE xsf",
+      "rule": "corundum.xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "30 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE extxyz",
+      "rule": "corundum.extxyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "30 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE cif",
+      "rule": "corundum.cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "30 atoms; volume 1.1e-16 (relative), distances 2.9e-15 Å (tolerance 0.0005 Å)",
+      "error": 2.886579864025407e-15
+    },
+    {
+      "scope": "ASE vasp",
+      "rule": "ZrO2_mono.vasp: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 0.0e+0 Å, positions 2.8e-17 Å (tolerance 0.000001 Å)",
+      "error": 2.7755575615628914e-17
+    },
+    {
+      "scope": "ASE espresso-in",
+      "rule": "ZrO2_mono.pwi: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 0.0e+0 Å, positions 2.2e-16 Å (tolerance 0.000001 Å)",
+      "error": 2.220446049250313e-16
+    },
+    {
+      "scope": "ASE xsf",
+      "rule": "ZrO2_mono.xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE extxyz",
+      "rule": "ZrO2_mono.extxyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE cif",
+      "rule": "ZrO2_mono.cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "12 atoms; volume 0.0e+0 (relative), distances 1.8e-15 Å (tolerance 0.0005 Å)",
+      "error": 1.7763568394002505e-15
+    },
+    {
+      "scope": "ASE vasp",
+      "rule": "triclinic.vasp: elements, cell and positions",
+      "status": "pass",
+      "detail": "4 atoms; cell 0.0e+0 Å, positions 9.9e-16 Å (tolerance 0.000001 Å)",
+      "error": 9.930136612989092e-16
+    },
+    {
+      "scope": "ASE espresso-in",
+      "rule": "triclinic.pwi: elements, cell and positions",
+      "status": "pass",
+      "detail": "4 atoms; cell 0.0e+0 Å, positions 2.2e-16 Å (tolerance 0.000001 Å)",
+      "error": 2.220446049250313e-16
+    },
+    {
+      "scope": "ASE xsf",
+      "rule": "triclinic.xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "4 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE extxyz",
+      "rule": "triclinic.extxyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "4 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE cif",
+      "rule": "triclinic.cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "4 atoms; volume 0.0e+0 (relative), distances 2.2e-15 Å (tolerance 0.0005 Å)",
+      "error": 2.220446049250313e-15
+    },
+    {
+      "scope": "ASE vasp",
+      "rule": "Pt111_slab.vasp: elements, cell and positions",
+      "status": "pass",
+      "detail": "16 atoms; cell 0.0e+0 Å, positions 4.4e-16 Å (tolerance 0.000001 Å)",
+      "error": 4.440892098500626e-16
+    },
+    {
+      "scope": "ASE vasp",
+      "rule": "Pt111_slab.vasp: fixed atoms",
+      "status": "pass",
+      "detail": "8 constrained atoms, flags identical",
+      "error": null
+    },
+    {
+      "scope": "ASE espresso-in",
+      "rule": "Pt111_slab.pwi: elements, cell and positions",
+      "status": "pass",
+      "detail": "16 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE espresso-in",
+      "rule": "Pt111_slab.pwi: fixed atoms",
+      "status": "pass",
+      "detail": "9 constrained atoms, flags identical",
+      "error": null
+    },
+    {
+      "scope": "ASE xsf",
+      "rule": "Pt111_slab.xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "16 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE xsf",
+      "rule": "Pt111_slab.xsf: forces (eV/Å)",
+      "status": "pass",
+      "detail": "largest difference 1.0e-9 eV/Å",
+      "error": 1.043568786940341e-9
+    },
+    {
+      "scope": "ASE extxyz",
+      "rule": "Pt111_slab.extxyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "16 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE extxyz",
+      "rule": "Pt111_slab.extxyz: fixed atoms",
+      "status": "pass",
+      "detail": "9 constrained atoms, flags identical",
+      "error": null
+    },
+    {
+      "scope": "ASE extxyz",
+      "rule": "Pt111_slab.extxyz: forces (eV/Å)",
+      "status": "pass",
+      "detail": "largest difference 0.0e+0 eV/Å",
+      "error": 0
+    },
+    {
+      "scope": "ASE cif",
+      "rule": "Pt111_slab.cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "16 atoms; volume 0.0e+0 (relative), distances 3.1e-15 Å (tolerance 0.0005 Å)",
+      "error": 3.1086244689504383e-15
+    },
+    {
+      "scope": "ASE xyz",
+      "rule": "ethanol.xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "9 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE xsf",
+      "rule": "ethanol.xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "9 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE extxyz",
+      "rule": "ethanol_ext.extxyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "9 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE xyz",
+      "rule": "benzene.xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE xsf",
+      "rule": "benzene.xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "ASE extxyz",
+      "rule": "benzene_ext.extxyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "QE output vs ASE",
+      "rule": "qe-output/real/full_scf.out: elements, cell and positions",
+      "status": "pass",
+      "detail": "352 atoms; cell 7.2e-6 Å, positions 9.3e-6 Å (tolerance 0.00001 Å)",
+      "error": 0.000009288339422763586
+    },
+    {
+      "scope": "QE output vs ASE",
+      "rule": "qe-output/real/full_relax.out: elements, cell and positions",
+      "status": "pass",
+      "detail": "336 atoms; cell 8.6e-6 Å, positions 0.0e+0 Å (tolerance 0.00001 Å)",
+      "error": 0.000008611368734534608
+    },
+    {
+      "scope": "QE output vs ASE",
+      "rule": "qe-output/real/full_relax.out: forces of the last SCF step",
+      "status": "pass",
+      "detail": "largest difference 1.2e-9 eV/Å (QE prints 8 decimals in Ry/bohr)",
+      "error": 1.213081014111994e-9
+    },
+    {
+      "scope": "QE output vs ASE",
+      "rule": "qe-output/real/2NCB_Ag_vcrelax.out: elements, cell and positions",
+      "status": "pass",
+      "detail": "49 atoms; cell 7.2e-8 Å, positions 0.0e+0 Å (tolerance 0.00001 Å)",
+      "error": 7.226667975146484e-8
+    },
+    {
+      "scope": "QE output vs ASE",
+      "rule": "qe-output/real/2NCB_Ag_vcrelax.out: forces of the last SCF step",
+      "status": "pass",
+      "detail": "largest difference 2.1e-9 eV/Å (QE prints 8 decimals in Ry/bohr)",
+      "error": 2.0536812528337833e-9
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "fixtures/bader/vasp-real-001/CONTCAR → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "156 atoms; volume 5.7e-12 (relative), distances 2.8e-7 Å (tolerance 0.000001 Å)",
+      "error": 2.8337949631307424e-7
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "fixtures/bader/vasp-real-001/CONTCAR → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "156 atoms; cell 0.0e+0 Å, positions 1.8e-9 Å (tolerance 1e-7 Å)",
+      "error": 1.763971994822297e-9
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "fixtures/bader/vasp-real-001/CONTCAR → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "156 atoms; cell 0.0e+0 Å, positions 1.8e-9 Å (tolerance 1e-7 Å)",
+      "error": 1.763971994822297e-9
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "fixtures/bader/vasp-real-001/CONTCAR → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "156 atoms; cell 0.0e+0 Å, positions 8.0e-11 Å (tolerance 1e-7 Å)",
+      "error": 8.000937264959015e-11
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "fixtures/bader/vasp-real-001/CONTCAR → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "156 atoms; cell 5.0e-9 Å, positions 8.4e-9 Å (tolerance 1e-7 Å)",
+      "error": 8.418723429097585e-9
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "fixtures/dos-pipeline/vasp-real/nonspin-001/POSCAR → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "18 atoms; volume 1.9e-10 (relative), distances 4.6e-8 Å (tolerance 0.000001 Å)",
+      "error": 4.6079000171062034e-8
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "fixtures/dos-pipeline/vasp-real/nonspin-001/POSCAR → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "18 atoms; cell 3.8e-11 Å, positions 4.7e-10 Å (tolerance 1e-7 Å)",
+      "error": 4.664485988502879e-10
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "fixtures/dos-pipeline/vasp-real/nonspin-001/POSCAR → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "18 atoms; cell 3.8e-11 Å, positions 4.7e-10 Å (tolerance 1e-7 Å)",
+      "error": 4.664485988502879e-10
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "fixtures/dos-pipeline/vasp-real/nonspin-001/POSCAR → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "18 atoms; cell 3.8e-11 Å, positions 6.0e-11 Å (tolerance 1e-7 Å)",
+      "error": 6.0361320881551e-11
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "fixtures/dos-pipeline/vasp-real/nonspin-001/POSCAR → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "18 atoms; cell 2.1e-9 Å, positions 6.4e-9 Å (tolerance 1e-7 Å)",
+      "error": 6.3682994943175495e-9
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "fixtures/bader/qe-real-001/full_scf.in → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "336 atoms; volume 0.0e+0 (relative), distances 3.5e-7 Å (tolerance 0.000001 Å)",
+      "error": 3.514924729053348e-7
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "fixtures/bader/qe-real-001/full_scf.in → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "336 atoms; cell 0.0e+0 Å, positions 2.4e-9 Å (tolerance 1e-7 Å)",
+      "error": 2.3895600090642573e-9
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "fixtures/bader/qe-real-001/full_scf.in → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "336 atoms; cell 0.0e+0 Å, positions 2.4e-9 Å (tolerance 1e-7 Å)",
+      "error": 2.3895600090642573e-9
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "fixtures/bader/qe-real-001/full_scf.in → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "336 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 1e-7 Å)",
+      "error": 0
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "fixtures/bader/qe-real-001/full_scf.in → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "336 atoms; cell 0.0e+0 Å, positions 7.7e-9 Å (tolerance 1e-7 Å)",
+      "error": 7.718808836818628e-9
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "fixtures/bader/qe-real-001/full.cif → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "336 atoms; volume 0.0e+0 (relative), distances 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "fixtures/bader/qe-real-001/full.cif → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "336 atoms; cell 1.8e-15 Å, positions 8.9e-15 Å (tolerance 1e-7 Å)",
+      "error": 8.926082647349967e-15
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "fixtures/bader/qe-real-001/full.cif → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "336 atoms; cell 1.8e-15 Å, positions 8.9e-15 Å (tolerance 1e-7 Å)",
+      "error": 8.926082647349967e-15
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "fixtures/bader/qe-real-001/full.cif → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "336 atoms; cell 1.8e-15 Å, positions 1.1e-14 Å (tolerance 1e-7 Å)",
+      "error": 1.0658141036401503e-14
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "fixtures/bader/qe-real-001/full.cif → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "336 atoms; cell 1.8e-15 Å, positions 1.1e-14 Å (tolerance 1e-7 Å)",
+      "error": 1.0658141036401503e-14
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "fixtures/xrd/corundum.cif → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "30 atoms; volume 0.0e+0 (relative), distances 8.0e-8 Å (tolerance 0.000001 Å)",
+      "error": 7.984381245051964e-8
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "fixtures/xrd/corundum.cif → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "30 atoms; cell 4.6e-12 Å, positions 5.1e-10 Å (tolerance 1e-7 Å)",
+      "error": 5.141035236927407e-10
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "fixtures/xrd/corundum.cif → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "30 atoms; cell 4.6e-12 Å, positions 5.1e-10 Å (tolerance 1e-7 Å)",
+      "error": 5.141035236927407e-10
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "fixtures/xrd/corundum.cif → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "30 atoms; cell 4.6e-12 Å, positions 6.3e-11 Å (tolerance 1e-7 Å)",
+      "error": 6.333559323585246e-11
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "fixtures/xrd/corundum.cif → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "30 atoms; cell 1.3e-9 Å, positions 4.1e-9 Å (tolerance 1e-7 Å)",
+      "error": 4.1480915759830926e-9
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "fixtures/xrd/ZrO2_mono.cif → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "12 atoms; volume 0.0e+0 (relative), distances 1.3e-15 Å (tolerance 0.000001 Å)",
+      "error": 1.3322676295501878e-15
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "fixtures/xrd/ZrO2_mono.cif → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 1.0e-11 Å, positions 1.3e-11 Å (tolerance 1e-7 Å)",
+      "error": 1.32439823876127e-11
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "fixtures/xrd/ZrO2_mono.cif → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 1.0e-11 Å, positions 1.3e-11 Å (tolerance 1e-7 Å)",
+      "error": 1.32439823876127e-11
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "fixtures/xrd/ZrO2_mono.cif → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 1.0e-11 Å, positions 5.3e-11 Å (tolerance 1e-7 Å)",
+      "error": 5.2800460098949945e-11
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "fixtures/xrd/ZrO2_mono.cif → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 2.5e-9 Å, positions 5.7e-9 Å (tolerance 1e-7 Å)",
+      "error": 5.7446979872006175e-9
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "fixtures/qe-output/real/2NCB_Ag_vcrelax.out → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "49 atoms; volume 4.4e-10 (relative), distances 1.2e-7 Å (tolerance 0.000001 Å)",
+      "error": 1.1739509497843414e-7
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "fixtures/qe-output/real/2NCB_Ag_vcrelax.out → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "49 atoms; cell 4.5e-11 Å, positions 9.6e-10 Å (tolerance 1e-7 Å)",
+      "error": 9.576977876818853e-10
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "fixtures/qe-output/real/2NCB_Ag_vcrelax.out → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "49 atoms; cell 4.5e-11 Å, positions 9.6e-10 Å (tolerance 1e-7 Å)",
+      "error": 9.576977876818853e-10
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "fixtures/qe-output/real/2NCB_Ag_vcrelax.out → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "49 atoms; cell 4.5e-11 Å, positions 0.0e+0 Å (tolerance 1e-7 Å)",
+      "error": 4.526512498159718e-11
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "fixtures/qe-output/real/2NCB_Ag_vcrelax.out → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "49 atoms; cell 3.2e-9 Å, positions 7.1e-9 Å (tolerance 1e-7 Å)",
+      "error": 7.12039352486797e-9
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "ase/rutile.vasp → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "6 atoms; volume 0.0e+0 (relative), distances 8.9e-16 Å (tolerance 0.000001 Å)",
+      "error": 8.881784197001252e-16
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "ase/rutile.vasp → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "6 atoms; cell 0.0e+0 Å, positions 6.7e-16 Å (tolerance 1e-7 Å)",
+      "error": 6.661338147750939e-16
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "ase/rutile.vasp → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "6 atoms; cell 0.0e+0 Å, positions 6.7e-16 Å (tolerance 1e-7 Å)",
+      "error": 6.661338147750939e-16
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "ase/rutile.vasp → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "6 atoms; cell 0.0e+0 Å, positions 2.8e-11 Å (tolerance 1e-7 Å)",
+      "error": 2.828490162469647e-11
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "ase/rutile.vasp → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "6 atoms; cell 0.0e+0 Å, positions 2.2e-9 Å (tolerance 1e-7 Å)",
+      "error": 2.234457142401639e-9
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "ase/corundum.vasp → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "30 atoms; volume 1.1e-16 (relative), distances 8.0e-8 Å (tolerance 0.000001 Å)",
+      "error": 7.984381134029661e-8
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "ase/corundum.vasp → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "30 atoms; cell 4.6e-12 Å, positions 5.1e-10 Å (tolerance 1e-7 Å)",
+      "error": 5.14103614536064e-10
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "ase/corundum.vasp → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "30 atoms; cell 4.6e-12 Å, positions 5.1e-10 Å (tolerance 1e-7 Å)",
+      "error": 5.14103614536064e-10
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "ase/corundum.vasp → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "30 atoms; cell 4.6e-12 Å, positions 6.3e-11 Å (tolerance 1e-7 Å)",
+      "error": 6.333620556821275e-11
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "ase/corundum.vasp → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "30 atoms; cell 1.3e-9 Å, positions 4.1e-9 Å (tolerance 1e-7 Å)",
+      "error": 4.1480922330681015e-9
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "ase/ZrO2_mono.vasp → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "12 atoms; volume 0.0e+0 (relative), distances 1.8e-15 Å (tolerance 0.000001 Å)",
+      "error": 1.7763568394002505e-15
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "ase/ZrO2_mono.vasp → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 1.0e-11 Å, positions 1.3e-11 Å (tolerance 1e-7 Å)",
+      "error": 1.3243814616015932e-11
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "ase/ZrO2_mono.vasp → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 1.0e-11 Å, positions 1.3e-11 Å (tolerance 1e-7 Å)",
+      "error": 1.3243814616015932e-11
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "ase/ZrO2_mono.vasp → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 1.0e-11 Å, positions 5.3e-11 Å (tolerance 1e-7 Å)",
+      "error": 5.280062060174103e-11
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "ase/ZrO2_mono.vasp → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 2.5e-9 Å, positions 5.7e-9 Å (tolerance 1e-7 Å)",
+      "error": 5.744697786818939e-9
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "ase/triclinic.vasp → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "4 atoms; volume 2.9e-9 (relative), distances 5.3e-8 Å (tolerance 0.000001 Å)",
+      "error": 5.314887419061165e-8
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "ase/triclinic.vasp → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "4 atoms; cell 0.0e+0 Å, positions 3.7e-10 Å (tolerance 1e-7 Å)",
+      "error": 3.6599085438883464e-10
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "ase/triclinic.vasp → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "4 atoms; cell 0.0e+0 Å, positions 3.7e-10 Å (tolerance 1e-7 Å)",
+      "error": 3.6599085438883464e-10
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "ase/triclinic.vasp → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "4 atoms; cell 0.0e+0 Å, positions 5.1e-11 Å (tolerance 1e-7 Å)",
+      "error": 5.081334820765675e-11
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "ase/triclinic.vasp → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "4 atoms; cell 0.0e+0 Å, positions 6.9e-9 Å (tolerance 1e-7 Å)",
+      "error": 6.9397742233447305e-9
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "ase/Pt111_slab.vasp → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "16 atoms; volume 1.4e-9 (relative), distances 2.3e-9 Å (tolerance 0.000001 Å)",
+      "error": 2.2512680608599567e-9
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "ase/Pt111_slab.vasp → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "16 atoms; cell 4.9e-11 Å, positions 3.6e-10 Å (tolerance 1e-7 Å)",
+      "error": 3.630044480888608e-10
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "ase/Pt111_slab.vasp → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "16 atoms; cell 4.9e-11 Å, positions 3.6e-10 Å (tolerance 1e-7 Å)",
+      "error": 3.630044480888608e-10
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "ase/Pt111_slab.vasp → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "16 atoms; cell 4.9e-11 Å, positions 7.0e-11 Å (tolerance 1e-7 Å)",
+      "error": 7.026827036000259e-11
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "ase/Pt111_slab.vasp → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "16 atoms; cell 4.5e-9 Å, positions 7.1e-9 Å (tolerance 1e-7 Å)",
+      "error": 7.122167021274538e-9
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "ase/ethanol.xyz → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "9 atoms; volume 3.3e-16 (relative), distances 1.5e-7 Å (tolerance 0.000001 Å)",
+      "error": 1.5306704082007627e-7
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "ase/ethanol.xyz → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "9 atoms; cell 3.6e-15 Å, positions 9.3e-10 Å (tolerance 1e-7 Å)",
+      "error": 9.318775196575474e-10
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "ase/ethanol.xyz → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "9 atoms; cell 3.6e-15 Å, positions 9.3e-10 Å (tolerance 1e-7 Å)",
+      "error": 9.318775196575474e-10
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "ase/ethanol.xyz → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "9 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 1e-7 Å)",
+      "error": 0
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "ase/ethanol.xyz → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "9 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 1e-7 Å)",
+      "error": 0
+    },
+    {
+      "scope": "round trip → MOL (molecule)",
+      "rule": "ase/ethanol.xyz → mol: elements, cell and positions",
+      "status": "pass",
+      "detail": "9 atoms; cell 0.0e+0 Å, positions 5.5e-5 Å (tolerance 0.0001 Å)",
+      "error": 0.00005479051012718287
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "ase/benzene.xyz → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "12 atoms; volume 0.0e+0 (relative), distances 1.7e-7 Å (tolerance 0.000001 Å)",
+      "error": 1.6503559097102993e-7
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "ase/benzene.xyz → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 0.0e+0 Å, positions 9.6e-10 Å (tolerance 1e-7 Å)",
+      "error": 9.58792156779964e-10
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "ase/benzene.xyz → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 0.0e+0 Å, positions 9.6e-10 Å (tolerance 1e-7 Å)",
+      "error": 9.58792156779964e-10
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "ase/benzene.xyz → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 1e-7 Å)",
+      "error": 0
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "ase/benzene.xyz → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 0.0e+0 Å, positions 0.0e+0 Å (tolerance 1e-7 Å)",
+      "error": 0
+    },
+    {
+      "scope": "round trip → MOL (molecule)",
+      "rule": "ase/benzene.xyz → mol: elements, cell and positions",
+      "status": "pass",
+      "detail": "12 atoms; cell 0.0e+0 Å, positions 4.8e-5 Å (tolerance 0.0001 Å)",
+      "error": 0.000048000000000048004
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "examples/CO.cif → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "2 atoms; volume 0.0e+0 (relative), distances 0.0e+0 Å (tolerance 0.000001 Å)",
+      "error": 0
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "examples/CO.cif → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "2 atoms; cell 1.2e-15 Å, positions 3.1e-15 Å (tolerance 1e-7 Å)",
+      "error": 3.076740298213702e-15
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "examples/CO.cif → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "2 atoms; cell 1.2e-15 Å, positions 3.1e-15 Å (tolerance 1e-7 Å)",
+      "error": 3.076740298213702e-15
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "examples/CO.cif → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "2 atoms; cell 1.2e-15 Å, positions 3.7e-15 Å (tolerance 1e-7 Å)",
+      "error": 3.66205343881779e-15
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "examples/CO.cif → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "2 atoms; cell 1.2e-15 Å, positions 3.7e-15 Å (tolerance 1e-7 Å)",
+      "error": 3.66205343881779e-15
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "examples/OOH.cif → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "3 atoms; volume 0.0e+0 (relative), distances 7.1e-15 Å (tolerance 0.000001 Å)",
+      "error": 7.105427357601002e-15
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "examples/OOH.cif → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "3 atoms; cell 1.2e-15 Å, positions 3.1e-15 Å (tolerance 1e-7 Å)",
+      "error": 3.076740298213702e-15
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "examples/OOH.cif → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "3 atoms; cell 1.2e-15 Å, positions 3.1e-15 Å (tolerance 1e-7 Å)",
+      "error": 3.076740298213702e-15
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "examples/OOH.cif → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "3 atoms; cell 1.2e-15 Å, positions 3.1e-15 Å (tolerance 1e-7 Å)",
+      "error": 3.076740298213702e-15
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "examples/OOH.cif → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "3 atoms; cell 1.2e-15 Å, positions 3.1e-15 Å (tolerance 1e-7 Å)",
+      "error": 3.076740298213702e-15
+    },
+    {
+      "scope": "round trip → CIF",
+      "rule": "examples/NH3.cif → cif: elements, cell volume and neighbour distances",
+      "status": "pass",
+      "detail": "4 atoms; volume 0.0e+0 (relative), distances 7.1e-15 Å (tolerance 0.000001 Å)",
+      "error": 7.105427357601002e-15
+    },
+    {
+      "scope": "round trip → POSCAR (VASP)",
+      "rule": "examples/NH3.cif → poscar: elements, cell and positions",
+      "status": "pass",
+      "detail": "4 atoms; cell 1.2e-15 Å, positions 2.5e-15 Å (tolerance 1e-7 Å)",
+      "error": 2.5121479338940403e-15
+    },
+    {
+      "scope": "round trip → Quantum ESPRESSO input",
+      "rule": "examples/NH3.cif → qe-in: elements, cell and positions",
+      "status": "pass",
+      "detail": "4 atoms; cell 1.2e-15 Å, positions 2.5e-15 Å (tolerance 1e-7 Å)",
+      "error": 2.5121479338940403e-15
+    },
+    {
+      "scope": "round trip → XSF (XCrySDen, VESTA)",
+      "rule": "examples/NH3.cif → xsf: elements, cell and positions",
+      "status": "pass",
+      "detail": "4 atoms; cell 1.2e-15 Å, positions 2.7e-15 Å (tolerance 1e-7 Å)",
+      "error": 2.6645352591003757e-15
+    },
+    {
+      "scope": "round trip → XYZ / extended XYZ",
+      "rule": "examples/NH3.cif → xyz: elements, cell and positions",
+      "status": "pass",
+      "detail": "4 atoms; cell 1.2e-15 Å, positions 2.7e-15 Å (tolerance 1e-7 Å)",
+      "error": 2.6645352591003757e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 1 (cubic P): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 3.3e-16",
+      "error": 3.3306690738754696e-16
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 1: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 2 (cubic F): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 1.3e-15",
+      "error": 1.3322676295501878e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 2: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 3 (cubic I): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 1.3e-15",
+      "error": 1.3322676295501878e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 3: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = -3 (cubic I (symmetric)): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 1.3e-15",
+      "error": 1.3322676295501878e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = -3: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 4 (hexagonal): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 2.2e-16",
+      "error": 2.220446049250313e-16
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 4: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 5 (trigonal R (3-fold along z)): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 1.8e-15",
+      "error": 1.7763568394002505e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 5: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = -5 (trigonal R (3-fold along 111)): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 1.8e-15",
+      "error": 1.7763568394002505e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = -5: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 6 (tetragonal P): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 1.8e-15",
+      "error": 1.7763568394002505e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 6: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 7 (tetragonal I): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 8.9e-16",
+      "error": 8.881784197001252e-16
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 7: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 8 (orthorhombic P): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 8.9e-16",
+      "error": 8.881784197001252e-16
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 8: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 9 (orthorhombic C): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 1.8e-15",
+      "error": 1.7763568394002505e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 9: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = -9 (orthorhombic C (alternative)): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 1.8e-15",
+      "error": 1.7763568394002505e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = -9: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 91 (orthorhombic A): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 1.8e-15",
+      "error": 1.7763568394002505e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 91: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 10 (orthorhombic F): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 1.3e-15",
+      "error": 1.3322676295501878e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 10: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 11 (orthorhombic I): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 6.7e-16",
+      "error": 6.661338147750939e-16
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 11: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 12 (monoclinic P, unique c): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 8.9e-16",
+      "error": 8.881784197001252e-16
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 12: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = -12 (monoclinic P, unique b): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 1.8e-15",
+      "error": 1.7763568394002505e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = -12: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 13 (monoclinic C, unique c): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 1.3e-15",
+      "error": 1.3322676295501878e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 13: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = -13 (monoclinic C, unique b): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 8.9e-16",
+      "error": 8.881784197001252e-16
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = -13: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 14 (triclinic): 10 random cells, exact vectors and lattice points",
+      "status": "pass",
+      "detail": "10/10, largest deviation 5.3e-15",
+      "error": 5.329070518200751e-15
+    },
+    {
+      "scope": "pw.x lattices",
+      "rule": "ibrav = 14: A, B, C and cosines give the same cell as celldm",
+      "status": "pass",
+      "detail": "10/10",
+      "error": null
+    },
+    {
+      "scope": "Units",
+      "rule": "POSCAR negative scale = cell volume (Å³), Cartesian rows scaled too",
+      "status": "pass",
+      "detail": "a = 5, z = 3",
+      "error": null
+    },
+    {
+      "scope": "Units",
+      "rule": "POSCAR scale per axis",
+      "status": "pass",
+      "detail": "2,3,4",
+      "error": null
+    },
+    {
+      "scope": "Units",
+      "rule": "QE positions in alat",
+      "status": "pass",
+      "detail": "x = 0.529177210903 Å, expected 0.529177210903",
+      "error": null
+    },
+    {
+      "scope": "Units",
+      "rule": "QE positions in bohr",
+      "status": "pass",
+      "detail": "x = 0.0529177210903 Å, expected 0.0529177210903",
+      "error": null
+    },
+    {
+      "scope": "Units",
+      "rule": "QE positions in angstrom",
+      "status": "pass",
+      "detail": "x = 0.1 Å, expected 0.1",
+      "error": null
+    },
+    {
+      "scope": "Units",
+      "rule": "QE positions in crystal",
+      "status": "pass",
+      "detail": "x = 0.529177210903 Å, expected 0.529177210903",
+      "error": null
+    },
+    {
+      "scope": "Units",
+      "rule": "CELL_PARAMETERS bohr (bohr = 0.529177210903 Å, CODATA 2018)",
+      "status": "pass",
+      "detail": "5.291772109029999",
+      "error": null
+    },
+    {
+      "scope": "Units",
+      "rule": "XSF forces in Ha/Å → eV/Å (1 Ha = 27.211386245988 eV)",
+      "status": "pass",
+      "detail": "2.7211386245988",
+      "error": null
+    },
+    {
+      "scope": "Units",
+      "rule": "XSF forces written back in Ha/Å",
+      "status": "pass",
+      "detail": "2.7211386245988",
+      "error": null
+    },
+    {
+      "scope": "Detection",
+      "rule": "38 files named “upload.txt”: format found from the contents",
+      "status": "pass",
+      "detail": "38/38",
+      "error": null
+    },
+    {
+      "scope": "Rejections",
+      "rule": "POSCAR without element names (VASP 4) and no names on line 1",
+      "status": "pass",
+      "detail": "Error: This POSCAR has no element names (VASP 4 format). Add a line with the element names above the atom counts, or put them on the first line.",
+      "error": null
+    },
+    {
+      "scope": "Rejections",
+      "rule": "POSCAR with a zero-volume cell",
+      "status": "pass",
+      "detail": "Error: The cell is singular (zero volume).",
+      "error": null
+    },
+    {
+      "scope": "Rejections",
+      "rule": "QE input with crystal_sg positions",
+      "status": "pass",
+      "detail": "Error: ATOMIC_POSITIONS crystal_sg (Wyckoff positions with space_group) cannot be read here. Run pw.x once and open its output, or write the positions as crystal.",
+      "error": null
+    },
+    {
+      "scope": "Rejections",
+      "rule": "QE input with both celldm and A",
+      "status": "pass",
+      "detail": "Error: This input sets both celldm and A, B, C; pw.x accepts only one of them.",
+      "error": null
+    },
+    {
+      "scope": "Rejections",
+      "rule": "QE input, ibrav = 0 without CELL_PARAMETERS",
+      "status": "pass",
+      "detail": "Error: ibrav = 0 needs a CELL_PARAMETERS card.",
+      "error": null
+    },
+    {
+      "scope": "Rejections",
+      "rule": "QE input with fewer rows than nat",
+      "status": "pass",
+      "detail": "Error: nat = 2, but ATOMIC_POSITIONS has 1 rows.",
+      "error": null
+    },
+    {
+      "scope": "Rejections",
+      "rule": "XYZ with missing rows",
+      "status": "pass",
+      "detail": "Error: The XYZ file declares 3 atoms but has fewer rows.",
+      "error": null
+    },
+    {
+      "scope": "Rejections",
+      "rule": "XSF PRIMCOORD with missing rows",
+      "status": "pass",
+      "detail": "Error: PRIMCOORD declares 2 atoms but the rows are incomplete.",
+      "error": null
+    },
+    {
+      "scope": "Rejections",
+      "rule": "MOL with missing atom rows",
+      "status": "pass",
+      "detail": "Error: The MOL file declares 3 atoms but has fewer rows.",
+      "error": null
+    },
+    {
+      "scope": "Rejections",
+      "rule": "Unknown element",
+      "status": "pass",
+      "detail": "Error: “Qq” is not an element.",
+      "error": null
+    },
+    {
+      "scope": "Rejections",
+      "rule": "Not a structure file",
+      "status": "pass",
+      "detail": "Error: Unrecognised format (expected CIF, VESTA, POSCAR/CONTCAR, Quantum ESPRESSO input or output, XSF, XYZ or MOL).",
+      "error": null
+    },
+    {
+      "scope": "Loss reports",
+      "rule": "every kept or lost feature reported correctly (144 feature × format pairs)",
+      "status": "pass",
+      "detail": "144/144",
+      "error": null
+    },
+    {
+      "scope": "Loss reports",
+      "rule": "space-group symmetry reported for every format",
+      "status": "pass",
+      "detail": "36 operations",
+      "error": null
+    },
+    {
+      "scope": "Loss reports",
+      "rule": "Cu0.5Au0.5: no QE input is written from a partly occupied structure",
+      "status": "pass",
+      "detail": "Site Cu0 has occupancy 0.5. Editing and QE inputs need one whole atom on every site: use an ordered, fully occupied CIF.",
+      "error": null
+    },
+    {
+      "scope": "Loss reports",
+      "rule": "partial occupancies kept in CIF, reported lost elsewhere",
+      "status": "pass",
+      "detail": "4 partial sites; 4 after CIF round trip",
+      "error": null
+    },
+    {
+      "scope": "Molecules",
+      "rule": "box = molecule size + 2 × vacuum, molecule centred (5 molecules × 4 vacuum sizes)",
+      "status": "pass",
+      "detail": "20/20, 1.8e-15 Å",
+      "error": 1.7763568394002505e-15
+    },
+    {
+      "scope": "Molecules",
+      "rule": "molecules cut by the cell edge are whole in MOL (50 random placements)",
+      "status": "pass",
+      "detail": "50/50; all interatomic distances kept to 1e-3 Å (MOL has 4 decimals)",
+      "error": null
+    },
+    {
+      "scope": "Molecules",
+      "rule": "rock-salt NaCl: bonds across the cell edge counted and reported for MOL",
+      "status": "pass",
+      "detail": "16 bonds across the edge",
+      "error": null
+    }
+  ],
+  "cases": [
+    {
+      "case": "ase-written-files",
+      "rules": 37,
+      "runtime_ms": 39.408
+    },
+    {
+      "case": "ase-qe-outputs",
+      "rules": 5,
+      "runtime_ms": 320.808
+    },
+    {
+      "case": "round-trips",
+      "rules": 87,
+      "runtime_ms": 3677.435
+    },
+    {
+      "case": "bravais-lattices",
+      "rules": 40,
+      "runtime_ms": 10.512
+    },
+    {
+      "case": "units",
+      "rules": 9,
+      "runtime_ms": 0.496
+    },
+    {
+      "case": "detection",
+      "rules": 1,
+      "runtime_ms": 7.826
+    },
+    {
+      "case": "rejections",
+      "rules": 11,
+      "runtime_ms": 0.521
+    },
+    {
+      "case": "loss-reports",
+      "rules": 4,
+      "runtime_ms": 1602.555
+    },
+    {
+      "case": "molecules",
+      "rules": 3,
+      "runtime_ms": 16.601
+    }
+  ]
+}

@@ -55,3 +55,29 @@ test('invalid temperature also clears an earlier successful calculation',()=>{
   assert.equal(page.result,null);assert.equal(elements.get('#zts-csv').disabled,true);
   assert.match(elements.get('#zts-status').textContent,/greater than 0/);
 });
+
+// ── v2.0.0: cm⁻¹ input, and the frequency boxes of the Free Energy tools ──
+const {calculateFromText,calculateZpeTs,correctionFromFrequencies,unitDoubt,CM1_TO_THZ,PHYSICAL_CONSTANTS}=await import('../src/lib/zpeTs.js');
+test('cm⁻¹ input gives the same result as THz and keeps the typed values in the excluded list',async()=>{
+  assert.ok(Math.abs(CM1_TO_THZ-PHYSICAL_CONSTANTS.speedOfLightCms/1e12)<1e-15);
+  const cm=calculateFromText('x 500 -120 1600',298.15,'cm'),thz=calculateZpeTs([500*CM1_TO_THZ,1600*CM1_TO_THZ],298.15);
+  assert.deepEqual(cm.totals,thz.totals);
+  assert.ok(Math.abs(cm.modes[0].wavenumberCm1-500)<1e-9);
+  assert.deepEqual(cm.modes.map(m=>m.index),[2,4]);
+  assert.deepEqual(cm.rejected.map(m=>[m.index,m.value]),[[1,'x'],[3,-120]]);
+  assert.match(zpeTsToCsv(cm),/"Value \(cm\^-1\)"/);
+  const zip=await JSZip.loadAsync(await (await buildZpeTsWorkbook(cm)).arrayBuffer());
+  assert.match(await zip.file('xl/worksheets/sheet1.xml').async('string'),/Value \(cm\^-1\)/);
+});
+test('values too high for THz raise the unit question, cm⁻¹ values do not',()=>{
+  assert.match(unitDoubt(calculateFromText('200 1600',300)),/2 values are above 140 THz.*cm⁻¹/);
+  assert.equal(unitDoubt(calculateFromText('132',300)),'');
+  assert.equal(unitDoubt(calculateFromText('3700',300,'cm')),'');
+});
+test('free-energy correction: no positive mode, bad text or no temperature cannot be used',()=>{
+  for(const [text,T] of [['-10','298.15'],['0 -5','298.15'],['100 abc','298.15'],['100',''],['100','0'],['100','-5']]) assert.throws(()=>correctionFromFrequencies(text,T,'cm'),undefined,`${text} | ${T}`);
+  const ok=correctionFromFrequencies('500 1600','298.15','cm');
+  assert.equal(ok.value,calculateZpeTs([500*CM1_TO_THZ,1600*CM1_TO_THZ],298.15).totals.freeEnergyCorrectionEv);assert.equal(ok.warning,'');
+  const ts=correctionFromFrequencies('-300 500 1600','298.15','cm');
+  assert.equal(ts.value,ok.value);assert.match(ts.text,/1 imaginary or zero mode left out/);assert.match(ts.warning,/One imaginary mode does not by itself/);
+});

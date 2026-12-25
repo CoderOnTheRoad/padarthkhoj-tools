@@ -1,0 +1,1263 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Data Plotter: curve fitting (NIST StRD), analysis and import",
+  "scopeNote": "Fitting, processing and file parsing. Drawing and mouse handling are checked in the browser and by unit tests.",
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:30.695Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "reference": "NIST/ITL Statistical Reference Datasets (StRD), Nonlinear Regression, https://www.itl.nist.gov/div898/strd/nls/nls_main.shtml",
+  "summary": {
+    "cases": 15,
+    "nistDatasets": 2,
+    "nistFits": 4,
+    "maximumParameterRelativeError": 2.753226459479555e-10,
+    "maximumSdRelativeError": 1.2530092336288658e-9,
+    "maximumRssRelativeError": 3.531292143407251e-11,
+    "maximumSyntheticError": 4.440892098500626e-16,
+    "rules": 193,
+    "passed": 193,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "Misra1a start 1",
+      "rule": "b1 = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "238.94212918441121 vs 238.94212918"
+    },
+    {
+      "scope": "Misra1a start 1",
+      "rule": "b2 = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "0.0005501564317910289 vs 0.00055015643181"
+    },
+    {
+      "scope": "Misra1a start 1",
+      "rule": "sd(b1) = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "2.707007525994373 vs 2.7070075241"
+    },
+    {
+      "scope": "Misra1a start 1",
+      "rule": "sd(b2) = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "0.000007266868848530979 vs 0.0000072668688436"
+    },
+    {
+      "scope": "Misra1a start 1",
+      "rule": "residual sum of squares = certified value (8 significant figures)",
+      "status": "pass",
+      "detail": "0.12455138894439827 vs 0.12455138894"
+    },
+    {
+      "scope": "Misra1a start 2",
+      "rule": "b1 = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "238.9421292336942 vs 238.94212918"
+    },
+    {
+      "scope": "Misra1a start 2",
+      "rule": "b2 = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "0.0005501564316585294 vs 0.00055015643181"
+    },
+    {
+      "scope": "Misra1a start 2",
+      "rule": "sd(b1) = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "2.707007527491905 vs 2.7070075241"
+    },
+    {
+      "scope": "Misra1a start 2",
+      "rule": "sd(b2) = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "0.000007266868848429528 vs 0.0000072668688436"
+    },
+    {
+      "scope": "Misra1a start 2",
+      "rule": "residual sum of squares = certified value (8 significant figures)",
+      "status": "pass",
+      "detail": "0.12455138894439569 vs 0.12455138894"
+    },
+    {
+      "scope": "DanWood start 1",
+      "rule": "b1 = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "0.7688622618550067 vs 0.76886226176"
+    },
+    {
+      "scope": "DanWood start 1",
+      "rule": "b2 = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "3.8604055868190863 vs 3.8604055871"
+    },
+    {
+      "scope": "DanWood start 1",
+      "rule": "sd(b1) = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "0.01828197386309744 vs 0.01828197386"
+    },
+    {
+      "scope": "DanWood start 1",
+      "rule": "sd(b2) = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "0.05172661091686856 vs 0.051726610913"
+    },
+    {
+      "scope": "DanWood start 1",
+      "rule": "residual sum of squares = certified value (8 significant figures)",
+      "status": "pass",
+      "detail": "0.004317308408291078 vs 0.0043173084083"
+    },
+    {
+      "scope": "DanWood start 2",
+      "rule": "b1 = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "0.7688622617678206 vs 0.76886226176"
+    },
+    {
+      "scope": "DanWood start 2",
+      "rule": "b2 = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "3.860405587068094 vs 3.8604055871"
+    },
+    {
+      "scope": "DanWood start 2",
+      "rule": "sd(b1) = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "0.018281973862535144 vs 0.01828197386"
+    },
+    {
+      "scope": "DanWood start 2",
+      "rule": "sd(b2) = certified value (6 significant figures)",
+      "status": "pass",
+      "detail": "0.051726610915445684 vs 0.051726610913"
+    },
+    {
+      "scope": "DanWood start 2",
+      "rule": "residual sum of squares = certified value (8 significant figures)",
+      "status": "pass",
+      "detail": "0.0043173084082910144 vs 0.0043173084083"
+    },
+    {
+      "scope": "gauss",
+      "rule": "recovers the parameters of exact data (|Δ| < 1e-6)",
+      "status": "pass",
+      "detail": "2.4999999999999996, 0.7, 1.3, 0.3"
+    },
+    {
+      "scope": "gauss",
+      "rule": "R² = 1 on exact data",
+      "status": "pass",
+      "detail": "1"
+    },
+    {
+      "scope": "lorentz",
+      "rule": "recovers the parameters of exact data (|Δ| < 1e-6)",
+      "status": "pass",
+      "detail": "3, -0.5, 0.8, 0.1"
+    },
+    {
+      "scope": "lorentz",
+      "rule": "R² = 1 on exact data",
+      "status": "pass",
+      "detail": "1"
+    },
+    {
+      "scope": "voigt",
+      "rule": "recovers the parameters of exact data (|Δ| < 1e-6)",
+      "status": "pass",
+      "detail": "1.9999999999999998, 0.2, 1.1, 0.4, 0.049999999999999996"
+    },
+    {
+      "scope": "voigt",
+      "rule": "R² = 1 on exact data",
+      "status": "pass",
+      "detail": "1"
+    },
+    {
+      "scope": "expdecay",
+      "rule": "recovers A, τ, y0 of exact data",
+      "status": "pass",
+      "detail": "5, 1.6999999999999997, 0.2"
+    },
+    {
+      "scope": "arrhenius",
+      "rule": "Ea = 0.62 eV and A = 1e13 from exact rates",
+      "status": "pass",
+      "detail": "9999999999999.951, 0.6199999999999998"
+    },
+    {
+      "scope": "linear",
+      "rule": "slope and intercept = closed form",
+      "status": "pass",
+      "detail": "2.0072727272727278, -3.552713678800501e-15"
+    },
+    {
+      "scope": "linear",
+      "rule": "standard errors = closed form",
+      "status": "pass",
+      "detail": "0.018242323567627148, 0.11319064100941023"
+    },
+    {
+      "scope": "polynomial",
+      "rule": "cubic data far from x = 0 → exact coefficients (centred, scaled solve)",
+      "status": "pass",
+      "detail": "2.999999999778421, -0.19999999999378018, 0.003999999999941868, -0.000009999999999819097"
+    },
+    {
+      "scope": "savitzky-golay",
+      "rule": "order 3 is exact for a cubic (ends included)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "integral",
+      "rule": "∫ x² dx on [−4, 4] by trapezoids = 128/3 + h²·(b−a)/6·2",
+      "status": "pass",
+      "detail": "42.68000000000001"
+    },
+    {
+      "scope": "integral",
+      "rule": "partial range [−1, 2] with interpolated ends",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "derivative",
+      "rule": "central differences are exact for x² inside the range",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "peaks",
+      "rule": "two Gaussians found at −2 and 1.5",
+      "status": "pass",
+      "detail": "-2, 1.5"
+    },
+    {
+      "scope": "peaks",
+      "rule": "FWHM within 2 % of 2√(2 ln2)·σ",
+      "status": "pass",
+      "detail": "0.529152452383606, 0.37256589578229615"
+    },
+    {
+      "scope": "baseline",
+      "rule": "linear background under a peak recovered (ModPoly)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "import",
+      "rule": "CSV with \"name (units)\" header",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "import",
+      "rule": "whitespace columns with a comment line",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "import",
+      "rule": "semicolon + decimal comma",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "bands",
+      "rule": "t(0.95, 1) = 12.7062",
+      "status": "pass",
+      "detail": "12.70620"
+    },
+    {
+      "scope": "bands",
+      "rule": "t(0.95, 10) = 2.2281",
+      "status": "pass",
+      "detail": "2.22814"
+    },
+    {
+      "scope": "bands",
+      "rule": "t(0.95, 30) = 2.0423",
+      "status": "pass",
+      "detail": "2.04227"
+    },
+    {
+      "scope": "bands",
+      "rule": "t(0.99, 5) = 4.0321",
+      "status": "pass",
+      "detail": "4.03214"
+    },
+    {
+      "scope": "bands",
+      "rule": "t(0.9, 20) = 1.7247",
+      "status": "pass",
+      "detail": "1.72472"
+    },
+    {
+      "scope": "bands",
+      "rule": "straight-line confidence band equals the closed form",
+      "status": "pass",
+      "detail": "8.40e-10"
+    },
+    {
+      "scope": "bands",
+      "rule": "straight-line prediction band equals the closed form",
+      "status": "pass",
+      "detail": "2.47e-10"
+    },
+    {
+      "scope": "peaks",
+      "rule": "two overlapping Gaussians separated (automatic start values)",
+      "status": "pass",
+      "detail": "0.00e+0"
+    },
+    {
+      "scope": "global",
+      "rule": "shared τ recovered from two decays",
+      "status": "pass",
+      "detail": "2"
+    },
+    {
+      "scope": "global",
+      "rule": "per-curve amplitudes recovered",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "global",
+      "rule": "degrees of freedom count shared parameters once",
+      "status": "pass",
+      "detail": "75"
+    },
+    {
+      "scope": "statistics",
+      "rule": "welch t-test: t, p, dof and 95% CI",
+      "status": "pass",
+      "detail": "3.01e-14"
+    },
+    {
+      "scope": "statistics",
+      "rule": "pooled t-test: t, p, dof and 95% CI",
+      "status": "pass",
+      "detail": "5.00e-14"
+    },
+    {
+      "scope": "statistics",
+      "rule": "paired t-test",
+      "status": "pass",
+      "detail": "5.57e-15"
+    },
+    {
+      "scope": "statistics",
+      "rule": "one-sample t-test",
+      "status": "pass",
+      "detail": "3.89e-15"
+    },
+    {
+      "scope": "statistics",
+      "rule": "one-way ANOVA: F and p",
+      "status": "pass",
+      "detail": "8.79e-15"
+    },
+    {
+      "scope": "statistics",
+      "rule": "Pearson r and p",
+      "status": "pass",
+      "detail": "1.73e-15"
+    },
+    {
+      "scope": "statistics",
+      "rule": "summary: mean, SD, SEM, quartiles (NumPy type 7)",
+      "status": "pass",
+      "detail": "0.00e+0"
+    },
+    {
+      "scope": "interpolation",
+      "rule": "natural cubic spline matches SciPy",
+      "status": "pass",
+      "detail": "2.20e-16"
+    },
+    {
+      "scope": "interpolation",
+      "rule": "PCHIP matches SciPy",
+      "status": "pass",
+      "detail": "0.00e+0"
+    },
+    {
+      "scope": "formulas",
+      "rule": "mean(col(A)), std(col(A)), cumsum, diff",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "formulas",
+      "rule": "if() and another sheet (Sheet!A)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "transforms",
+      "rule": "group-by keys in the custom category order",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "transforms",
+      "rule": "group-by mean, std (n − 1), count, min, max, sum, median (blanks skipped)",
+      "status": "pass",
+      "detail": "14 columns"
+    },
+    {
+      "scope": "transforms",
+      "rule": "two-key groups, sizes and shares within the first key",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "transforms",
+      "rule": "pivot table (mean), rows and columns",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "transforms",
+      "rule": "melt (wide → long) with the common prefix removed",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "transforms",
+      "rule": "sort by a custom order, then descending, stable",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "transforms",
+      "rule": "robust z and centred-at-zero robust z (1.4826 · MAD)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "transforms",
+      "rule": "row filter with column names, text and isin()",
+      "status": "pass",
+      "detail": "10 rows"
+    },
+    {
+      "scope": "formulas",
+      "rule": "bare and `quoted` names, residual() and abs_error()",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "text objects",
+      "rule": "outline of 500 rotated texts is the exact rotated box (≤ 1e-9 pt)",
+      "status": "pass",
+      "detail": "0.00e+0"
+    },
+    {
+      "scope": "text objects",
+      "rule": "every line is anchored at its exact rotated position (≤ 1e-9 pt)",
+      "status": "pass",
+      "detail": "0.00e+0, 0 miscounted"
+    },
+    {
+      "scope": "colour maps",
+      "rule": "Blues matches matplotlib at 41 points (256-entry table, within rounding: |Δ| ≤ 0.5 of 255)",
+      "status": "pass",
+      "detail": "0.49"
+    },
+    {
+      "scope": "colour maps",
+      "rule": "RdBu_r matches matplotlib at 41 points (256-entry table, within rounding: |Δ| ≤ 0.5 of 255)",
+      "status": "pass",
+      "detail": "0.49"
+    },
+    {
+      "scope": "metrics",
+      "rule": "R², MAE, RMSE, Pearson r, residual mean / SD, max |error| equal scikit-learn / NumPy",
+      "status": "pass",
+      "detail": "4.12e-16"
+    },
+    {
+      "scope": "metrics",
+      "rule": "Spearman ρ with tied values equals scipy.stats.spearmanr",
+      "status": "pass",
+      "detail": "0.8470879181949539"
+    },
+    {
+      "scope": "metrics",
+      "rule": "count within ±0.2 includes values exactly at the tolerance",
+      "status": "pass",
+      "detail": "44/60"
+    },
+    {
+      "scope": "fitting",
+      "rule": "two-input model b·exp(a·u·v²) equals scipy curve_fit: parameters",
+      "status": "pass",
+      "detail": "8.48e-9"
+    },
+    {
+      "scope": "fitting",
+      "rule": "two-input model: standard errors equal curve_fit",
+      "status": "pass",
+      "detail": "1.50e-7"
+    },
+    {
+      "scope": "grids",
+      "rule": "300 × 300 grid of a formula equals NumPy",
+      "status": "pass",
+      "detail": "2.52e-13"
+    },
+    {
+      "scope": "grids",
+      "rule": "300 × 300 grid evaluated in under 200 ms",
+      "status": "pass",
+      "detail": "26.2 ms"
+    },
+    {
+      "scope": "jitter",
+      "rule": "Mulberry32(42) stream equals an independent implementation",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "recipes",
+      "rule": "§8 model colours are exact",
+      "status": "pass",
+      "detail": "MLR #2a78d6 SVR #eb6834 RFR #1baf7a Symbolic #eda100"
+    },
+    {
+      "scope": "recipes",
+      "rule": "§8 metal colours are exact",
+      "status": "pass",
+      "detail": "V #6250d6 Cr #2a78d6 Mn #1baf7a Fe #eda100 Co #eb6834 Ni #e34948 Cu #8a5a2b"
+    },
+    {
+      "scope": "recipes",
+      "rule": "§8 site colours are exact",
+      "status": "pass",
+      "detail": "C4 #2a78d6 N4 #eb6834 N3C #1baf7a N2C2 #eda100 NC3 #e87ba4 pc_system #008300 pc_amine #6250d6 tcnq #e34948"
+    },
+    {
+      "scope": "recipes",
+      "rule": "§8 greys, ink and blues are exact",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "recipes",
+      "rule": "T01 (Parity plot — one panel per prediction column) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "5 graphs, 0 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T02 (Parity plot — points coloured by a category) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "5 graphs, 0 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T03 (Parity plot — two sheets compared (two rows)) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "9 graphs, 0 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T04 (Profile with group bands) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "5 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T05 (Residual stems along rows) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "5 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T06 (Heat map by two categories — rows and columns from two category columns) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "5 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T07 (Heat map by two categories — columns from several number columns (signed)) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T08 (Correlation matrix) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T09 (Box + jitter) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T10 (Grouped bars) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T11 (Winner share (100 % stacked bars)) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T12 (Bars with value labels) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T13 (Residual vs actual) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T14 (Strip + mean) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 0 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T15 (Scree / cumulative share) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T16 (Importance bars — vertical, kept ones highlighted) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T17 (Diverging bars (signed values)) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T18 (Importance bars — horizontal) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T19 (Outliers (scatter + z bars)) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "3 graphs, 2 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "DR (Hit-rate dot rows) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 0 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T20 (Contour map from a formula) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T21 (Scatter + fitted curve) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 2 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T22 (Stacked trend panels) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "3 graphs, 1 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T23 (Scatter coloured by a value) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 0 new sheets"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T24 (Schematic: orbitals and energy boxes) builds from synthetic data, draws, and leaves the data sheets unchanged",
+      "status": "pass",
+      "detail": "1 graphs, 0 new sheets"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T01: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "0 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T02: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "0 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T03: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "0 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T04: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "882 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T05: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "1134 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T06: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "224 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T07: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "252 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T08: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "9 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T09: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "252 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T10: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "8 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T11: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "35 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T12: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "4 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T13: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "315 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T14: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "0 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T15: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "18 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T16: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "4 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T17: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "4 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T18: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "3 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T19: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "189 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "DR: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "0 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T21: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "414 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T22: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "35 numbers"
+    },
+    {
+      "scope": "general recipes",
+      "rule": "T23: same numbers with meaningless column names in the Neutral style",
+      "status": "pass",
+      "detail": "0 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T01 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "5 graphs, 0 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T02 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "5 graphs, 0 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T03 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "9 graphs, 0 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T04 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "5 graphs, 882 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T05 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "5 graphs, 1134 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T06 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "5 graphs, 224 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T07 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 252 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T08 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 9 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T09 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 252 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T10 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 8 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T11 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 35 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T12 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 4 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T13 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 315 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T14 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 0 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T15 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 18 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T16 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 4 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T17 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 4 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T18 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 3 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T19 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "3 graphs, 189 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "DR saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 0 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T21 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 414 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T22 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "3 graphs, 35 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "T23 saved as a recipe of its own: same graphs and numbers from renamed columns, the user's change kept",
+      "status": "pass",
+      "detail": "1 graphs, 0 numbers"
+    },
+    {
+      "scope": "saved recipes",
+      "rule": "a hand-made graph made again from its own data is the same figure",
+      "status": "pass",
+      "detail": "1355"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T04 panel metrics (R², MAE, RMSE) equal the textbook formulas",
+      "status": "pass",
+      "detail": "R² = 0.946   MAE = 0.102   RMSE = 0.119 | R² = 0.946   MAE = 0.102   RMSE = 0.119"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T04 rows sorted by the metal order V … Cu (stable)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "recipes",
+      "rule": "T11 best-model wins per metal equal a brute-force count",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "recipes",
+      "rule": "T15 dotted line at the first component reaching 95 % cumulative variance",
+      "status": "pass",
+      "detail": "4"
+    },
+    {
+      "scope": "recipes",
+      "rule": "T21 fitted curve recovers y = 0.74·exp(0.58·x) from exact data",
+      "status": "pass",
+      "detail": "0.00e+0"
+    },
+    {
+      "scope": "import",
+      "rule": "a data row with a unit-like word (V = vanadium) is not taken as units",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "schematic",
+      "rule": "shapes land at their positions in cm (1 cm = 72/2.54 pt)",
+      "status": "pass",
+      "detail": "7.11e-15"
+    },
+    {
+      "scope": "schematic",
+      "rule": "energy-box rows round-trip through their text form",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "templates",
+      "rule": "a template keeps no data references (sheet, columns, groups)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "templates",
+      "rule": "applying a figure’s own full template leaves it unchanged",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "presets",
+      "rule": "a saved preset passes its own check after a JSON round trip",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "presets",
+      "rule": "a preset rebuilds figures identical to the original build",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "journal style",
+      "rule": "sets fonts and lines but not the size",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "bands",
+      "rule": "gradient at reach 25%: composited opacity on the linear ramp (±1e-9), nothing past the reach",
+      "status": "pass",
+      "detail": "0"
+    },
+    {
+      "scope": "bands",
+      "rule": "gradient at reach 50%: composited opacity on the linear ramp (±1e-9), nothing past the reach",
+      "status": "pass",
+      "detail": "0"
+    },
+    {
+      "scope": "bands",
+      "rule": "gradient at reach 100%: composited opacity on the linear ramp (±1e-9), nothing past the reach",
+      "status": "pass",
+      "detail": "0"
+    },
+    {
+      "scope": "formula grids",
+      "rule": "x*y: saved as formula + range, identical after load",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "formula grids",
+      "rule": "sin(x)+y^2: saved as formula + range, identical after load",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "formula grids",
+      "rule": "exp(-(x^2+y^2)): saved as formula + range, identical after load",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "point labels",
+      "rule": "six labels on crowded points: none overlap",
+      "status": "pass",
+      "detail": "6 labels, 0 overlaps"
+    },
+    {
+      "scope": "align",
+      "rule": "right edges equal",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "distribute",
+      "rule": "equal gaps, outer shapes stay",
+      "status": "pass",
+      "detail": "1,1,1"
+    },
+    {
+      "scope": "rebuild badge",
+      "rule": "fingerprint is stable, changes with a value, a name or a mask",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "text engine",
+      "rule": "all 322 symbol commands print in PDF (font, near character or drawn)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "text engine",
+      "rule": "every palette entry parses without problems",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "text engine",
+      "rule": "“E − E_{F} (eV)” draws exactly as before",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "text engine",
+      "rule": "“cm^{-1}” draws exactly as before",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "text engine",
+      "rule": "“ΔG_{N2}” draws exactly as before",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "text engine",
+      "rule": "“**R²** = 0.877” draws exactly as before",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "text engine",
+      "rule": "“pred\\_MLR” draws exactly as before",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "text engine",
+      "rule": "“T = 300 K” draws exactly as before",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "text engine",
+      "rule": "sub- and superscript on one letter are stacked (same x)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "text engine",
+      "rule": "a script inside a script is smaller and placed from its own base",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "cases": [
+    {
+      "case": "nist-strd",
+      "rules": 20,
+      "runtime_ms": 4.006
+    },
+    {
+      "case": "synthetic-models",
+      "rules": 8,
+      "runtime_ms": 9.638
+    },
+    {
+      "case": "linear-least-squares",
+      "rules": 3,
+      "runtime_ms": 0.616
+    },
+    {
+      "case": "processing",
+      "rules": 7,
+      "runtime_ms": 4.2
+    },
+    {
+      "case": "import",
+      "rules": 3,
+      "runtime_ms": 1.153
+    },
+    {
+      "case": "fit uncertainty and global fits",
+      "rules": 11,
+      "runtime_ms": 14.909
+    },
+    {
+      "case": "statistics and splines (SciPy reference)",
+      "rules": 11,
+      "runtime_ms": 2.773
+    },
+    {
+      "case": "sheet transforms and formulas (pandas reference)",
+      "rules": 9,
+      "runtime_ms": 7.791
+    },
+    {
+      "case": "text objects: rotated outlines and line anchors (exact geometry)",
+      "rules": 2,
+      "runtime_ms": 27.809
+    },
+    {
+      "case": "colour maps (matplotlib reference)",
+      "rules": 2,
+      "runtime_ms": 0.825
+    },
+    {
+      "case": "model metrics, two-variable fits, grids, seeded jitter (scikit-learn / SciPy reference)",
+      "rules": 8,
+      "runtime_ms": 58.126
+    },
+    {
+      "case": "figure-recipes",
+      "rules": 82,
+      "runtime_ms": 328.676
+    },
+    {
+      "case": "s7-schematic-templates-presets",
+      "rules": 6,
+      "runtime_ms": 1.45
+    },
+    {
+      "case": "polish",
+      "rules": 11,
+      "runtime_ms": 5.899
+    },
+    {
+      "case": "text engine",
+      "rules": 10,
+      "runtime_ms": 5.67
+    }
+  ]
+}

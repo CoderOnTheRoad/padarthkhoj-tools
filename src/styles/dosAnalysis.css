@@ -1,0 +1,29 @@
+/* Shared smoothing + integration panel (DOS Plotter "Analysis" tab and PDOS Analyzer card 4). */
+.dosa-panel{display:flex;flex-direction:column;gap:12px;font-size:12px;color:var(--text)}
+.dosa-block{display:flex;flex-direction:column;gap:8px}
+.dosa-title{font-weight:700;font-size:var(--fs-sm)}.dosa-title em{font-style:normal;font-weight:500;color:var(--text-dim);margin-left:8px;font-size:var(--fs-xs)}
+.dosa-slider{display:grid;grid-template-columns:62px 1fr 64px 18px;align-items:center;gap:8px}
+.dosa-slider input[type=range]{width:100%;accent-color:var(--accent)}
+.dosa-panel input[type=number]{height:28px;border:1px solid var(--border);border-radius:5px;background:var(--bg);color:var(--text);padding:0 8px;font-size:var(--fs-sm);min-width:0}
+.dosa-row{display:flex;gap:16px}.dosa-row label,.dosa-check{display:flex;align-items:center;gap:8px;cursor:pointer}
+.dosa-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dosa-grid2 label{display:flex;flex-direction:column;gap:3px}.dosa-grid2 span{font-size:var(--fs-xs);color:var(--text-dim)}
+.dosa-presets{display:flex;flex-wrap:wrap;gap:4px}
+.dosa-presets button,.dosa-export{border:1px solid var(--border);border-radius:5px;background:var(--bg);color:var(--text);padding:4px 8px;font-size:var(--fs-xs);cursor:pointer}
+.dosa-presets button:hover,.dosa-export:hover{border-color:var(--accent);color:var(--accent)}
+.dosa-help{color:var(--text-dim);font-size:var(--fs-xs);line-height:1.4}
+.dosa-warning{border:1px solid color-mix(in srgb,#e69f00 55%,transparent);background:color-mix(in srgb,#e69f00 12%,transparent);border-radius:5px;padding:4px 8px;font-size:var(--fs-xs);line-height:1.35}
+.dosa-edges{font-size:var(--fs-xs)}.dosa-edges small{color:var(--text-dim)}
+.dosa-table-wrap{max-height:260px;overflow:auto}
+.dosa-table{width:100%;border-collapse:collapse;font:var(--fs-xs) 'JetBrains Mono',monospace}
+.dosa-table th,.dosa-table td{padding:3px 4px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+.dosa-table th:first-child,.dosa-table td:first-child{text-align:left}
+.dosa-table td i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.dosa-table tr.dosa-total td{font-weight:700}.dosa-table tr.dosa-element td:first-child{font-style:italic}
+.dosa-window-off .dosa-grid2,.dosa-window-off .dosa-table-wrap,.dosa-window-off .dosa-export{opacity:.45}
+.dosa-field{display:flex;flex-direction:column;gap:4px}.dosa-field>span,.dosa-label{display:flex;align-items:center;gap:4px;font-size:var(--fs-xs);color:var(--text-dim)}
+.dosa-panel select{height:28px;border:1px solid var(--border);border-radius:5px;background:var(--bg);color:var(--text);padding:0 8px;font-size:var(--fs-sm);min-width:0}
+.dosa-help-slot{display:inline-flex;align-items:center;margin-left:2px}
+.dosa-help-slot .pk-help-pop{font-size:var(--fs-sm);line-height:1.45;color:var(--text);min-width:240px;max-width:320px;white-space:normal}
+.dosa-help-slot .pk-help-pop ul{margin:4px 0;padding-left:16px}.dosa-help-slot .pk-help-pop p{margin:4px 0}
+[data-dosa-group][hidden]{display:none}
+.dosa-slider>span:first-child{display:flex;align-items:center;gap:2px}

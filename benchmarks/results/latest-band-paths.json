@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Band-structure k-paths and the cell pw.x builds",
+  "scopeNote": "Checks the Bravais lattice, standard path and special points written for any pw.x cell against ASE and closed-form distances, and that generated inputs describe the CIF structure in the cell pw.x builds. It does not check band energies.",
+  "references": [
+    "Setyawan & Curtarolo, Comput. Mater. Sci. 49 (2010) 299",
+    "ASE 3.29.0 (Larsen et al., J. Phys.: Condens. Matter 29 (2017) 273002)",
+    "pw.x input documentation (ibrav)",
+    "SeeK-path 2.2.2 (Hinuma, Pizzi, Kumagai, Oba, Tanaka, Comput. Mater. Sci. 128 (2017) 140)"
+  ],
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:23.170Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "summary": {
+    "cases": 5,
+    "cells": 299,
+    "variants": 21,
+    "maximumDistanceError": 2.7755575615628914e-17,
+    "rules": 62,
+    "passed": 62,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "Fixtures",
+      "rule": "cells and ASE reference recorded",
+      "status": "pass",
+      "detail": "299 cells; SHA-256 3c084178438e… / a75f8eb039c5…",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "CUB (14 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "14/14",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "FCC (14 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "14/14",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "BCC (26 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "26/26",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "HEX (14 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "14/14",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "RHL (26 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "26/26",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "TET (13 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "13/13",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "BCT (13 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "13/13",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "ORC (13 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "13/13",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "ORCC (39 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "39/39",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "ORCF (14 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "14/14",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "ORCI (13 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "13/13",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "MCL (26 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "26/26",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "MCLC (41 cells): variant, path and all special points",
+      "status": "pass",
+      "detail": "41/41",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "TRI (33 cells): valid reduced cell, half-integer points, variant conditions, path",
+      "status": "pass",
+      "detail": "33/33",
+      "error": null
+    },
+    {
+      "scope": "ASE 3.29",
+      "rule": "variants covered (all but MCLC2, MCLC4, TRI2a and TRI2b, which need an exact 90° reciprocal angle or an exact equality)",
+      "status": "pass",
+      "detail": "BCC, BCT1, BCT2, CUB, FCC, HEX, MCL, MCLC1, MCLC3, MCLC5, ORC, ORCC, ORCF1, ORCF2, ORCF3, ORCI, RHL1, RHL2, TET, TRI1a, TRI1b",
+      "error": null
+    },
+    {
+      "scope": "Distances from Γ",
+      "rule": "ibrav = 1: X, M, R",
+      "status": "pass",
+      "detail": "largest difference 0.0e+0 Å⁻¹ (no 2π)",
+      "error": 0
+    },
+    {
+      "scope": "Distances from Γ",
+      "rule": "ibrav = 2: X, L, W, K, U",
+      "status": "pass",
+      "detail": "largest difference 2.8e-17 Å⁻¹ (no 2π)",
+      "error": 2.7755575615628914e-17
+    },
+    {
+      "scope": "Distances from Γ",
+      "rule": "ibrav = 3: H, N, P",
+      "status": "pass",
+      "detail": "largest difference 2.8e-17 Å⁻¹ (no 2π)",
+      "error": 2.7755575615628914e-17
+    },
+    {
+      "scope": "Distances from Γ",
+      "rule": "ibrav = 4: M, K, A, L, H",
+      "status": "pass",
+      "detail": "largest difference 2.8e-17 Å⁻¹ (no 2π)",
+      "error": 2.7755575615628914e-17
+    },
+    {
+      "scope": "Distances from Γ",
+      "rule": "ibrav = 6: X, M, Z, A",
+      "status": "pass",
+      "detail": "largest difference 2.8e-17 Å⁻¹ (no 2π)",
+      "error": 2.7755575615628914e-17
+    },
+    {
+      "scope": "Distances from Γ",
+      "rule": "ibrav = 8: X, Y, Z",
+      "status": "pass",
+      "detail": "largest difference 1.4e-17 Å⁻¹ (no 2π)",
+      "error": 1.3877787807814457e-17
+    },
+    {
+      "scope": "Distances from Γ",
+      "rule": "ibrav = -3: H, N, P",
+      "status": "pass",
+      "detail": "largest difference 2.8e-17 Å⁻¹ (no 2π)",
+      "error": 2.7755575615628914e-17
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "Bi_R3m_hex (ibrav = 4): structure, HEX path, 3 primitive cells",
+      "status": "pass",
+      "detail": "6 → 6 atoms; density ratio 1.00000000; nearest distances equal; expected HEX",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "C2m_example (ibrav = -13): structure, MCLC1 path, 1 primitive cell",
+      "status": "pass",
+      "detail": "8 → 4 atoms; density ratio 1.00000000; nearest distances equal; expected MCLC",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "Fe_bcc (ibrav = 3): structure, BCC path, 1 primitive cell",
+      "status": "pass",
+      "detail": "2 → 1 atoms; density ratio 1.00000000; nearest distances equal; expected BCC",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "Immm_example (ibrav = 11): structure, ORCI path, 1 primitive cell",
+      "status": "pass",
+      "detail": "6 → 3 atoms; density ratio 1.00000000; nearest distances equal; expected ORCI",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "In_bct (ibrav = 7): structure, BCT2 path, 1 primitive cell",
+      "status": "pass",
+      "detail": "2 → 1 atoms; density ratio 1.00000000; nearest distances equal; expected BCT2",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "NaCl (ibrav = 2): structure, FCC path, 1 primitive cell",
+      "status": "pass",
+      "detail": "8 → 2 atoms; density ratio 1.00000000; nearest distances equal; expected FCC",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "Si_diamond (ibrav = 2): structure, FCC path, 1 primitive cell",
+      "status": "pass",
+      "detail": "8 → 2 atoms; density ratio 1.00000000; nearest distances equal; expected FCC",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "TiO2_anatase (ibrav = 7): structure, BCT2 path, 1 primitive cell",
+      "status": "pass",
+      "detail": "12 → 6 atoms; density ratio 1.00000000; nearest distances equal; expected BCT2",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "TiSi2_Fddd (ibrav = 10): structure, ORCF1 path, 1 primitive cell",
+      "status": "pass",
+      "detail": "48 → 12 atoms; density ratio 1.00000000; nearest distances equal; expected ORCF",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "alpha_U (ibrav = 9): structure, ORCC path, 1 primitive cell",
+      "status": "pass",
+      "detail": "4 → 2 atoms; density ratio 1.00000000; nearest distances equal; expected ORCC",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "CeO2 (ibrav = 2): structure, FCC path, 1 primitive cell",
+      "status": "pass",
+      "detail": "12 → 3 atoms; density ratio 1.00000000; nearest distances equal; expected FCC",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "ZnO (ibrav = 4): structure, HEX path, 1 primitive cell",
+      "status": "pass",
+      "detail": "4 → 4 atoms; density ratio 1.00000000; nearest distances equal; expected HEX",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "ZrO2_mono (ibrav = -12): structure, MCL path, 1 primitive cell",
+      "status": "pass",
+      "detail": "12 → 12 atoms; density ratio 1.00000000; nearest distances equal; expected MCL",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "corundum (ibrav = 4): structure, HEX path, 3 primitive cells",
+      "status": "pass",
+      "detail": "30 → 30 atoms; density ratio 1.00000000; nearest distances equal; expected HEX",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "rutile (ibrav = 6): structure, TET path, 1 primitive cell",
+      "status": "pass",
+      "detail": "6 → 6 atoms; density ratio 1.00000000; nearest distances equal; expected TET",
+      "error": null
+    },
+    {
+      "scope": "Full and edited cells",
+      "rule": "Fe_bcc: full cell keeps all 2 atoms; one replaced atom blocks the primitive cell",
+      "status": "pass",
+      "detail": "2 atoms, volume ratio 1.00000000; edited: 2 atoms, primitive refused",
+      "error": null
+    },
+    {
+      "scope": "Full and edited cells",
+      "rule": "NaCl: full cell keeps all 8 atoms; one replaced atom blocks the primitive cell",
+      "status": "pass",
+      "detail": "8 atoms, volume ratio 1.00000000; edited: 8 atoms, primitive refused",
+      "error": null
+    },
+    {
+      "scope": "Full and edited cells",
+      "rule": "Si_diamond: full cell keeps all 8 atoms; one replaced atom blocks the primitive cell",
+      "status": "pass",
+      "detail": "8 atoms, volume ratio 1.00000000; edited: 8 atoms, primitive refused",
+      "error": null
+    },
+    {
+      "scope": "Full and edited cells",
+      "rule": "TiO2_anatase: full cell keeps all 12 atoms; one replaced atom blocks the primitive cell",
+      "status": "pass",
+      "detail": "12 atoms, volume ratio 1.00000000; edited: 12 atoms, primitive refused",
+      "error": null
+    },
+    {
+      "scope": "Full and edited cells",
+      "rule": "In_bct: full cell keeps all 2 atoms; one replaced atom blocks the primitive cell",
+      "status": "pass",
+      "detail": "2 atoms, volume ratio 1.00000000; edited: 2 atoms, primitive refused",
+      "error": null
+    },
+    {
+      "scope": "Full and edited cells",
+      "rule": "alpha_U: full cell keeps all 4 atoms; one replaced atom blocks the primitive cell",
+      "status": "pass",
+      "detail": "4 atoms, volume ratio 1.00000000; edited: 4 atoms, primitive refused",
+      "error": null
+    },
+    {
+      "scope": "Full and edited cells",
+      "rule": "TiSi2_Fddd: full cell keeps all 48 atoms; one replaced atom blocks the primitive cell",
+      "status": "pass",
+      "detail": "48 atoms, volume ratio 1.00000000; edited: 48 atoms, primitive refused",
+      "error": null
+    },
+    {
+      "scope": "Full and edited cells",
+      "rule": "Immm_example: full cell keeps all 6 atoms; one replaced atom blocks the primitive cell",
+      "status": "pass",
+      "detail": "6 atoms, volume ratio 1.00000000; edited: 6 atoms, primitive refused",
+      "error": null
+    },
+    {
+      "scope": "Full and edited cells",
+      "rule": "C2m_example: full cell keeps all 8 atoms; one replaced atom blocks the primitive cell",
+      "status": "pass",
+      "detail": "8 atoms, volume ratio 1.00000000; edited: 8 atoms, primitive refused",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "C2/m: ibrav = -13 with cosAC (not cosAB)",
+      "status": "pass",
+      "detail": "cosac         = -0.250380",
+      "error": null
+    },
+    {
+      "scope": "Generated pw.x input",
+      "rule": "NaCl bands input: K_POINTS crystal_b equal the FCC path (U | X jump has weight 1)",
+      "status": "pass",
+      "detail": "12 points; G X W K G L U W L K U X",
+      "error": null
+    },
+    {
+      "scope": "Folded cells",
+      "rule": "NaCl written as its conventional cube (ibrav = 0): 4 primitive cells, folded-bands warning, simple-cubic path",
+      "status": "pass",
+      "detail": "4; CUB",
+      "error": null
+    },
+    {
+      "scope": "Folded cells",
+      "rule": "NaCl with ibrav = 2: one primitive cell, no warning",
+      "status": "pass",
+      "detail": "1",
+      "error": null
+    },
+    {
+      "scope": "Folded cells",
+      "rule": "real catalyst slab and a molecule box: no false folding warning",
+      "status": "pass",
+      "detail": "1, 1",
+      "error": null
+    },
+    {
+      "scope": "SeeK-path 2.2.2 / spglib 2.8.0",
+      "rule": "TiO2 rutile (six atoms, response Table R7): all 9 segments and 6 points",
+      "status": "pass",
+      "detail": "A–M A–R A–Z G–M G–X G–Z M–X R–X R–Z",
+      "error": null
+    },
+    {
+      "scope": "SeeK-path 2.2.2 / spglib 2.8.0",
+      "rule": "primitive cubic: all 6 segments and 4 points",
+      "status": "pass",
+      "detail": "G–M G–R G–X M–R M–X R–X",
+      "error": null
+    },
+    {
+      "scope": "SeeK-path 2.2.2 / spglib 2.8.0",
+      "rule": "primitive tetragonal: all 9 segments and 6 points",
+      "status": "pass",
+      "detail": "A–M A–R A–Z G–M G–X G–Z M–X R–X R–Z",
+      "error": null
+    },
+    {
+      "scope": "SeeK-path 2.2.2 / spglib 2.8.0",
+      "rule": "primitive orthorhombic: all 12 segments and 8 points",
+      "status": "pass",
+      "detail": "G–X G–Y G–Z R–S R–T R–U S–X S–Y T–Y T–Z U–X U–Z",
+      "error": null
+    },
+    {
+      "scope": "SeeK-path 2.2.2 / spglib 2.8.0",
+      "rule": "primitive hexagonal: all 9 segments and 6 points",
+      "status": "pass",
+      "detail": "A–G A–H A–L G–K G–M H–K H–L K–M L–M",
+      "error": null
+    },
+    {
+      "scope": "SeeK-path 2.2.2 / spglib 2.8.0",
+      "rule": "fcc: points G, L, W, X",
+      "status": "pass",
+      "detail": "4 points",
+      "error": null
+    },
+    {
+      "scope": "SeeK-path 2.2.2 / spglib 2.8.0",
+      "rule": "bcc: points G, H, P, N",
+      "status": "pass",
+      "detail": "4 points",
+      "error": null
+    },
+    {
+      "scope": "SeeK-path 2.2.2 / spglib 2.8.0",
+      "rule": "FeS2 pyrite (Pa-3): all 7 segments and 4 points (1 of them reported as missing from the standard path)",
+      "status": "pass",
+      "detail": "G–M G–R G–X M–R M–X R–X; reported: 1",
+      "error": null
+    },
+    {
+      "scope": "SeeK-path 2.2.2 / spglib 2.8.0",
+      "rule": "extra segments are reported exactly for the space groups for which SeeK-path adds them (orthorhombic to cubic)",
+      "status": "pass",
+      "detail": "210 of 215 agree; 79, 80, 82, 87, 88 (4/m, long body-centred cell) also report Σ–Y, which is in the Setyawan–Curtarolo path but not in SeeK-path's",
+      "error": null
+    },
+    {
+      "scope": "Path file",
+      "rule": "TiO2: nine segments, their end rows are the path vertices",
+      "status": "pass",
+      "detail": "183 rows",
+      "error": null
+    }
+  ],
+  "cases": [
+    {
+      "case": "ase-reference",
+      "rules": 16,
+      "runtime_ms": 591.34
+    },
+    {
+      "case": "distances",
+      "rules": 7,
+      "runtime_ms": 10.631
+    },
+    {
+      "case": "generated-inputs",
+      "rules": 26,
+      "runtime_ms": 185.851
+    },
+    {
+      "case": "folded-cells",
+      "rules": 3,
+      "runtime_ms": 25.823
+    },
+    {
+      "case": "seekpath",
+      "rules": 10,
+      "runtime_ms": 3044.657
+    }
+  ]
+}

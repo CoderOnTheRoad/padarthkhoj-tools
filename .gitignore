@@ -32,3 +32,6 @@ etc/
 coverage/
 *.tmp
 *.temp
+
+# Real calculation files kept on this computer (the benchmark uses the made-up OUTCAR_example_* files)
+benchmarks/fixtures/free-energy-batch/OUTCAR_real_*

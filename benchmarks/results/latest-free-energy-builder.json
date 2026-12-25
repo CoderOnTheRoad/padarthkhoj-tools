@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Free Energy Diagram Studio — ΔG builder, state labels and file formats",
+  "scopeNote": "Checks the bookkeeping of the computational hydrogen electrode (not the DFT energies themselves), the atom-balance check, QE output reading, chemical typesetting, CSV formats and Cartesian CIF reading.",
+  "references": [
+    "Nørskov et al., J. Phys. Chem. B 108 (2004) 17886",
+    "CODATA 2018: 1 Ry = 13.605693122994 eV"
+  ],
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:13.509Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "summary": {
+    "cases": 6,
+    "randomPathways": 200,
+    "randomCells": 100,
+    "pathwayTypes": 7,
+    "maximumAbsoluteError": 1.1368683772161603e-13,
+    "rules": 22,
+    "passed": 22,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "CHE bookkeeping",
+      "rule": "200 random pathways: every chosen ΔG recovered (|error| ≤ 1e-8 eV)",
+      "status": "pass",
+      "detail": "200/200, largest error 1.14e-13 eV",
+      "error": 1.1368683772161603e-13
+    },
+    {
+      "scope": "CHE bookkeeping",
+      "rule": "gas-only states equal the independent sum of their parts",
+      "status": "pass",
+      "detail": "200/200",
+      "error": null
+    },
+    {
+      "scope": "CHE bookkeeping",
+      "rule": "H⁺/e⁻ pairs per step match the written-out pathways (incl. chemical steps)",
+      "status": "pass",
+      "detail": "200/200",
+      "error": null
+    },
+    {
+      "scope": "CHE bookkeeping",
+      "rule": "reduction / oxidation recognised",
+      "status": "pass",
+      "detail": "200/200",
+      "error": null
+    },
+    {
+      "scope": "Atom balance",
+      "rule": "every unbalanced label is reported",
+      "status": "pass",
+      "detail": "25/25 broken labels caught",
+      "error": null
+    },
+    {
+      "scope": "Atom balance",
+      "rule": "balanced pathways are not flagged (no false alarms)",
+      "status": "pass",
+      "detail": "7 pathways",
+      "error": null
+    },
+    {
+      "scope": "QE output",
+      "rule": "final energy = last “! total energy” × 13.605693122994 eV/Ry",
+      "status": "pass",
+      "detail": "-9392.869802 eV",
+      "error": 0
+    },
+    {
+      "scope": "QE output",
+      "rule": "composition of the final structure",
+      "status": "pass",
+      "detail": "C45 N2 Ag1 B1",
+      "error": null
+    },
+    {
+      "scope": "QE output",
+      "rule": "converged run recognised",
+      "status": "pass",
+      "detail": "true",
+      "error": null
+    },
+    {
+      "scope": "Constants",
+      "rule": "Ry → eV is CODATA 2018",
+      "status": "pass",
+      "detail": "13.605693122994",
+      "error": null
+    },
+    {
+      "scope": "Chemical text",
+      "rule": "15 labels typeset as expected",
+      "status": "pass",
+      "detail": "15/15",
+      "error": null
+    },
+    {
+      "scope": "CSV",
+      "rule": "three columns, spaces (original format)",
+      "status": "pass",
+      "detail": "ok",
+      "error": null
+    },
+    {
+      "scope": "CSV",
+      "rule": "header branch / sub-branch / energy with tabs",
+      "status": "pass",
+      "detail": "ok",
+      "error": null
+    },
+    {
+      "scope": "CSV",
+      "rule": "named columns in any order, labels with spaces",
+      "status": "pass",
+      "detail": "CO2 + * | *COOH",
+      "error": null
+    },
+    {
+      "scope": "CSV",
+      "rule": "quoted label with a comma; electrons column",
+      "status": "pass",
+      "detail": "*CO, *H",
+      "error": null
+    },
+    {
+      "scope": "CSV",
+      "rule": "spaces: label is the rest of the line, a trailing whole number is the electrons",
+      "status": "pass",
+      "detail": "CO2 + * | *COOH",
+      "error": null
+    },
+    {
+      "scope": "CSV",
+      "rule": "rows written by the table read back unchanged",
+      "status": "pass",
+      "detail": "3 rows",
+      "error": null
+    },
+    {
+      "scope": "CSV",
+      "rule": "comments and broken lines are skipped",
+      "status": "pass",
+      "detail": "ok",
+      "error": null
+    },
+    {
+      "scope": "CIF (Cartesian)",
+      "rule": "CO.cif: 2 atoms at the given positions",
+      "status": "pass",
+      "detail": "2 atoms, max deviation 2.7e-15 Å",
+      "error": 2.6645352591003757e-15
+    },
+    {
+      "scope": "CIF (Cartesian)",
+      "rule": "OOH.cif: 3 atoms at the given positions",
+      "status": "pass",
+      "detail": "3 atoms, max deviation 1.8e-15 Å",
+      "error": 1.7763568394002505e-15
+    },
+    {
+      "scope": "CIF (Cartesian)",
+      "rule": "NH3.cif: 4 atoms at the given positions",
+      "status": "pass",
+      "detail": "4 atoms, max deviation 1.8e-15 Å",
+      "error": 1.7763568394002505e-15
+    },
+    {
+      "scope": "CIF (Cartesian)",
+      "rule": "100 random triclinic cells: Cartesian → fractional → Cartesian",
+      "status": "pass",
+      "detail": "100/100, max deviation 3.6e-15",
+      "error": 3.552713678800501e-15
+    }
+  ],
+  "cases": [
+    {
+      "case": "che-recovery-random",
+      "rules": 4,
+      "runtime_ms": 21.909
+    },
+    {
+      "case": "balance-detection",
+      "rules": 2,
+      "runtime_ms": 4.144
+    },
+    {
+      "case": "qe-output-real",
+      "rules": 4,
+      "runtime_ms": 24.814
+    },
+    {
+      "case": "chemical-text",
+      "rules": 1,
+      "runtime_ms": 0.386
+    },
+    {
+      "case": "csv-formats",
+      "rules": 7,
+      "runtime_ms": 0.766
+    },
+    {
+      "case": "cartesian-cif",
+      "rules": 4,
+      "runtime_ms": 8.692
+    }
+  ]
+}

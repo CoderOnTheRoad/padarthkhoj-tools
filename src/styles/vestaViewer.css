@@ -1,0 +1,362 @@
+/* VESTA-style view dock shared by every 3D structure viewer.
+   Compact vertical rail on the left edge; secondary options open as flyouts.
+   Its vertical position is set from JS (placeDock) to stay in free space. */
+.vesta-dock {
+  --vd-bg: linear-gradient(180deg, rgba(17, 23, 36, .96), rgba(8, 11, 19, .97));
+  --vd-border: rgba(148, 163, 184, .24);
+  --vd-text: #cbd5e1;
+  --vd-hover: rgba(148, 163, 184, .15);
+  --vd-on-bg: rgba(59, 130, 246, .22);
+  --vd-on-border: rgba(96, 165, 250, .6);
+  --vd-on-text: #93c5fd;
+  position: absolute; left: 10px; top: 50%;
+  z-index: 25; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 5px; border: 1px solid var(--vd-border); border-radius: 12px;
+  background: var(--vd-bg); color: var(--vd-text);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .05);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  font: 700 max(11px, .66rem) var(--font-mono); user-select: none;
+  transition: top .18s ease;
+}
+.vesta-sep { width: 70%; height: 1px; margin: 3px 0; background: var(--vd-border); }
+.vesta-dock button {
+  width: 30px; height: 30px; display: grid; place-items: center; padding: 0;
+  border: 1px solid transparent; border-radius: 8px; background: transparent;
+  color: inherit; font: inherit; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.vesta-dock button svg { width: 18px; height: 18px; fill: currentColor; stroke: currentColor; stroke-width: 0; flex: none; }
+.vesta-dock button:hover { background: var(--vd-hover); }
+.vesta-dock button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.vesta-dock button[aria-pressed="true"], .vesta-item.open > button {
+  background: var(--vd-on-bg); border-color: var(--vd-on-border); color: var(--vd-on-text);
+}
+.vesta-abc { font-size: max(11px, .62rem); letter-spacing: -.02em; }
+.vesta-triad { width: 56px; height: 56px; margin-top: 2px; pointer-events: none; }
+.vesta-dock.vesta-compact .vesta-triad { display: none; }
+.vesta-dock.vesta-compact .vesta-sep { margin: 1px 0; }
+
+/* Flyout menus open to the right of the rail. */
+.vesta-item { position: relative; }
+.vesta-flyout {
+  display: none; position: absolute; left: calc(100% + 11px); top: -6px; z-index: 40;
+  min-width: 150px; padding: 8px; border: 1px solid var(--vd-border); border-radius: 10px;
+  background: var(--vd-bg); color: var(--vd-text);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.vesta-item.open > .vesta-flyout { display: block; }
+.vesta-flyout-title {
+  margin: 0 2px 7px; color: var(--text-dim, #94a3b8);
+  font: 700 max(11px, .58rem) var(--font-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+}
+.vesta-style-list { display: grid; gap: 2px; }
+.vesta-style-list button {
+  width: 100%; height: 30px; display: flex; justify-content: flex-start; gap: 9px; padding: 0 9px;
+  font: 600 .7rem var(--font-ui, sans-serif); white-space: nowrap;
+}
+.vesta-axes { display: grid; grid-template-columns: repeat(3, 34px); gap: 3px; }
+.vesta-axes button { width: 34px; height: 28px; font-size: .74rem; }
+.vesta-axes button[data-vesta-view="0"] { color: #f87171; }
+.vesta-axes button[data-vesta-view="1"] { color: #4ade80; }
+.vesta-axes button[data-vesta-view="2"] { color: #60a5fa; }
+.vesta-axes .vesta-recip { font-size: max(11px, .64rem); opacity: .75; }
+
+/* Bonds menu: re-home the shared bond / unit-cell / edge controls. */
+.vesta-dock .vesta-bond-slot .bond-ui {
+  position: static; inset: auto; z-index: auto; width: 250px;
+  display: flex; flex-wrap: wrap; gap: 6px; color: inherit;
+}
+.vesta-dock .vesta-bond-slot .bond-ui > .bond-toggle:not(.unit-cell-toggle) { display: none; }
+.vesta-dock .vesta-bond-slot .unit-cell-toggle,
+.vesta-dock .vesta-bond-slot .periodic-edge-toggle {
+  flex: 1; width: auto; height: 28px; margin: 0; padding: 0 8px;
+  border: 1px solid var(--vd-border); border-radius: 7px; background: transparent;
+  color: inherit; font: 600 max(11px, .64rem) var(--font-mono); backdrop-filter: none;
+}
+.vesta-dock .vesta-bond-slot .periodic-edge-toggle[aria-pressed="true"] {
+  background: var(--vd-on-bg); border-color: var(--vd-on-border); color: var(--vd-on-text);
+}
+.vesta-dock .vesta-bond-slot .bond-popover,
+.vesta-dock .vesta-bond-slot .bond-popover[hidden] {
+  display: block; width: 100%; margin: 4px 0 0; padding: 8px 0 0;
+  border: 0; border-top: 1px solid var(--vd-border); border-radius: 0;
+  background: transparent; box-shadow: none; backdrop-filter: none;
+}
+.vesta-dock .vesta-bond-slot .bond-popover > label,
+.vesta-dock .vesta-bond-slot .bond-rules div { color: inherit; }
+.vesta-dock .vesta-bond-slot .bond-rule-form button {
+  width: auto; height: 26px; display: block; border: 1px solid var(--accent);
+}
+.vesta-dock .vesta-bond-slot .bond-rules button { width: 20px; height: 20px; display: inline-grid; }
+
+/* Light theme, or a white backdrop chosen in a dark theme. */
+:root.light-mode .vesta-dock, .vesta-dock.vesta-on-light {
+  --vd-bg: linear-gradient(180deg, rgba(255, 255, 255, .97), rgba(246, 248, 251, .97));
+  --vd-border: rgba(15, 23, 42, .13);
+  --vd-text: #334155;
+  --vd-hover: rgba(15, 23, 42, .07);
+  --vd-on-bg: rgba(37, 99, 235, .11);
+  --vd-on-border: rgba(37, 99, 235, .45);
+  --vd-on-text: #1d4ed8;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, .12), inset 0 1px 0 #fff;
+}
+:root.light-mode .vesta-flyout, .vesta-on-light .vesta-flyout { box-shadow: 0 10px 26px rgba(15, 23, 42, .14); }
+:root.light-mode .vesta-axes button[data-vesta-view="0"], .vesta-on-light .vesta-axes button[data-vesta-view="0"] { color: #dc2626; }
+:root.light-mode .vesta-axes button[data-vesta-view="1"], .vesta-on-light .vesta-axes button[data-vesta-view="1"] { color: #16a34a; }
+:root.light-mode .vesta-axes button[data-vesta-view="2"], .vesta-on-light .vesta-axes button[data-vesta-view="2"] { color: #2563eb; }
+:root.light-mode .vesta-dock .vesta-bond-slot .bond-popover small,
+.vesta-on-light .vesta-bond-slot .bond-popover small { color: #64748b; }
+
+/* Atom colours & templates menu. */
+.vesta-colour-panel { width: 236px; display: grid; gap: 6px; }
+.vesta-colour-list { display: grid; gap: 2px; max-height: 196px; overflow-y: auto; margin: 0 -2px; padding: 0 2px; }
+.vesta-colour-row {
+  display: grid; grid-template-columns: 26px 1fr auto 22px; align-items: center; gap: 8px;
+  padding: 3px 4px; border-radius: 7px; cursor: pointer;
+}
+.vesta-colour-row:hover { background: var(--vd-hover); }
+.vesta-colour-row input[type="color"] {
+  width: 26px; height: 22px; padding: 0; border: 1px solid var(--vd-border); border-radius: 6px;
+  background: none; cursor: pointer;
+}
+.vesta-colour-row input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; }
+.vesta-colour-row input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 4px; }
+.vesta-colour-row input[type="color"]::-moz-color-swatch { border: 0; border-radius: 4px; }
+.vesta-el { font: 700 .74rem var(--font-mono); }
+.vesta-colour-row code { font: 500 max(11px, .62rem) var(--font-mono); opacity: .7; }
+.vesta-colour-row.custom .vesta-el::after { content: ' •'; color: var(--vd-on-text); }
+.vesta-colour-row:not(.custom) [data-colour-reset] { visibility: hidden; }
+.vesta-dock .vesta-icon-btn { width: 22px; height: 22px; font-size: .78rem; }
+.vesta-colour-empty { margin: 4px 2px; font: 500 max(11px, .66rem) var(--font-ui, sans-serif); opacity: .75; }
+.vesta-sub-title { margin: 4px 2px 0; padding-top: 8px; border-top: 1px solid var(--vd-border); }
+.vesta-row { display: flex; gap: 5px; align-items: center; }
+.vesta-dock .vesta-text-btn {
+  width: auto; height: 27px; display: inline-flex; align-items: center; justify-content: center;
+  flex: 1; padding: 0 9px; border: 1px solid var(--vd-border); border-radius: 7px;
+  font: 600 max(11px, .64rem) var(--font-mono); white-space: nowrap;
+}
+.vesta-dock .vesta-text-btn.vesta-icon-btn { flex: none; width: 27px; padding: 0; }
+.vesta-dock .vesta-text-btn:disabled { opacity: .4; cursor: not-allowed; }
+.vesta-row select, .vesta-row input[type="text"] {
+  flex: 1; min-width: 0; height: 27px; padding: 0 7px; border: 1px solid var(--vd-border); border-radius: 7px;
+  background: rgba(127, 127, 127, .08); color: inherit; font: 500 max(11px, .68rem) var(--font-ui, sans-serif);
+}
+.vesta-row select:focus-visible, .vesta-row input[type="text"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.vesta-colour-msg { min-height: 1em; font: 500 max(11px, .62rem) var(--font-ui, sans-serif); color: #4ade80; }
+.vesta-colour-msg.error { color: #f87171; }
+:root.light-mode .vesta-colour-msg, .vesta-on-light .vesta-colour-msg { color: #15803d; }
+:root.light-mode .vesta-colour-msg.error, .vesta-on-light .vesta-colour-msg.error { color: #dc2626; }
+.vesta-dock.vesta-dock-empty { display: none !important; }
+
+/* "More" menu: rarely used view toggles, written out with their names */
+.vesta-more { font-size: 15px; line-height: 1; letter-spacing: 1px; }
+.vesta-dock [data-vesta-item="more"] .vesta-style-list button[aria-pressed="true"] { color: var(--accent); }
+
+/* Shared tool rail (toolRail.js): Select · Move · Delete · Measure · Undo · View, at the top of the dock
+   in every 3D viewer. Move and Delete carry a small ↗ where they open the structure in the Builder. */
+.pk-rail { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.pk-rail button { position: relative; }
+.vesta-dock .pk-rail button:disabled { opacity: .38; cursor: not-allowed; background: transparent; }
+.pk-rail .pk-rail-out { display: none; position: absolute; right: 1px; top: 0; font: 700 9px/1 var(--font-ui, sans-serif); font-style: normal; opacity: .8; pointer-events: none; }
+.pk-rail.pk-rail-handoff [data-rail="move"] .pk-rail-out,
+.pk-rail.pk-rail-handoff [data-rail="delete"] .pk-rail-out { display: block; }
+.vesta-dock .pk-rail [data-rail="delete"]:not(:disabled):hover { color: #f87171; }
+.pk-shift { width: 220px; }
+.pk-shift-hint { margin: 0 2px 8px; font: 500 max(11px, .66rem)/1.4 var(--font-ui, sans-serif); opacity: .8; white-space: normal; }
+.pk-shift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
+.pk-shift-grid label { display: grid; gap: 2px; font: 600 max(11px, .62rem) var(--font-mono); opacity: .9; }
+.pk-shift-grid input {
+  width: 100%; min-width: 0; height: 26px; padding: 0 5px; border: 1px solid var(--vd-border); border-radius: 6px;
+  background: rgba(127, 127, 127, .08); color: inherit; font: 500 max(11px, .68rem) var(--font-mono);
+}
+.pk-shift-grid input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.pk-shift .vesta-row { justify-content: space-between; }
+.pk-shift .vesta-row .vesta-text-btn { flex: none; }
+.pk-shift-sel { font: 500 max(11px, .6rem) var(--font-ui, sans-serif); opacity: .75; }
+.pk-shift-status { display: block; min-height: 1em; margin-top: 4px; font: 500 max(11px, .6rem) var(--font-ui, sans-serif); color: #4ade80; }
+:root.light-mode .pk-shift-status, .vesta-on-light .pk-shift-status { color: #15803d; }
+canvas[data-tool="view"] { cursor: grab; }
+canvas.pk-dragging-atoms { cursor: grabbing !important; }
+.vesta-dock.vesta-compact .pk-rail-sep { margin: 1px 0; }
+
+/* ── Labelled toolbar (icon + small text), two columns, the same in every 3D viewer ─────────── */
+.vesta-dock { display: grid; grid-template-columns: repeat(2, 48px); justify-items: center; gap: 3px 2px; }
+.vesta-dock > .pk-rail, .vesta-dock > .pk-dock-view { display: contents; }
+.vesta-dock .vesta-sep, .vesta-dock .vesta-triad { grid-column: 1 / -1; justify-self: center; }
+.vesta-dock .pk-rail > button, .vesta-dock .pk-rail > .vesta-item > button, .vesta-dock > .vesta-item > button,
+.vesta-dock > button, .vesta-dock .pk-dock-view > button, .vesta-dock .pk-dock-view > .vesta-item > button,
+.vesta-dock [data-vesta-item="measure"] > button {
+  width: 48px; height: 42px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 2px 0 1px;
+}
+.pk-btn-label { display: block; font: 600 9.5px/1 var(--font-ui, sans-serif); letter-spacing: .01em; white-space: nowrap; opacity: .9; }
+.vesta-dock .vesta-abc { line-height: 18px; }
+.vesta-dock [hidden] { display: none !important; }
+/* not enough height: icons only */
+.vesta-dock.vesta-compact .pk-btn-label { display: none; }
+.vesta-dock.vesta-compact .pk-rail > button, .vesta-dock.vesta-compact .pk-rail > .vesta-item > button, .vesta-dock.vesta-compact > .vesta-item > button,
+.vesta-dock.vesta-compact > button, .vesta-dock.vesta-compact .pk-dock-view > button, .vesta-dock.vesta-compact .pk-dock-view > .vesta-item > button,
+.vesta-dock.vesta-compact [data-vesta-item="measure"] > button { width: 34px; height: 30px; }
+.vesta-dock.vesta-compact { grid-template-columns: repeat(2, 34px); }
+/* hand-off tools carry a small ↗: they open the Builder */
+.pk-rail button.pk-handoff .pk-rail-out { display: block; }
+.vesta-dock .pk-rail [data-rail="edit"] { grid-column: 1 / -1; width: 100%; flex-direction: row; gap: 6px; height: 32px; }
+.vesta-dock .pk-rail [data-rail="edit"][aria-pressed="true"] { background: rgba(245, 158, 11, .2); border-color: rgba(245, 158, 11, .7); color: #fbbf24; }
+:root.light-mode .vesta-dock .pk-rail [data-rail="edit"][aria-pressed="true"] { color: #b45309; }
+.vesta-dock .pk-rail [data-rail="lock"][aria-pressed="true"] { background: rgba(245, 158, 11, .18); border-color: rgba(245, 158, 11, .65); color: #fbbf24; }
+:root.light-mode .vesta-dock .pk-rail [data-rail="lock"][aria-pressed="true"] { color: #b45309; }
+.pk-rail-fly { width: 230px; white-space: normal; }
+.pk-rail-fly .vesta-row + .vesta-row { margin-top: 5px; }
+.pk-sel-elements { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
+.vesta-dock .pk-el-chip { flex: none; height: 24px; padding: 0 7px; }
+.pk-el-chip small { opacity: .65; font-weight: 500; margin-left: 3px; }
+.pk-el-status.error { color: #f87171; }
+.pk-sel-count { display: block; }
+/* selection box (Shift-drag, or any drag while the view is locked) */
+.pk-box-rect { position: absolute; z-index: 20; pointer-events: none; border: 1px dashed #60a5fa; background: rgba(96, 165, 250, .12); border-radius: 2px; }
+canvas[data-locked="true"] { cursor: crosshair; }
+/* flyouts open beside the whole dock, level with their button (top set in placeDock) */
+.vesta-dock .vesta-item { position: static; }
+.vesta-dock > .vesta-item > .vesta-flyout, .vesta-dock .pk-rail > .vesta-item > .vesta-flyout, .vesta-dock .pk-dock-view > .vesta-item > .vesta-flyout,
+.vesta-dock [data-vesta-item="measure"] > .vesta-flyout { left: calc(100% + 8px); top: var(--fly-top, 0px); }
+/* Move flyout: Translate · Rotate · Axis */
+.pk-rail-move > .pk-rail-fly { width: 290px; }
+.pk-mtabs { display: flex; align-items: center; gap: 3px; margin-bottom: 8px; }
+.vesta-dock .pk-mtabs button { width: auto; height: 26px; flex: 1; padding: 0 6px; border: 1px solid var(--vd-border); border-radius: 7px; font: 600 max(11px, .64rem) var(--font-ui, sans-serif); }
+.vesta-dock .pk-mtabs button[aria-selected="true"] { background: var(--vd-on-bg); border-color: var(--vd-on-border); color: var(--vd-on-text); }
+.pk-mhelp { flex: none; margin-left: 2px; }
+.pk-rail-fly [data-mpanel] .vesta-row { margin-top: 5px; }
+.pk-rail-fly .vesta-row.pk-wrap { flex-wrap: wrap; }
+.pk-rail-fly .vesta-row.pk-wrap .vesta-text-btn { flex: none; }
+.pk-inline { display: inline-flex; align-items: center; gap: 4px; font: 500 max(11px, .64rem) var(--font-ui, sans-serif); white-space: nowrap; }
+.pk-inline.pk-grow { flex: 1; }
+.pk-inline input[type="number"] { width: 62px; height: 26px; padding: 0 5px; border: 1px solid var(--vd-border); border-radius: 6px; background: rgba(127, 127, 127, .08); color: inherit; font: 500 max(11px, .66rem) var(--font-mono); }
+.pk-inline select, .pk-rail-fly select { flex: 1; min-width: 0; height: 26px; padding: 0 5px; border: 1px solid var(--vd-border); border-radius: 6px; background: rgba(127, 127, 127, .08); color: inherit; font: 500 max(11px, .66rem) var(--font-ui, sans-serif); }
+.pk-rail-fly input[type="text"] { flex: 1; min-width: 0; height: 26px; padding: 0 6px; border: 1px solid var(--vd-border); border-radius: 6px; background: rgba(127, 127, 127, .08); color: inherit; font: 500 max(11px, .66rem) var(--font-mono); }
+.pk-shift-grid label { white-space: nowrap; }
+.pk-axes-list { display: grid; gap: 3px; margin-top: 6px; }
+.pk-axis-row { display: grid; grid-template-columns: 10px 1fr auto 24px 24px; align-items: center; gap: 5px; }
+.pk-axis-row > i { width: 10px; height: 10px; border-radius: 50%; }
+.pk-axis-row label { display: inline-flex; align-items: center; gap: 3px; font: 500 max(11px, .6rem) var(--font-ui, sans-serif); opacity: .85; }
+.pk-move-status.error { color: #f87171; }
+.pk-drag-readout { position: absolute; z-index: 30; pointer-events: none; padding: 2px 6px; border-radius: 5px; background: rgba(15, 23, 42, .85); color: #e2e8f0; font: 600 11px var(--font-mono); white-space: nowrap; }
+/* Move · Translate: ▲ ◀ ▶ ▼ nudge pad */
+.pk-nudge { display: grid; grid-template-columns: repeat(3, 34px); grid-template-rows: repeat(3, 28px); gap: 3px; justify-content: center; margin: 6px 0 4px; }
+.vesta-dock .pk-nudge button { width: 34px; height: 28px; padding: 0; justify-content: center; font-size: 12px; }
+.pk-nudge [data-nudge="up"] { grid-column: 2; grid-row: 1; }
+.pk-nudge [data-nudge="left"] { grid-column: 1; grid-row: 2; }
+.pk-nudge .pk-nudge-step { grid-column: 2; grid-row: 2; display: grid; place-items: center; font: 600 10px var(--font-mono); opacity: .75; white-space: nowrap; }
+.pk-nudge [data-nudge="right"] { grid-column: 3; grid-row: 2; }
+.pk-nudge [data-nudge="down"] { grid-column: 2; grid-row: 3; }
+/* ✎ Draw an axis in 3D: snap marker, length hint, end handles */
+.pk-axis-layer { position: absolute; inset: 0; pointer-events: none; z-index: 26; }
+.pk-snap-marker { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 2px dashed #fbbf24; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0, 0, 0, .35); }
+.pk-snap-marker[data-kind="bond"] { border-radius: 4px; transform: rotate(45deg); }
+.pk-snap-marker[data-kind="corner"] { border-radius: 3px; border-style: solid; }
+.pk-axis-hint { position: absolute; padding: 2px 6px; border-radius: 5px; background: rgba(15, 23, 42, .85); color: #e2e8f0; font: 600 11px var(--font-mono); white-space: nowrap; }
+.pk-axis-handle { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #fff; border: 3px solid #f59e0b; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); pointer-events: auto; cursor: grab; }
+.pk-axis-handle.dragging { cursor: grabbing; transform: scale(1.2); }
+canvas.pk-drawing-axis { cursor: crosshair !important; }
+.vesta-dock .pk-draw-btn { font-weight: 700; }
+
+/* ═══ Toolbar, refreshed: an instrument-panel strip that floats or snaps to any edge ═══════════════
+   Groups read as clusters (select/edit · measure/history · view · display · output), the tool in use
+   is lit with the accent and a thin bar on the edge facing the view. */
+.vesta-dock {
+  --vd-bg: linear-gradient(180deg, rgba(22, 30, 46, .95), rgba(11, 16, 27, .97));
+  --vd-border: rgba(148, 163, 184, .17);
+  --vd-text: #c7d2e0;
+  --vd-dim: #8b9bb2;
+  --vd-hover: rgba(148, 163, 184, .12);
+  --vd-accent: var(--accent, #38bdf8);
+  --vd-on-bg: linear-gradient(180deg, color-mix(in srgb, var(--vd-accent) 26%, transparent), color-mix(in srgb, var(--vd-accent) 14%, transparent));
+  --vd-on-border: color-mix(in srgb, var(--vd-accent) 58%, transparent);
+  --vd-on-text: color-mix(in srgb, var(--vd-accent) 55%, #ffffff);
+  border-radius: 14px; padding: 4px 5px 6px;
+  box-shadow: 0 14px 34px rgba(2, 6, 23, .45), 0 1px 0 rgba(255, 255, 255, .05) inset, 0 0 0 1px rgba(0, 0, 0, .25);
+  transition: top .18s ease, left .18s ease, opacity .15s ease;
+}
+:root.light-mode .vesta-dock, .vesta-dock.vesta-on-light {
+  --vd-dim: #64748b;
+  --vd-on-text: color-mix(in srgb, var(--vd-accent) 70%, #0f172a);
+}
+.vesta-dock .pk-btn-label { font: 500 9.5px/1 var(--font-ui, sans-serif); letter-spacing: .015em; color: var(--vd-dim); }
+.vesta-dock button:hover .pk-btn-label { color: var(--vd-text); }
+.vesta-dock button[aria-pressed="true"] .pk-btn-label, .vesta-dock .vesta-item.open > button .pk-btn-label { color: var(--vd-on-text); }
+.vesta-dock .pk-rail > button, .vesta-dock .pk-rail > .vesta-item > button, .vesta-dock > .vesta-item > button, .vesta-dock > button,
+.vesta-dock .pk-dock-view > button, .vesta-dock .pk-dock-view > .vesta-item > button, .vesta-dock [data-vesta-item="measure"] > button {
+  border-radius: 10px; position: relative;
+}
+.vesta-dock button[aria-pressed="true"] { box-shadow: 0 0 14px color-mix(in srgb, var(--vd-accent) 22%, transparent); }
+/* the lit edge faces the view: left of a left column, right of a right column, below a top row … */
+.vesta-dock button[aria-pressed="true"]::before {
+  content: ""; position: absolute; left: -5px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: var(--vd-accent);
+}
+.vesta-dock[data-side="right"] button[aria-pressed="true"]::before { left: auto; right: -5px; }
+.vesta-dock.pk-dock-horizontal button[aria-pressed="true"]::before { left: 10px; right: 10px; top: auto; bottom: -5px; width: auto; height: 3px; }
+.vesta-dock[data-side="top"] button[aria-pressed="true"]::before { bottom: auto; top: -5px; }
+.vesta-dock[data-side="float"] button[aria-pressed="true"]::before { display: none; }
+.vesta-dock .pk-rail [data-rail="edit"][aria-pressed="true"]::before { background: #f59e0b; }
+.vesta-dock .pk-rail [data-rail="lock"][aria-pressed="true"]::before { background: #f59e0b; }
+.vesta-dock .vesta-sep { height: 1px; width: 76%; background: linear-gradient(90deg, transparent, var(--vd-border) 20%, var(--vd-border) 80%, transparent); margin: 4px 0; }
+
+/* grip: drag to move, – to hide */
+.pk-dock-grip { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; width: 100%; height: 18px; padding: 0 2px 0 6px; cursor: grab; touch-action: none; }
+.pk-dock-dragging, .pk-dock-dragging .pk-dock-grip { cursor: grabbing; }
+.pk-dock-dragging { transition: none; box-shadow: 0 22px 48px rgba(2, 6, 23, .55), 0 0 0 1px color-mix(in srgb, var(--vd-accent) 45%, transparent); }
+.pk-grip-dots { width: 22px; height: 8px; background: radial-gradient(circle, var(--vd-dim) 1.1px, transparent 1.4px) 0 0 / 5.5px 4px; opacity: .8; }
+.pk-dock-grip:hover .pk-grip-dots { opacity: 1; }
+.vesta-dock .pk-dock-hide { width: 18px; height: 16px; border-radius: 5px; color: var(--vd-dim); }
+.vesta-dock .pk-dock-hide svg { width: 12px; height: 12px; stroke: currentColor; }
+.vesta-dock .pk-dock-hide:hover { color: var(--vd-text); }
+/* while dragging: a hint of where it will snap */
+.vesta-dock[data-snap="left"] { box-shadow: -6px 0 0 -3px var(--vd-accent), 0 22px 48px rgba(2, 6, 23, .55); }
+.vesta-dock[data-snap="right"] { box-shadow: 6px 0 0 -3px var(--vd-accent), 0 22px 48px rgba(2, 6, 23, .55); }
+.vesta-dock[data-snap="top"] { box-shadow: 0 -6px 0 -3px var(--vd-accent), 0 22px 48px rgba(2, 6, 23, .55); }
+.vesta-dock[data-snap="bottom"] { box-shadow: 0 6px 0 -3px var(--vd-accent), 0 22px 48px rgba(2, 6, 23, .55); }
+
+/* hidden: only a small pill on the same edge */
+.vesta-dock.pk-dock-collapsed { display: none !important; }
+.pk-dock-pill {
+  position: absolute; z-index: 25; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 11px 0 9px;
+  border: 1px solid rgba(148, 163, 184, .22); border-radius: 15px; cursor: pointer;
+  background: linear-gradient(180deg, rgba(22, 30, 46, .92), rgba(11, 16, 27, .95)); color: #c7d2e0;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, .4); font: 600 11px var(--font-ui, sans-serif);
+}
+.pk-dock-pill[hidden] { display: none; }
+.pk-dock-pill svg { width: 15px; height: 15px; fill: currentColor; stroke: currentColor; }
+.pk-dock-pill:hover { color: #fff; border-color: color-mix(in srgb, var(--accent, #38bdf8) 55%, transparent); }
+:root.light-mode .pk-dock-pill { background: rgba(255, 255, 255, .95); color: #334155; border-color: rgba(100, 116, 139, .3); box-shadow: 0 6px 16px rgba(15, 23, 42, .14); }
+.pk-dock-pill[data-side="left"], .pk-dock-pill[data-side="float"] { left: 10px; top: 10px; }
+.pk-dock-pill[data-side="right"] { right: 10px; top: 10px; }
+.pk-dock-pill[data-side="top"] { left: 50%; top: 10px; transform: translateX(-50%); }
+.pk-dock-pill[data-side="bottom"] { left: 50%; bottom: 10px; transform: translateX(-50%); }
+
+/* right edge and floating towards the right: menus open to the left */
+.vesta-dock.pk-fly-left > .vesta-item > .vesta-flyout, .vesta-dock.pk-fly-left .pk-rail > .vesta-item > .vesta-flyout,
+.vesta-dock.pk-fly-left .pk-dock-view > .vesta-item > .vesta-flyout, .vesta-dock.pk-fly-left [data-vesta-item="measure"] > .vesta-flyout {
+  left: auto; right: calc(100% + 8px);
+}
+
+/* top / bottom: one row, groups split by short vertical rules, menus open below / above */
+.vesta-dock.pk-dock-horizontal { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; padding: 5px 6px; gap: 2px; }
+.vesta-dock.pk-dock-horizontal .pk-dock-grip { grid-column: auto; flex-direction: column; justify-content: center; gap: 6px; width: 16px; height: 42px; padding: 0; }
+.vesta-dock.pk-dock-horizontal .pk-grip-dots { width: 8px; height: 22px; background-size: 4px 5.5px; }
+.vesta-dock.pk-dock-horizontal .vesta-sep { grid-column: auto; width: 1px; height: 30px; margin: 0 4px; background: linear-gradient(180deg, transparent, var(--vd-border) 20%, var(--vd-border) 80%, transparent); }
+.vesta-dock.pk-dock-horizontal .pk-rail [data-rail="edit"] { grid-column: auto; width: auto; padding: 0 10px; height: 42px; }
+.vesta-dock.pk-dock-horizontal .vesta-triad { display: none; }
+.vesta-dock.pk-dock-horizontal > .vesta-item > .vesta-flyout, .vesta-dock.pk-dock-horizontal .pk-rail > .vesta-item > .vesta-flyout,
+.vesta-dock.pk-dock-horizontal .pk-dock-view > .vesta-item > .vesta-flyout, .vesta-dock.pk-dock-horizontal [data-vesta-item="measure"] > .vesta-flyout {
+  left: var(--fly-left, 0px); right: auto; top: calc(100% + 8px); bottom: auto;
+}
+.vesta-dock[data-side="bottom"] > .vesta-item > .vesta-flyout, .vesta-dock[data-side="bottom"] .pk-rail > .vesta-item > .vesta-flyout,
+.vesta-dock[data-side="bottom"] .pk-dock-view > .vesta-item > .vesta-flyout, .vesta-dock[data-side="bottom"] [data-vesta-item="measure"] > .vesta-flyout {
+  top: auto; bottom: calc(100% + 8px);
+}
+.vesta-dock.pk-dock-horizontal.vesta-compact { gap: 1px; }
+.vesta-dock.pk-dock-horizontal.vesta-compact .pk-dock-grip { height: 30px; }
+@media (prefers-reduced-motion: reduce) { .vesta-dock { transition: none; } }
+
+/* the Move flyout stays compact beside the toolbar: the hint lives behind its “?” */
+.pk-rail-move > .pk-rail-fly { width: 248px; max-height: min(400px, 68vh); overflow: auto; }
+.pk-rail-move [data-mpanel="translate"] > .pk-shift-hint { display: none; }

@@ -270,3 +270,33 @@ export function getPseudosForElement(sym) {
   const s = sym.charAt(0).toUpperCase() + sym.slice(1).toLowerCase();
   return PSEUDOPOTENTIALS.filter(p => p.startsWith(s + '.') || p.startsWith(s + '_'));
 }
+
+/**
+ * Starting choice: the PBE PAW variant that the pslibrary author suggests for everyday use
+ * (A. Dal Corso, https://people.sissa.it/~dalcorso/PP_list.html, read 2026-12-25). Version 1.0.0 unless given.
+ * Co, Mn and Tc are set below: the author reports problems with their 1.0.0 spn files (Co and Tc do not work with PBE).
+ * It keeps every element on the same functional; it is not a tested choice for a given material.
+ */
+const SUGGESTED = {
+  '': 'H He', sl: 'Li Be', n: 'B C N O F Ne Fe Ni Ge As Se Br Pd Ag Cd Sb Te I Ir:0.2.3 Pt Au Hg',
+  nl: 'Al Si P S Cl Ar', spnl: 'Na Mg V Cs', dn: 'Cu Zn Kr In Sn Xe Tl Pb Bi Po At Rn', dnl: 'Ga',
+  spn: 'K Ca Sc Ti Cr Rb Sr Y Zr Nb Mo Ru Rh Ba Eu Yb Hf Ta W Re Os',
+  spfn: 'La Ac Th Pa U Np Pu', spdn: 'Ce Pr Nd Pm Sm Gd Tb Dy Ho Er Tm Lu Fr Ra',
+};
+const SUGGESTED_FILE = { ...Object.fromEntries(Object.entries(SUGGESTED).flatMap(([variant, list]) => list.split(' ').map(item => {
+  const [el, version = '1.0.0'] = item.split(':');
+  return [el, `${el}.pbe-${variant ? `${variant}-` : ''}kjpaw_psl.${version}.UPF`];
+}))),
+  Mn: 'Mn.pbe-spn-rrkjus_psl.0.3.1.UPF',   // suggested version; only its ultrasoft form is in the catalogue
+  Co: 'Co.pbe-spn-kjpaw_psl.0.3.1.UPF',    // suggested: n 0.3.1, not in the catalogue
+  Tc: 'Tc.pbe-mt_fhi.UPF',                 // suggested: spn 0.3.0, not in the catalogue
+};
+
+/** The file used until the user picks one: the suggested PBE PAW file, else another PBE file, else the first in the list. */
+export function defaultPseudo(sym) {
+  const files = getPseudosForElement(sym), el = sym ? sym.charAt(0).toUpperCase() + sym.slice(1).toLowerCase() : '';
+  if (files.includes(SUGGESTED_FILE[el])) return SUGGESTED_FILE[el];
+  const pbe = files.filter(f => /^[A-Z][a-z]?[._]pbe[-_]/i.test(f));
+  return pbe.find(f => /kjpaw_psl\.1\.0\.0/.test(f)) || pbe[0] || files[0];
+}
+export const suggestedPseudoFiles = () => ({ ...SUGGESTED_FILE });

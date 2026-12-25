@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Undo / redo and project files",
+  "scopeNote": "The shared undo stack and project-file format, and the builder project. What each page puts into its snapshots is checked in the browser, not here.",
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:29.626Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "summary": {
+    "cases": 5,
+    "tools": 7,
+    "randomSteps": 800,
+    "rules": 43,
+    "passed": 43,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "Undo rules",
+      "rule": "a restored state that only differs in key order is not a new step (redo stays)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Undo stack",
+      "rule": "400 random edits, undos and redos follow the reference history (limit 100 steps)",
+      "status": "pass",
+      "detail": "100 steps kept"
+    },
+    {
+      "scope": "Undo stack",
+      "rule": "400 random edits, undos and redos follow the reference history (limit 8 steps)",
+      "status": "pass",
+      "detail": "8 steps kept"
+    },
+    {
+      "scope": "Undo stack",
+      "rule": "an unchanged state is not recorded",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Undo stack",
+      "rule": "restoring a state does not add a step",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Undo stack",
+      "rule": "a new edit after undo clears the redo steps",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Undo stack",
+      "rule": "the limit keeps the newest 5 states (4 undo steps)",
+      "status": "pass",
+      "detail": "4 undos → {\"n\":15}"
+    },
+    {
+      "scope": "Undo stack",
+      "rule": "buttons are told about every change (onChange)",
+      "status": "pass",
+      "detail": "21 calls"
+    },
+    {
+      "scope": "Undo stack",
+      "rule": "a pending (debounced) edit becomes its own step before undo",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Undo stack",
+      "rule": "a debounced edit is recorded after its pause",
+      "status": "pass",
+      "detail": "2 states"
+    },
+    {
+      "scope": "Undo stack",
+      "rule": "snapshots are copies: changing a restored state does not change the history",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Intermediate Maker: round trip keeps nested data, numbers and text exactly",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Intermediate Maker: file says what it is (format, tool, tool name, version, date; extension .pkintermediates.json)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Intermediate Maker: opening its file in any other tool names the right tool",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Custom Pathway Designer: round trip keeps nested data, numbers and text exactly",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Custom Pathway Designer: file says what it is (format, tool, tool name, version, date; extension .pkpathway.json)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Custom Pathway Designer: opening its file in any other tool names the right tool",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "DOS Plotter: round trip keeps nested data, numbers and text exactly",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "DOS Plotter: file says what it is (format, tool, tool name, version, date; extension .pkdos.json)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "DOS Plotter: opening its file in any other tool names the right tool",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Powder XRD Simulator: round trip keeps nested data, numbers and text exactly",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Powder XRD Simulator: file says what it is (format, tool, tool name, version, date; extension .pkxrd.json)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Powder XRD Simulator: opening its file in any other tool names the right tool",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Multi-structure generator: round trip keeps nested data, numbers and text exactly",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Multi-structure generator: file says what it is (format, tool, tool name, version, date; extension .pkvariants.json)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Multi-structure generator: opening its file in any other tool names the right tool",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Surface & Molecule Builder: round trip keeps nested data, numbers and text exactly",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Surface & Molecule Builder: file says what it is (format, tool, tool name, version, date; extension .pkbuilder.json)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "Surface & Molecule Builder: opening its file in any other tool names the right tool",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "PDOS Analyzer: round trip keeps nested data, numbers and text exactly",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "PDOS Analyzer: file says what it is (format, tool, tool name, version, date; extension .pkpdos.json)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "PDOS Analyzer: opening its file in any other tool names the right tool",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "older formats are recognised: Gallery session, Free Energy project, Image Studio project and template",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "not JSON, other JSON, empty data and a cut-off file are refused with a readable message",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "extensions are different for every tool",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "an unknown tool cannot write a project",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "projectOwner names the tool of a project object",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Builder project",
+      "rule": "two windows, the layout, selections and measurements come back",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Builder project",
+      "rule": "slab: every position and the cell are bit-for-bit the same",
+      "status": "pass",
+      "detail": "max shift 0 Å"
+    },
+    {
+      "scope": "Builder project",
+      "rule": "slab: fixed atoms, hidden bonds, the bulk reference for passivation and sources are kept",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Builder project",
+      "rule": "molecule: explicit bonds and their orders are kept",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Builder project",
+      "rule": "the restored slab writes the same QE input as the original",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Builder project",
+      "rule": "a single-structure project (first version of the builder) still opens",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "cases": [
+    {
+      "case": "undo-key-order",
+      "rules": 1,
+      "runtime_ms": 0.169
+    },
+    {
+      "case": "undo-random-walk",
+      "rules": 2,
+      "runtime_ms": 1.526
+    },
+    {
+      "case": "undo-rules",
+      "rules": 8,
+      "runtime_ms": 61.025
+    },
+    {
+      "case": "project-files",
+      "rules": 26,
+      "runtime_ms": 1.537
+    },
+    {
+      "case": "builder-project",
+      "rules": 6,
+      "runtime_ms": 13.465
+    }
+  ]
+}

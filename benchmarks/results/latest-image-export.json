@@ -1,0 +1,855 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Structure Image Studio — figure files (PNG/JPEG/TIFF), print sizes, surface slabs and values files",
+  "scopeNote": "WebGL rendering itself needs a browser and is not part of this headless suite; it is checked separately in browser tests during development.",
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:13.277Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "summary": {
+    "images": 4,
+    "imageFormats": 3,
+    "slabCells": 15,
+    "rules": 128,
+    "passed": 128,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "PNG",
+      "rule": "72 DPI stored",
+      "status": "pass",
+      "detail": "1 pHYs chunk(s)"
+    },
+    {
+      "scope": "PNG",
+      "rule": "72 DPI: every chunk CRC valid (zlib)",
+      "status": "pass",
+      "detail": "IHDR pHYs IDAT IEND"
+    },
+    {
+      "scope": "PNG",
+      "rule": "72 DPI: pixels unchanged",
+      "status": "pass",
+      "detail": "IDAT inflates to the same rows"
+    },
+    {
+      "scope": "PNG",
+      "rule": "150 DPI stored",
+      "status": "pass",
+      "detail": "1 pHYs chunk(s)"
+    },
+    {
+      "scope": "PNG",
+      "rule": "150 DPI: every chunk CRC valid (zlib)",
+      "status": "pass",
+      "detail": "IHDR pHYs IDAT IEND"
+    },
+    {
+      "scope": "PNG",
+      "rule": "150 DPI: pixels unchanged",
+      "status": "pass",
+      "detail": "IDAT inflates to the same rows"
+    },
+    {
+      "scope": "PNG",
+      "rule": "300 DPI stored",
+      "status": "pass",
+      "detail": "1 pHYs chunk(s)"
+    },
+    {
+      "scope": "PNG",
+      "rule": "300 DPI: every chunk CRC valid (zlib)",
+      "status": "pass",
+      "detail": "IHDR pHYs IDAT IEND"
+    },
+    {
+      "scope": "PNG",
+      "rule": "300 DPI: pixels unchanged",
+      "status": "pass",
+      "detail": "IDAT inflates to the same rows"
+    },
+    {
+      "scope": "PNG",
+      "rule": "600 DPI stored",
+      "status": "pass",
+      "detail": "1 pHYs chunk(s)"
+    },
+    {
+      "scope": "PNG",
+      "rule": "600 DPI: every chunk CRC valid (zlib)",
+      "status": "pass",
+      "detail": "IHDR pHYs IDAT IEND"
+    },
+    {
+      "scope": "PNG",
+      "rule": "600 DPI: pixels unchanged",
+      "status": "pass",
+      "detail": "IDAT inflates to the same rows"
+    },
+    {
+      "scope": "PNG",
+      "rule": "1200 DPI stored",
+      "status": "pass",
+      "detail": "1 pHYs chunk(s)"
+    },
+    {
+      "scope": "PNG",
+      "rule": "1200 DPI: every chunk CRC valid (zlib)",
+      "status": "pass",
+      "detail": "IHDR pHYs IDAT IEND"
+    },
+    {
+      "scope": "PNG",
+      "rule": "1200 DPI: pixels unchanged",
+      "status": "pass",
+      "detail": "IDAT inflates to the same rows"
+    },
+    {
+      "scope": "PNG",
+      "rule": "re-saving replaces the old resolution",
+      "status": "pass",
+      "detail": "300.00 DPI"
+    },
+    {
+      "scope": "JPEG",
+      "rule": "72 DPI in existing JFIF header",
+      "status": "pass",
+      "detail": "unit 1, 72×72"
+    },
+    {
+      "scope": "JPEG",
+      "rule": "72 DPI: JFIF header added when missing",
+      "status": "pass",
+      "detail": "28 bytes"
+    },
+    {
+      "scope": "JPEG",
+      "rule": "300 DPI in existing JFIF header",
+      "status": "pass",
+      "detail": "unit 1, 300×300"
+    },
+    {
+      "scope": "JPEG",
+      "rule": "300 DPI: JFIF header added when missing",
+      "status": "pass",
+      "detail": "28 bytes"
+    },
+    {
+      "scope": "JPEG",
+      "rule": "600 DPI in existing JFIF header",
+      "status": "pass",
+      "detail": "unit 1, 600×600"
+    },
+    {
+      "scope": "JPEG",
+      "rule": "600 DPI: JFIF header added when missing",
+      "status": "pass",
+      "detail": "28 bytes"
+    },
+    {
+      "scope": "JPEG",
+      "rule": "1200 DPI in existing JFIF header",
+      "status": "pass",
+      "detail": "unit 1, 1200×1200"
+    },
+    {
+      "scope": "JPEG",
+      "rule": "1200 DPI: JFIF header added when missing",
+      "status": "pass",
+      "detail": "28 bytes"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "flat-white-64 lzw: size and samples",
+      "status": "pass",
+      "detail": "64×64, 3 samples"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "flat-white-64 lzw: 600 DPI in inches",
+      "status": "pass",
+      "detail": "600×600"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "flat-white-64 lzw: every pixel decodes exactly",
+      "status": "pass",
+      "detail": "independent LZW decoder + predictor"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "flat-white-64 lzw +alpha: size and samples",
+      "status": "pass",
+      "detail": "64×64, 4 samples"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "flat-white-64 lzw +alpha: 600 DPI in inches",
+      "status": "pass",
+      "detail": "600×600"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "flat-white-64 lzw +alpha: every pixel decodes exactly",
+      "status": "pass",
+      "detail": "independent LZW decoder + predictor"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "flat-white-64 none: size and samples",
+      "status": "pass",
+      "detail": "64×64, 3 samples"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "flat-white-64 none: 600 DPI in inches",
+      "status": "pass",
+      "detail": "600×600"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "flat-white-64 none: every pixel decodes exactly",
+      "status": "pass",
+      "detail": "raw strips"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "gradient-300x200 lzw: size and samples",
+      "status": "pass",
+      "detail": "300×200, 3 samples"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "gradient-300x200 lzw: 600 DPI in inches",
+      "status": "pass",
+      "detail": "600×600"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "gradient-300x200 lzw: every pixel decodes exactly",
+      "status": "pass",
+      "detail": "independent LZW decoder + predictor"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "gradient-300x200 lzw +alpha: size and samples",
+      "status": "pass",
+      "detail": "300×200, 4 samples"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "gradient-300x200 lzw +alpha: 600 DPI in inches",
+      "status": "pass",
+      "detail": "600×600"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "gradient-300x200 lzw +alpha: every pixel decodes exactly",
+      "status": "pass",
+      "detail": "independent LZW decoder + predictor"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "gradient-300x200 none: size and samples",
+      "status": "pass",
+      "detail": "300×200, 3 samples"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "gradient-300x200 none: 600 DPI in inches",
+      "status": "pass",
+      "detail": "600×600"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "gradient-300x200 none: every pixel decodes exactly",
+      "status": "pass",
+      "detail": "raw strips"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "noise-257x129 lzw: size and samples",
+      "status": "pass",
+      "detail": "257×129, 3 samples"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "noise-257x129 lzw: 600 DPI in inches",
+      "status": "pass",
+      "detail": "600×600"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "noise-257x129 lzw: every pixel decodes exactly",
+      "status": "pass",
+      "detail": "independent LZW decoder + predictor"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "noise-257x129 lzw +alpha: size and samples",
+      "status": "pass",
+      "detail": "257×129, 4 samples"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "noise-257x129 lzw +alpha: 600 DPI in inches",
+      "status": "pass",
+      "detail": "600×600"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "noise-257x129 lzw +alpha: every pixel decodes exactly",
+      "status": "pass",
+      "detail": "independent LZW decoder + predictor"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "noise-257x129 none: size and samples",
+      "status": "pass",
+      "detail": "257×129, 3 samples"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "noise-257x129 none: 600 DPI in inches",
+      "status": "pass",
+      "detail": "600×600"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "noise-257x129 none: every pixel decodes exactly",
+      "status": "pass",
+      "detail": "raw strips"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "transparent-atoms-160 lzw: size and samples",
+      "status": "pass",
+      "detail": "160×160, 3 samples"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "transparent-atoms-160 lzw: 600 DPI in inches",
+      "status": "pass",
+      "detail": "600×600"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "transparent-atoms-160 lzw: every pixel decodes exactly",
+      "status": "pass",
+      "detail": "independent LZW decoder + predictor"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "transparent-atoms-160 lzw +alpha: size and samples",
+      "status": "pass",
+      "detail": "160×160, 4 samples"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "transparent-atoms-160 lzw +alpha: 600 DPI in inches",
+      "status": "pass",
+      "detail": "600×600"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "transparent-atoms-160 lzw +alpha: every pixel decodes exactly",
+      "status": "pass",
+      "detail": "independent LZW decoder + predictor"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "transparent-atoms-160 none: size and samples",
+      "status": "pass",
+      "detail": "160×160, 3 samples"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "transparent-atoms-160 none: 600 DPI in inches",
+      "status": "pass",
+      "detail": "600×600"
+    },
+    {
+      "scope": "TIFF",
+      "rule": "transparent-atoms-160 none: every pixel decodes exactly",
+      "status": "pass",
+      "detail": "raw strips"
+    },
+    {
+      "scope": "Print size",
+      "rule": "single at 300 DPI",
+      "status": "pass",
+      "detail": "980×735 px (8.3 cm)"
+    },
+    {
+      "scope": "Print size",
+      "rule": "single at 600 DPI",
+      "status": "pass",
+      "detail": "1961×1470 px (8.3 cm)"
+    },
+    {
+      "scope": "Print size",
+      "rule": "onehalf at 300 DPI",
+      "status": "pass",
+      "detail": "1417×1063 px (12 cm)"
+    },
+    {
+      "scope": "Print size",
+      "rule": "onehalf at 600 DPI",
+      "status": "pass",
+      "detail": "2835×2126 px (12 cm)"
+    },
+    {
+      "scope": "Print size",
+      "rule": "double at 300 DPI",
+      "status": "pass",
+      "detail": "2020×1515 px (17.1 cm)"
+    },
+    {
+      "scope": "Print size",
+      "rule": "double at 600 DPI",
+      "status": "pass",
+      "detail": "4039×3030 px (17.1 cm)"
+    },
+    {
+      "scope": "Print size",
+      "rule": "slide at 300 DPI",
+      "status": "pass",
+      "detail": "3000×1688 px (25.4 cm)"
+    },
+    {
+      "scope": "Print size",
+      "rule": "slide at 600 DPI",
+      "status": "pass",
+      "detail": "6000×3375 px (25.4 cm)"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (1 0 0): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "8 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (1 0 0): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (1 0 0): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 5.64020 Å, c·n = 5.64020 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (1 1 0): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "8 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (1 1 0): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (1 1 0): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 3.98822 Å, c·n = 3.98822 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (1 1 1): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "8 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (1 1 1): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (1 1 1): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 3.25637 Å, c·n = 3.25637 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (2 1 1): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "8 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (2 1 1): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (2 1 1): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 2.30260 Å, c·n = 2.30260 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (0 0 1): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "8 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (0 0 1): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "NaCl (0 0 1): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 5.64020 Å, c·n = 5.64020 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (1 0 0): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "6 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (1 0 0): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (1 0 0): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 4.59400 Å, c·n = 4.59400 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (1 1 0): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "6 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (1 1 0): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (1 1 0): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 3.24845 Å, c·n = 3.24845 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (1 1 1): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "6 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (1 1 1): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (1 1 1): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 2.18752 Å, c·n = 2.18752 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (2 1 1): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "6 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (2 1 1): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (2 1 1): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 1.68760 Å, c·n = 1.68760 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (0 0 1): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "6 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (0 0 1): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "rutile (0 0 1): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 2.95900 Å, c·n = 2.95900 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (1 0 0): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "4 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (1 0 0): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (1 0 0): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 2.81458 Å, c·n = 2.81458 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (1 1 0): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "4 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (1 1 0): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (1 1 0): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 1.62500 Å, c·n = 1.62500 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (1 1 1): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "4 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (1 1 1): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (1 1 1): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 1.55129 Å, c·n = 1.55129 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (2 1 1): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "4 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (2 1 1): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (2 1 1): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 1.04231 Å, c·n = 1.04231 Å"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (0 0 1): same volume and atom count as bulk",
+      "status": "pass",
+      "detail": "4 atoms"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (0 0 1): surface vectors lie in the plane",
+      "status": "pass",
+      "detail": "a·n = b·n = 0"
+    },
+    {
+      "scope": "Slab",
+      "rule": "hexagonal (0 0 1): stacking height and layer spacing equal d(hkl)",
+      "status": "pass",
+      "detail": "d = 5.21000 Å, c·n = 5.21000 Å"
+    },
+    {
+      "scope": "Values file",
+      "rule": "Bader ACF.dat uses the CHARGE column",
+      "status": "pass",
+      "detail": "[10.21,6.9]"
+    },
+    {
+      "scope": "Values file",
+      "rule": "plain column",
+      "status": "pass",
+      "detail": "[1.5,-0.7,0.2]"
+    },
+    {
+      "scope": "Values file",
+      "rule": "word heading does not shift values",
+      "status": "pass",
+      "detail": "[1.5,-0.7]"
+    },
+    {
+      "scope": "Values file",
+      "rule": "# heading and comments skipped",
+      "status": "pass",
+      "detail": "[1.5,-0.7]"
+    },
+    {
+      "scope": "Values file",
+      "rule": "atom number + value",
+      "status": "pass",
+      "detail": "[1.5,-0.7]"
+    },
+    {
+      "scope": "Values file",
+      "rule": "atom number + element + value",
+      "status": "pass",
+      "detail": "[1.5,-0.7]"
+    },
+    {
+      "scope": "Values file",
+      "rule": "comma separated",
+      "status": "pass",
+      "detail": "[1.5,-0.7]"
+    },
+    {
+      "scope": "Values file",
+      "rule": "missing atoms stay empty",
+      "status": "pass",
+      "detail": "[1.5,null,0.2]"
+    },
+    {
+      "scope": "Values file",
+      "rule": "file without numbers is rejected",
+      "status": "pass",
+      "detail": "error shown to the user"
+    },
+    {
+      "scope": "Element key",
+      "rule": "boxes keep their place and size relative to the picture at 1000 px and at 3543 px (30 cm at 300 DPI)",
+      "status": "pass",
+      "detail": "largest difference 6.21e-7 of the frame"
+    },
+    {
+      "scope": "Element key",
+      "rule": "arranged as a row: boxes left to right without overlapping",
+      "status": "pass"
+    },
+    {
+      "scope": "Element key",
+      "rule": "arranged as a column in the top-right corner: top to bottom, inside the frame, no overlap",
+      "status": "pass"
+    },
+    {
+      "scope": "Element key",
+      "rule": "ball size follows the atoms: radius in Å × px per Å, the same fraction of the frame at any size",
+      "status": "pass"
+    },
+    {
+      "scope": "Element key",
+      "rule": "Figure Maker key: known elements only (Fe N C O), one ball + one symbol each, as one group",
+      "status": "pass"
+    },
+    {
+      "scope": "Element key",
+      "rule": "Figure Maker key: a row goes left to right, a column top to bottom on one line",
+      "status": "pass"
+    }
+  ],
+  "cases": [
+    {
+      "case": "png-dpi",
+      "format": "PNG",
+      "images": 1,
+      "checks": 16,
+      "runtime_ms": 14.61
+    },
+    {
+      "case": "jpeg-dpi",
+      "format": "JPEG",
+      "images": 2,
+      "checks": 8,
+      "runtime_ms": 0.133
+    },
+    {
+      "case": "tiff-flat-white-64",
+      "format": "TIFF",
+      "images": 1,
+      "checks": 9,
+      "lzw_compression_ratio": 24.82,
+      "runtime_ms": 8.182
+    },
+    {
+      "case": "tiff-gradient-300x200",
+      "format": "TIFF",
+      "images": 1,
+      "checks": 9,
+      "lzw_compression_ratio": 52.45,
+      "runtime_ms": 64.382
+    },
+    {
+      "case": "tiff-noise-257x129",
+      "format": "TIFF",
+      "images": 1,
+      "checks": 9,
+      "lzw_compression_ratio": 0.73,
+      "runtime_ms": 54.598
+    },
+    {
+      "case": "tiff-transparent-atoms-160",
+      "format": "TIFF",
+      "images": 1,
+      "checks": 9,
+      "lzw_compression_ratio": 54.86,
+      "runtime_ms": 9.319
+    },
+    {
+      "case": "print-sizes",
+      "format": "size presets",
+      "images": 0,
+      "checks": 8,
+      "runtime_ms": 0.39
+    },
+    {
+      "case": "slabs",
+      "format": "slab cells",
+      "images": 0,
+      "checks": 45,
+      "runtime_ms": 61.351
+    },
+    {
+      "case": "values-files",
+      "format": "values files",
+      "images": 0,
+      "checks": 9,
+      "runtime_ms": 0.741
+    }
+  ]
+}

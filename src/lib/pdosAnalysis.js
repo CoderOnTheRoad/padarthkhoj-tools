@@ -302,14 +302,29 @@ function safeFilenamePart(value) {
   return String(value).trim().replace(/\.pdos_atm#.*$/i, '').replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'pdos';
 }
 
-export function buildPdosExportFilename({ sourceFilenames = [], selectionMode = 'all', atomNumbers = [], species = [], orbitals = [], extension = 'csv' } = {}) {
+/** Compact atom list for a filename: 1-3_7 (many atoms: "<n>atoms"). */
+function atomPart(numbers) {
+  const sorted = [...new Set(numbers)].sort((a, b) => a - b);
+  if (!sorted.length) return 'selected';
+  const parts = [];
+  for (let i = 0; i < sorted.length; i += 1) {
+    let j = i; while (j + 1 < sorted.length && sorted[j + 1] === sorted[j] + 1) j += 1;
+    parts.push(j > i ? `${sorted[i]}-${sorted[j]}` : `${sorted[i]}`); i = j;
+  }
+  const text = parts.join('_');
+  return text.length > 40 ? `${sorted.length}atoms` : text;
+}
+
+export function buildPdosExportFilename({ sourceFilenames = [], selectionMode = 'all', atomNumbers = [], species = [], orbitals = [], extension = 'csv', spin = '', groupsOnly = false } = {}) {
   const sources = [...new Set(sourceFilenames.map(safeFilenamePart))];
   const source = sources.length === 1 ? sources[0] : sources.length > 1 ? `${sources[0]}_plus_${sources.length - 1}` : 'padarthkhoj';
   let selection = 'all_atoms';
-  if (selectionMode === 'species') selection = `species_${species.map(safeFilenamePart).join('_') || 'selected'}`;
-  else if (selectionMode === 'manual' || selectionMode === 'detected') selection = `atoms_${atomNumbers.join('_') || 'selected'}`;
+  if (groupsOnly) selection = 'groups';
+  else if (selectionMode === 'species') selection = `species_${species.map(safeFilenamePart).join('_') || 'selected'}`;
+  else if (selectionMode === 'manual' || selectionMode === 'detected' || selectionMode === 'visual') selection = `atoms_${atomPart(atomNumbers)}`;
   const orbital = orbitals.length ? orbitals.map(safeFilenamePart).join('_') : 'all_orbitals';
-  return `${source}_${selection}_${orbital}_pdos.${safeFilenamePart(extension)}`;
+  const spinPart = spin ? `_${safeFilenamePart(spin)}` : '';
+  return `${source}_${selection}_${orbital}${spinPart}_pdos.${safeFilenamePart(extension)}`;
 }
 
 export { ORBITAL_COMPONENTS };

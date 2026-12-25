@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { ELEMENTS } from '../data/elements.js';
 import { disposeBonding, setBondStructure, setupBonding } from '../lib/bonding.js';
 import { setupUnitCellVisibility } from '../lib/unitCellVisibility.js';
+import { afterBuildStructure, applyVestaTheme, createAtomMesh, disposeVestaStyle, setupVestaStyle } from '../lib/vestaStyle.js';
 import { clearPeriodicEdgeAtoms, disposePeriodicEdgeAtoms, periodicAtomTargets, setupPeriodicEdgeAtoms, syncPeriodicEdgeAtoms } from '../lib/periodicEdgeAtoms.js';
 
 export class ThreeViewer {
@@ -27,6 +28,7 @@ export class ThreeViewer {
     setupBonding(this);
     setupUnitCellVisibility(this);
     setupPeriodicEdgeAtoms(this);
+    setupVestaStyle(this);
     this.resizeRenderer();
     this._animate();
   }
@@ -80,7 +82,8 @@ export class ThreeViewer {
     });
     this.canvas.addEventListener('mouseup', () => { this.mouse.down = false; this.mouse.rdown = false; });
     this.canvas.addEventListener('wheel', e => {
-      this.sphericalRot.r = Math.max(3, Math.min(200, this.sphericalRot.r + e.deltaY * 0.04));
+      const k = this.vesta?.distanceScale || 1;
+      this.sphericalRot.r = Math.max(3 * k, Math.min(200 * k, this.sphericalRot.r + e.deltaY * 0.04 * k));
       this._updateCamera();
     }, { passive: true });
     this.canvas.addEventListener('click', e => {
@@ -157,7 +160,7 @@ export class ThreeViewer {
       mesh.material.specular?.setHex(this.isLight ? 0x777777 : 0x444444);
       mesh.material.needsUpdate = true;
     });
-    if (this.chemicalBondObject?.material) {
+    if (this.chemicalBondObject?.material && !this.chemicalBondObject.userData.vestaBonds) {
       this.chemicalBondObject.material.color.setHex(this.isLight ? 0x64748b : 0x9ca3af);
       this.chemicalBondObject.material.opacity = this.isLight ? 0.8 : 0.7;
     }
@@ -165,9 +168,11 @@ export class ThreeViewer {
     this.bondLines.forEach(line => {
       line.material.color.setHex(boxColor);
     });
+    applyVestaTheme(this);
   }
 
-  buildStructure(cifData) {
+  /** keepView: same camera and centre as before (after moving or deleting atoms), so the view does not jump. */
+  buildStructure(cifData, { keepView = false } = {}) {
     clearPeriodicEdgeAtoms(this);
     this.atomMeshes.forEach(m => this.scene.remove(m));
     this.bondLines.forEach(l => this.scene.remove(l));
@@ -178,22 +183,24 @@ export class ThreeViewer {
     this.selectedMeshIndices.clear();
 
     const { cell, atoms, mat } = cifData;
+    this.studioSource = { mat, atoms: atoms.map(a => ({ el: a.sym, x: a.x, y: a.y, z: a.z, fx: a.fx, fy: a.fy, fz: a.fz })), name: cifData.name || cifData.filename };
     const n = atoms.length || 1;
     let cx = 0, cy = 0, cz = 0;
-    atoms.forEach(a => { cx += a.x; cy += a.y; cz += a.z; });
-    cx /= n; cy /= n; cz /= n;
+    if (keepView && this._centre) ({ x: cx, y: cy, z: cz } = this._centre);
+    else {
+      atoms.forEach(a => { cx += a.x; cy += a.y; cz += a.z; });
+      cx /= n; cy /= n; cz /= n;
+    }
+    this._centre = { x: cx, y: cy, z: cz };
 
     this._drawCellBox(mat, cx, cy, cz);
 
     atoms.forEach((atom, idx) => {
-      const el = ELEMENTS[atom.sym] || { r: 1.0, color: '#aaaaaa' };
+      const el = ELEMENTS[atom.sym] || { r: 1.0 };
       const radius = Math.min(el.r * 0.6, 0.8);
-      const mesh = new THREE.Mesh(
-        new THREE.SphereGeometry(radius, 16, 12),
-        new THREE.MeshPhongMaterial({ color: new THREE.Color(el.color), shininess: this.isLight ? 105 : 80, specular: new THREE.Color(this.isLight ? 0x777777 : 0x444444) })
-      );
+      const mesh = createAtomMesh(this, atom.sym, radius);
       mesh.position.set(atom.x - cx, atom.y - cy, atom.z - cz);
-      mesh.userData = { atomIdx: idx };
+      mesh.userData.atomIdx = idx;
       this.scene.add(mesh);
       this.atomMeshes.push(mesh);
 
@@ -203,6 +210,7 @@ export class ThreeViewer {
         const cageMat = new THREE.LineBasicMaterial({ color: 0xff3366, transparent: true, opacity: 0.6 });
         const cage = new THREE.LineSegments(cageGeo, cageMat);
         cage.position.copy(mesh.position);
+        cage.visible = this.vesta?.style !== 'wire';
         this.scene.add(cage);
         this.fixedCages.push(cage);
       }
@@ -214,10 +222,13 @@ export class ThreeViewer {
       frac: Number.isFinite(atom.fx) ? { x:atom.fx, y:atom.fy, z:atom.fz } : null,
     })), mat, { x:cx, y:cy, z:cz });
 
-    const maxDim = Math.max(cell.a, cell.b, cell.c);
-    this.sphericalRot.r = maxDim * 2.5;
-    this.panOffset = { x: 0, y: 0 };
+    if (!keepView) {
+      const maxDim = Math.max(cell.a, cell.b, cell.c);
+      this.sphericalRot.r = maxDim * 2.5;
+      this.panOffset = { x: 0, y: 0 };
+    }
     this._updateCamera();
+    afterBuildStructure(this, { keepView });
   }
 
   _drawCellBox(mat, cx, cy, cz) {
@@ -278,6 +289,7 @@ export class ThreeViewer {
     if (this._resizeObserver) this._resizeObserver.disconnect();
     disposePeriodicEdgeAtoms(this);
     disposeBonding(this);
+    disposeVestaStyle(this);
     this.renderer.dispose();
   }
 }

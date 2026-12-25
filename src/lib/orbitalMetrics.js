@@ -1,9 +1,12 @@
 import JSZip from 'jszip';
+import { DEFAULT_INTEGRAL_NAME, integralNote, integralTerms } from './integralName.js';
 import { getDosFillPoints, parseDosCsv } from './scientificDosPlot.js';
 
-export const orbitalMetricLabel = type => type === 'centre' ? 'DOS centre' : 'Integrated spectral weight (occupancy-like)';
-
-export const spectralWeightInterpretation = 'Integrated spectral weight is not automatically an electron count. Its interpretation depends on DOS normalization, spin convention, orbital projection and energy window. No Fermi–Dirac occupation factor is applied automatically.';
+/** v1.0.0 exports call the total column LDOS…, v2.0.0 exports total…: the same data. */
+const otherTotalName=name=>{const m=/^(LDOS|total)((?:_up|_down)?)$/.exec(String(name));return m?`${m[1]==='LDOS'?'total':'LDOS'}${m[2]}`:null;};
+/** The column with this exact name, else the uploaded total column under its other name. */
+export function findSourceColumn(columns,name){return columns.find(column=>column.name===name)||(otherTotalName(name)?columns.find(column=>!column.energy&&!column.derived&&column.name===otherTotalName(name)):undefined);}
+export const orbitalMetricLabel=(type,integralName=DEFAULT_INTEGRAL_NAME)=>type==='centre'?'DOS centre':integralTerms(integralName).label;
 
 export function columnLetter(index) {
   let result='';
@@ -48,14 +51,14 @@ export function calculateOrbitalMetric(dataset,metric) {
   // Named metrics are semantic. Never substitute a different orbital merely
   // because it occupies the same spreadsheet position in another PDOS file.
   const column=metric.sourceName
-    ?dataset.columns.find(item=>item.name===metric.sourceName)
+    ?findSourceColumn(dataset.columns,metric.sourceName)
     :(metric.sourceLetter?dataset.columns.find(item=>item.letter===metric.sourceLetter):null);
   if(!column||column.energy||column.values.some(value=>value===null||!Number.isFinite(value)))return {value:null,status:'missing source column'};
   const points=getDosFillPoints(dataset.energy,column.values,Boolean(metric.rangeEnabled),metric.xMin??'',metric.xMax??'');
   if(points.length<2)return {value:null,status:'empty or invalid range'};
   let area=0,moment=0;for(let index=1;index<points.length;index+=1){const left=points[index-1],right=points[index],dx=right.x-left.x;area+=dx*(left.y+right.y)/2;moment+=dx*(left.x*left.y+right.x*right.y)/2;}
-  if(metric.type==='centre'){if(Math.abs(area)<1e-14)return {value:null,status:'zero integrated weight'};return {value:moment/area,status:'ok'};}
-  return {value:area,status:'ok'};
+  if(metric.type==='centre'){if(Math.abs(area)<1e-14)return {value:null,status:'zero integrated weight'};return {value:moment/area,status:'ok',from:points[0].x,to:points.at(-1).x};}
+  return {value:area,status:'ok',from:points[0].x,to:points.at(-1).x};
 }
 
 export function evaluateMetrics(datasets,metrics) {
@@ -71,9 +74,13 @@ const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;'
 const xcell=(value,row,col)=>{const ref=`${columnLetter(col)}${row}`;return typeof value==='number'?`<c r="${ref}"><v>${value}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t>${esc(value)}</t></is></c>`;};
 const worksheet=rows=>`<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" state="frozen"/></sheetView></sheetViews><sheetData>${rows.map((row,index)=>`<row r="${index+1}">${row.map((value,col)=>xcell(value,index+1,col)).join('')}</row>`).join('')}</sheetData><autoFilter ref="A1:${columnLetter(rows[0].length-1)}${rows.length}"/></worksheet>`;
 
-export async function buildOrbitalMetricsWorkbook(rows,metrics,formulas=[]) {
+export async function buildOrbitalMetricsWorkbook(rows,metrics,formulas=[],{integralName=DEFAULT_INTEGRAL_NAME}={}) {
   const summary=[['Sheet name',...metrics.map(metric=>metric.name)],...rows.map(row=>[row.sheetName,...metrics.map(metric=>row.results[metric.name]?.value??'')])];
-  const definitions=[['Metric name','Type','Source column','Range','From X (eV)','To X (eV)','Definition','Interpretation'],...metrics.map(metric=>[metric.name,orbitalMetricLabel(metric.type),metric.sourceName,metric.rangeEnabled?'selected interval clipped to uploaded range':'full uploaded range',metric.rangeEnabled&&metric.xMin!==''?metric.xMin:'uploaded minimum',metric.rangeEnabled&&metric.xMax!==''?metric.xMax:'uploaded maximum',metric.type==='centre'?'Ec = integral(E * DOS(E), E1, E2) / integral(DOS(E), E1, E2)':'N = integral(DOS(E), E1, E2)',metric.type==='centre'?'Both integrals use the same interval. Energy reference follows the input CSV.':spectralWeightInterpretation]),[],['Derived column','Formula'],...formulas.map(item=>[item.name,item.formula])];
+  // The energies really integrated: the chosen window cut to the uploaded range. They can differ from sheet to sheet.
+  const used=metric=>rows.map(row=>({sheet:row.sheetName,...row.results[metric.name]})).filter(item=>Number.isFinite(item.from));
+  const same=(list,key)=>!list.length?'not calculated':list.every(item=>item[key]===list[0][key])?list[0][key]:'differs by sheet (listed below)';
+  const perSheet=metrics.flatMap(metric=>{const list=used(metric);return typeof same(list,'from')==='string'||typeof same(list,'to')==='string'?list.map(item=>[metric.name,item.sheet,item.from,item.to]):[];});
+  const definitions=[['Metric name','Type','Source column','Range','From X (eV)','To X (eV)','Definition','Interpretation'],...metrics.map(metric=>{const list=used(metric),centre=metric.type==='centre';return [metric.name,centre?'DOS centre':`${orbitalMetricLabel(metric.type,integralName)}${integralName==='integrated_weight'?'':' = integrated spectral weight (ISW)'}`,metric.sourceName,metric.rangeEnabled?'selected interval, cut to the uploaded range':'full uploaded range',same(list,'from'),same(list,'to'),centre?'Ec = integral(E * DOS(E), E1, E2) / integral(DOS(E), E1, E2)':'N = integral(DOS(E), E1, E2)',centre?'Both integrals use the same interval. Energy reference follows the input CSV.':integralNote];}),...(perSheet.length?[[],['Metric name','Sheet name','From X (eV)','To X (eV)'],...perSheet]:[]),[],['Derived column','Formula'],...formulas.map(item=>[item.name,item.formula])];
   const zip=new JSZip();zip.file('[Content_Types].xml','<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>');zip.folder('_rels').file('.rels','<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');zip.folder('xl').file('workbook.xml','<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Summary" sheetId="1" r:id="rId1"/><sheet name="Definitions" sheetId="2" r:id="rId2"/></sheets></workbook>');zip.folder('xl').folder('_rels').file('workbook.xml.rels','<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/></Relationships>');zip.folder('xl').folder('worksheets').file('sheet1.xml',worksheet(summary)).file('sheet2.xml',worksheet(definitions));return zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
 }
 
@@ -81,7 +88,7 @@ export function applyOrbitalMetricsTemplate(dataset,template) {
   dataset.columns=dataset.columns.slice(0,dataset.baseColumnCount);dataset.derivedColumns=[];dataset.warnings=[];
   const sourceNames=new Map(Object.entries(template.columnMap||{}));
   for(const definition of template.derivedColumns){
-    const formula=String(definition.formula).replace(/\b[A-Z]+\b/g,letter=>{const sourceName=sourceNames.get(letter);if(!sourceName)return letter;const target=dataset.columns.find(column=>column.name===sourceName);return target?.letter||`MISSING_${letter}`;});
+    const formula=String(definition.formula).replace(/\b[A-Z]+\b/g,letter=>{const sourceName=sourceNames.get(letter);if(!sourceName)return letter;const target=findSourceColumn(dataset.columns,sourceName);return target?.letter||`MISSING_${letter}`;});
     try{const column=addDerivedColumn(dataset,{name:definition.name,formula});sourceNames.set(definition.letter||column.letter,definition.name);}catch(error){dataset.warnings.push(`${definition.name}: ${error.message}`);dataset.columns.push({letter:columnLetter(dataset.columns.length),name:definition.name,formula:definition.formula,values:Array(dataset.energy.length).fill(null),derived:true});}
   }
   return template.metrics.map(metric=>({...metric}));

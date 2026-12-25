@@ -11,12 +11,12 @@
     }
   },
   "environment": {
-    "timestampUtc": "2026-08-14T10:10:57.774Z",
-    "node": "v24.15.0",
-    "platform": "darwin",
-    "architecture": "arm64",
-    "osRelease": "25.5.0",
-    "cpu": "Apple M2"
+    "timestampUtc": "2026-12-25T19:39:05.035Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
   },
   "tolerances": {
     "bindingDistanceA": 1e-9,
@@ -34,7 +34,7 @@
     "maximumInternalErrorA": 6.217248937900877e-15,
     "maximumAxisAngleDegrees": 0,
     "cifRoundTripPassed": 162,
-    "medianGenerationMs": 0.003416000000001418
+    "medianGenerationMs": 0.013169000000004871
   },
   "pathways": [
     {
@@ -7727,973 +7727,973 @@
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO3",
       "atoms": 4,
-      "generation_ms": 0.1531659999999988
+      "generation_ms": 0.17969099999999827
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO3",
       "atoms": 4,
-      "generation_ms": 0.03216700000000117
+      "generation_ms": 0.05575199999999825
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO3",
       "atoms": 4,
-      "generation_ms": 0.026541999999999177
+      "generation_ms": 0.15604299999999682
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO3H",
       "atoms": 5,
-      "generation_ms": 0.016166999999999376
+      "generation_ms": 0.0738190000000003
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO3H",
       "atoms": 5,
-      "generation_ms": 0.013750000000001705
+      "generation_ms": 0.04429600000000278
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO3H",
       "atoms": 5,
-      "generation_ms": 0.013290999999998832
+      "generation_ms": 0.025840000000002306
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO2",
       "atoms": 3,
-      "generation_ms": 0.00999999999999801
+      "generation_ms": 0.02043199999999956
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO2",
       "atoms": 3,
-      "generation_ms": 0.008416000000000423
+      "generation_ms": 0.026247999999995386
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO2",
       "atoms": 3,
-      "generation_ms": 0.01791600000000315
+      "generation_ms": 0.017850999999993178
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO2H",
       "atoms": 4,
-      "generation_ms": 0.015374999999998806
+      "generation_ms": 0.01833500000000754
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO2H",
       "atoms": 4,
-      "generation_ms": 0.013499999999993406
+      "generation_ms": 0.017733000000006882
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO2H",
       "atoms": 4,
-      "generation_ms": 0.008624999999994998
+      "generation_ms": 0.016114999999999213
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO",
       "atoms": 2,
-      "generation_ms": 0.004583999999994148
+      "generation_ms": 0.010991999999987456
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO",
       "atoms": 2,
-      "generation_ms": 0.007667000000004975
+      "generation_ms": 0.01182299999999259
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NO",
       "atoms": 2,
-      "generation_ms": 0.005207999999996105
+      "generation_ms": 0.012588999999991302
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NOH",
       "atoms": 3,
-      "generation_ms": 0.008749999999999147
+      "generation_ms": 0.012865000000005011
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NOH",
       "atoms": 3,
-      "generation_ms": 0.008250000000003865
+      "generation_ms": 0.013907000000017433
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NOH",
       "atoms": 3,
-      "generation_ms": 0.006833000000000311
+      "generation_ms": 0.013160999999996648
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NHO",
       "atoms": 3,
-      "generation_ms": 0.006791999999997245
+      "generation_ms": 0.011867999999992662
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NHO",
       "atoms": 3,
-      "generation_ms": 0.006417000000006112
+      "generation_ms": 0.013288999999986117
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NHO",
       "atoms": 3,
-      "generation_ms": 0.008166000000002782
+      "generation_ms": 0.05159799999998427
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NHOH",
       "atoms": 4,
-      "generation_ms": 0.011749999999999261
+      "generation_ms": 0.014288999999990892
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NHOH",
       "atoms": 4,
-      "generation_ms": 0.008875000000003297
+      "generation_ms": 0.018370999999973492
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NHOH",
       "atoms": 4,
-      "generation_ms": 0.009582999999999231
+      "generation_ms": 0.016366000000004988
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "N",
       "atoms": 1,
-      "generation_ms": 0.003500000000002501
+      "generation_ms": 0.00884200000001556
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "N",
       "atoms": 1,
-      "generation_ms": 0.002874999999995964
+      "generation_ms": 0.007118999999988773
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "N",
       "atoms": 1,
-      "generation_ms": 0.007750000000001478
+      "generation_ms": 0.007222999999981994
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NH",
       "atoms": 2,
-      "generation_ms": 0.004791000000004431
+      "generation_ms": 0.008935000000008131
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NH",
       "atoms": 2,
-      "generation_ms": 0.004957999999994911
+      "generation_ms": 0.010613000000006423
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NH",
       "atoms": 2,
-      "generation_ms": 0.003540999999998462
+      "generation_ms": 0.009955000000019254
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NH2",
       "atoms": 3,
-      "generation_ms": 0.0045000000000001705
+      "generation_ms": 0.010500000000007503
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NH2",
       "atoms": 3,
-      "generation_ms": 0.005416000000003862
+      "generation_ms": 0.012590000000017199
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NH2",
       "atoms": 3,
-      "generation_ms": 0.004375000000003126
+      "generation_ms": 0.012074000000012575
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NH2OH",
       "atoms": 5,
-      "generation_ms": 0.009791999999997358
+      "generation_ms": 0.012840000000011287
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NH2OH",
       "atoms": 5,
-      "generation_ms": 0.011874999999996305
+      "generation_ms": 0.014439000000010083
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NH2OH",
       "atoms": 5,
-      "generation_ms": 0.007874999999998522
+      "generation_ms": 0.01505599999998708
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NH3",
       "atoms": 4,
-      "generation_ms": 0.005834000000000117
+      "generation_ms": 0.01258300000000645
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NH3",
       "atoms": 4,
-      "generation_ms": 0.005666999999995426
+      "generation_ms": 0.01941400000001181
     },
     {
       "pathway": "nrr-no3-nh3",
       "intermediate": "NH3",
       "atoms": 4,
-      "generation_ms": 0.008000000000002672
+      "generation_ms": 0.02508400000002098
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NNH",
       "atoms": 3,
-      "generation_ms": 0.006166999999997813
+      "generation_ms": 0.015429000000011683
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NNH",
       "atoms": 3,
-      "generation_ms": 0.004792000000001906
+      "generation_ms": 0.021907999999996264
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NNH",
       "atoms": 3,
-      "generation_ms": 0.004542000000000712
+      "generation_ms": 0.01772300000001792
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NNH2",
       "atoms": 4,
-      "generation_ms": 0.005957999999999686
+      "generation_ms": 0.016581000000002177
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NNH2",
       "atoms": 4,
-      "generation_ms": 0.007041999999998438
+      "generation_ms": 0.019571000000013328
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NNH2",
       "atoms": 4,
-      "generation_ms": 0.006624999999999659
+      "generation_ms": 0.021078000000017028
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NHNH",
       "atoms": 4,
-      "generation_ms": 0.006000000000000227
+      "generation_ms": 0.017848999999984017
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NHNH",
       "atoms": 4,
-      "generation_ms": 0.014083999999996877
+      "generation_ms": 0.015478999999999132
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NHNH",
       "atoms": 4,
-      "generation_ms": 0.004790999999997325
+      "generation_ms": 0.015296999999975469
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NHNH2",
       "atoms": 5,
-      "generation_ms": 0.005749999999999034
+      "generation_ms": 0.013341999999965992
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NHNH2",
       "atoms": 5,
-      "generation_ms": 0.012667000000000428
+      "generation_ms": 0.018104000000050746
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NHNH2",
       "atoms": 5,
-      "generation_ms": 0.004792000000001906
+      "generation_ms": 0.015190000000018244
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NH2NH2",
       "atoms": 6,
-      "generation_ms": 0.005707999999998492
+      "generation_ms": 0.016540000000020427
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NH2NH2",
       "atoms": 6,
-      "generation_ms": 0.005832999999995536
+      "generation_ms": 0.01692800000000716
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NH2NH2",
       "atoms": 6,
-      "generation_ms": 0.005791999999999575
+      "generation_ms": 0.016087000000027274
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "N",
       "atoms": 1,
-      "generation_ms": 0.0029169999999965057
+      "generation_ms": 0.0064450000000420005
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "N",
       "atoms": 1,
-      "generation_ms": 0.0013329999999953657
+      "generation_ms": 0.006623000000047341
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "N",
       "atoms": 1,
-      "generation_ms": 0.0010410000000007358
+      "generation_ms": 0.007055999999977303
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NH",
       "atoms": 2,
-      "generation_ms": 0.0028329999999954225
+      "generation_ms": 0.00887000000000171
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NH",
       "atoms": 2,
-      "generation_ms": 0.0022080000000030964
+      "generation_ms": 0.011232000000006792
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NH",
       "atoms": 2,
-      "generation_ms": 0.00216700000000003
+      "generation_ms": 0.017321999999978743
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NH2",
       "atoms": 3,
-      "generation_ms": 0.003375000000005457
+      "generation_ms": 0.015365999999971791
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NH2",
       "atoms": 3,
-      "generation_ms": 0.0030420000000006553
+      "generation_ms": 0.019012000000032003
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NH2",
       "atoms": 3,
-      "generation_ms": 0.0030830000000037217
+      "generation_ms": 0.017261000000019067
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NH3",
       "atoms": 4,
-      "generation_ms": 0.004125000000001933
+      "generation_ms": 0.012414999999975862
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NH3",
       "atoms": 4,
-      "generation_ms": 0.003791999999997131
+      "generation_ms": 0.013169000000004871
     },
     {
       "pathway": "nrr-n2-nh3",
       "intermediate": "NH3",
       "atoms": 4,
-      "generation_ms": 0.0040000000000048885
+      "generation_ms": 0.014556999999967957
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "co2",
       "atoms": 3,
-      "generation_ms": 0.003208000000000766
+      "generation_ms": 0.011147999999991498
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "co2",
       "atoms": 3,
-      "generation_ms": 0.0030420000000006553
+      "generation_ms": 0.011091999999962354
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "co2",
       "atoms": 3,
-      "generation_ms": 0.002957999999999572
+      "generation_ms": 0.015245999999990545
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "cooh",
       "atoms": 4,
-      "generation_ms": 0.0040410000000008495
+      "generation_ms": 0.011775999999997566
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "cooh",
       "atoms": 4,
-      "generation_ms": 0.003958000000004347
+      "generation_ms": 0.013733999999999469
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "cooh",
       "atoms": 4,
-      "generation_ms": 0.007708000000000936
+      "generation_ms": 0.0131020000000035
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "co",
       "atoms": 2,
-      "generation_ms": 0.0024170000000012237
+      "generation_ms": 0.008124000000009346
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "co",
       "atoms": 2,
-      "generation_ms": 0.002250000000003638
+      "generation_ms": 0.009819000000049982
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "co",
       "atoms": 2,
-      "generation_ms": 0.002208000000010202
+      "generation_ms": 0.009763000000020838
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "co-co",
       "atoms": 4,
-      "generation_ms": 0.004082999999994286
+      "generation_ms": 0.01228499999996302
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "co-co",
       "atoms": 4,
-      "generation_ms": 0.011041999999989116
+      "generation_ms": 0.013470999999981359
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "co-co",
       "atoms": 4,
-      "generation_ms": 0.003500000000002501
+      "generation_ms": 0.013416000000006534
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "coh",
       "atoms": 3,
-      "generation_ms": 0.002332999999993035
+      "generation_ms": 0.009807000000023436
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "coh",
       "atoms": 3,
-      "generation_ms": 0.002084000000010633
+      "generation_ms": 0.011555999999984579
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "coh",
       "atoms": 3,
-      "generation_ms": 0.0030000000000001137
+      "generation_ms": 0.011173000000042066
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "cocoh",
       "atoms": 5,
-      "generation_ms": 0.003124999999997158
+      "generation_ms": 0.018625000000042746
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "cocoh",
       "atoms": 5,
-      "generation_ms": 0.004082999999994286
+      "generation_ms": 0.01741399999997384
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "cocoh",
       "atoms": 5,
-      "generation_ms": 0.0030000000000001137
+      "generation_ms": 0.017105000000015025
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "cco",
       "atoms": 3,
-      "generation_ms": 0.0024590000000017653
+      "generation_ms": 0.009797999999989315
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "cco",
       "atoms": 3,
-      "generation_ms": 0.001999999999995339
+      "generation_ms": 0.01292799999998806
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "cco",
       "atoms": 3,
-      "generation_ms": 0.001999999999995339
+      "generation_ms": 0.012631999999996424
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "chco",
       "atoms": 4,
-      "generation_ms": 0.0026249999999947704
+      "generation_ms": 0.012779000000023188
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "chco",
       "atoms": 4,
-      "generation_ms": 0.0024999999999977263
+      "generation_ms": 0.012977999999975509
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "chco",
       "atoms": 4,
-      "generation_ms": 0.003500000000002501
+      "generation_ms": 0.01452000000000453
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "chcho",
       "atoms": 5,
-      "generation_ms": 0.003084000000001197
+      "generation_ms": 0.013005000000021028
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "chcho",
       "atoms": 5,
-      "generation_ms": 0.0029170000000107166
+      "generation_ms": 0.016763999999966472
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "chcho",
       "atoms": 5,
-      "generation_ms": 0.0039579999999972415
+      "generation_ms": 0.015049999999973807
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "ch2cho",
       "atoms": 6,
-      "generation_ms": 0.0035419999999959373
+      "generation_ms": 0.014595999999983178
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "ch2cho",
       "atoms": 6,
-      "generation_ms": 0.0034589999999923293
+      "generation_ms": 0.0186610000000087
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "ch2cho",
       "atoms": 6,
-      "generation_ms": 0.003374999999991246
+      "generation_ms": 0.015471999999988384
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "c2h4",
       "atoms": 6,
-      "generation_ms": 0.003416999999998893
+      "generation_ms": 0.014249000000006617
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "c2h4",
       "atoms": 6,
-      "generation_ms": 0.0034589999999923293
+      "generation_ms": 0.01766600000001972
     },
     {
       "pathway": "co2rr-c2h4",
       "intermediate": "c2h4",
       "atoms": 6,
-      "generation_ms": 0.003375000000005457
+      "generation_ms": 0.01532899999995152
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "co2",
       "atoms": 3,
-      "generation_ms": 0.0030420000000077607
+      "generation_ms": 0.009914000000037504
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "co2",
       "atoms": 3,
-      "generation_ms": 0.004874999999998408
+      "generation_ms": 0.012626000000011572
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "co2",
       "atoms": 3,
-      "generation_ms": 0.002290999999999599
+      "generation_ms": 0.012644999999963602
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "cooh",
       "atoms": 4,
-      "generation_ms": 0.002540999999993687
+      "generation_ms": 0.012030000000038399
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "cooh",
       "atoms": 4,
-      "generation_ms": 0.0026670000000024174
+      "generation_ms": 0.013408000000026732
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "cooh",
       "atoms": 4,
-      "generation_ms": 0.002375000000000682
+      "generation_ms": 0.013351000000000113
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "co",
       "atoms": 2,
-      "generation_ms": 0.009750000000011028
+      "generation_ms": 0.009575999999981377
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "co",
       "atoms": 2,
-      "generation_ms": 0.0015839999999940346
+      "generation_ms": 0.009478999999998905
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "co",
       "atoms": 2,
-      "generation_ms": 0.0014579999999995152
+      "generation_ms": 0.010039000000006126
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "co-co",
       "atoms": 4,
-      "generation_ms": 0.0026250000000089813
+      "generation_ms": 0.011543999999958032
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "co-co",
       "atoms": 4,
-      "generation_ms": 0.0024169999999941183
+      "generation_ms": 0.013493000000039501
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "co-co",
       "atoms": 4,
-      "generation_ms": 0.0028340000000071086
+      "generation_ms": 0.013419999999996435
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "coh",
       "atoms": 3,
-      "generation_ms": 0.007542000000000826
+      "generation_ms": 0.009862999999995736
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "coh",
       "atoms": 3,
-      "generation_ms": 0.0020000000000095497
+      "generation_ms": 0.011597999999992226
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "coh",
       "atoms": 3,
-      "generation_ms": 0.0017919999999946867
+      "generation_ms": 0.011532999999985805
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "cocoh",
       "atoms": 5,
-      "generation_ms": 0.0032910000000043738
+      "generation_ms": 0.012843000000032134
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "cocoh",
       "atoms": 5,
-      "generation_ms": 0.0027079999999983784
+      "generation_ms": 0.014583000000016
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "cocoh",
       "atoms": 5,
-      "generation_ms": 0.0026249999999947704
+      "generation_ms": 0.014969000000007782
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "cco",
       "atoms": 3,
-      "generation_ms": 0.0017919999999946867
+      "generation_ms": 0.0110740000000078
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "cco",
       "atoms": 3,
-      "generation_ms": 0.0017909999999972115
+      "generation_ms": 0.012111000000004424
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "cco",
       "atoms": 3,
-      "generation_ms": 0.0031659999999931188
+      "generation_ms": 0.011044999999967331
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "chco",
       "atoms": 4,
-      "generation_ms": 0.00245800000000429
+      "generation_ms": 0.010816999999974541
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "chco",
       "atoms": 4,
-      "generation_ms": 0.002375000000000682
+      "generation_ms": 0.01345800000001418
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "chco",
       "atoms": 4,
-      "generation_ms": 0.002250000000003638
+      "generation_ms": 0.012446000000011281
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "chcho",
       "atoms": 5,
-      "generation_ms": 0.0027079999999983784
+      "generation_ms": 0.012802999999962594
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "chcho",
       "atoms": 5,
-      "generation_ms": 0.003250000000008413
+      "generation_ms": 0.01449600000000828
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "chcho",
       "atoms": 5,
-      "generation_ms": 0.0027090000000100645
+      "generation_ms": 0.01564500000000635
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "ch2cho",
       "atoms": 6,
-      "generation_ms": 0.0030409999999960746
+      "generation_ms": 0.014939000000026681
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "ch2cho",
       "atoms": 6,
-      "generation_ms": 0.003166999999990594
+      "generation_ms": 0.016119000000003325
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "ch2cho",
       "atoms": 6,
-      "generation_ms": 0.00304199999999355
+      "generation_ms": 0.015423999999995885
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "ch3cho",
       "atoms": 7,
-      "generation_ms": 0.004750000000001364
+      "generation_ms": 0.016639999999995325
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "ch3cho",
       "atoms": 7,
-      "generation_ms": 0.0034999999999882903
+      "generation_ms": 0.0180400000000418
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "ch3cho",
       "atoms": 7,
-      "generation_ms": 0.003416000000001418
+      "generation_ms": 0.016773000000000593
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "ch3ch2o",
       "atoms": 8,
-      "generation_ms": 0.0037919999999900256
+      "generation_ms": 0.01753400000001193
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "ch3ch2o",
       "atoms": 8,
-      "generation_ms": 0.013708000000008269
+      "generation_ms": 0.05230600000004415
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "ch3ch2o",
       "atoms": 8,
-      "generation_ms": 0.007833000000005086
+      "generation_ms": 0.06579099999999016
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "ch3ch2oh",
       "atoms": 9,
-      "generation_ms": 0.003416999999998893
+      "generation_ms": 0.019025999999996657
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "ch3ch2oh",
       "atoms": 9,
-      "generation_ms": 0.003084000000001197
+      "generation_ms": 0.01812400000000025
     },
     {
       "pathway": "co2rr-c2h5oh",
       "intermediate": "ch3ch2oh",
       "atoms": 9,
-      "generation_ms": 0.0028329999999954225
+      "generation_ms": 0.021385000000009313
     },
     {
       "pathway": "co2rr-cho-alternative",
       "intermediate": "co2",
       "atoms": 3,
-      "generation_ms": 0.0014999999999929514
+      "generation_ms": 0.009141999999997097
     },
     {
       "pathway": "co2rr-cho-alternative",
       "intermediate": "co2",
       "atoms": 3,
-      "generation_ms": 0.0015000000000071623
+      "generation_ms": 0.011212999999997919
     },
     {
       "pathway": "co2rr-cho-alternative",
       "intermediate": "co2",
       "atoms": 3,
-      "generation_ms": 0.001333000000002471
+      "generation_ms": 0.010485000000016953
     },
     {
       "pathway": "co2rr-cho-alternative",
       "intermediate": "cooh",
       "atoms": 4,
-      "generation_ms": 0.0015829999999965594
+      "generation_ms": 0.010303999999962343
     },
     {
       "pathway": "co2rr-cho-alternative",
       "intermediate": "cooh",
       "atoms": 4,
-      "generation_ms": 0.0015420000000005984
+      "generation_ms": 0.010969999999986157
     },
     {
       "pathway": "co2rr-cho-alternative",
       "intermediate": "cooh",
       "atoms": 4,
-      "generation_ms": 0.0049999999999954525
+      "generation_ms": 0.01585499999998774
     },
     {
       "pathway": "co2rr-cho-alternative",
       "intermediate": "co",
       "atoms": 2,
-      "generation_ms": 0.0011249999999876081
+      "generation_ms": 0.007727999999929125
     },
     {
       "pathway": "co2rr-cho-alternative",
       "intermediate": "co",
       "atoms": 2,
-      "generation_ms": 0.0020409999999912998
+      "generation_ms": 0.008858000000032007
     },
     {
       "pathway": "co2rr-cho-alternative",
       "intermediate": "co",
       "atoms": 2,
-      "generation_ms": 0.0011669999999952552
+      "generation_ms": 0.009463999999979933
     },
     {
       "pathway": "co2rr-cho-alternative",
       "intermediate": "cho",
       "atoms": 3,
-      "generation_ms": 0.0014170000000035543
+      "generation_ms": 0.008548000000018874
     },
     {
       "pathway": "co2rr-cho-alternative",
       "intermediate": "cho",
       "atoms": 3,
-      "generation_ms": 0.0012919999999922993
+      "generation_ms": 0.010737999999946624
     },
     {
       "pathway": "co2rr-cho-alternative",
       "intermediate": "cho",
       "atoms": 3,
-      "generation_ms": 0.0015420000000005984
+      "generation_ms": 0.011247000000025764
     },
     {
       "pathway": "her-h-adsorption",
       "intermediate": "H",
       "atoms": 1,
-      "generation_ms": 0.003416999999998893
+      "generation_ms": 0.006222999999977219
     },
     {
       "pathway": "her-h-adsorption",
       "intermediate": "H",
       "atoms": 1,
-      "generation_ms": 0.0008749999999935199
+      "generation_ms": 0.006323000000065804
     },
     {
       "pathway": "her-h-adsorption",
       "intermediate": "H",
       "atoms": 1,
-      "generation_ms": 0.0006670000000070786
+      "generation_ms": 0.005903999999986809
     },
     {
       "pathway": "oer-orr-oxygen-intermediates",
       "intermediate": "O",
       "atoms": 1,
-      "generation_ms": 0.0016250000000042064
+      "generation_ms": 0.00557200000002922
     },
     {
       "pathway": "oer-orr-oxygen-intermediates",
       "intermediate": "O",
       "atoms": 1,
-      "generation_ms": 0.0007080000000030395
+      "generation_ms": 0.006487999999990279
     },
     {
       "pathway": "oer-orr-oxygen-intermediates",
       "intermediate": "O",
       "atoms": 1,
-      "generation_ms": 0.0007080000000030395
+      "generation_ms": 0.006921999999917716
     },
     {
       "pathway": "oer-orr-oxygen-intermediates",
       "intermediate": "OH",
       "atoms": 2,
-      "generation_ms": 0.0025830000000013342
+      "generation_ms": 0.008825999999999112
     },
     {
       "pathway": "oer-orr-oxygen-intermediates",
       "intermediate": "OH",
       "atoms": 2,
-      "generation_ms": 0.0017919999999946867
+      "generation_ms": 0.010397000000011758
     },
     {
       "pathway": "oer-orr-oxygen-intermediates",
       "intermediate": "OH",
       "atoms": 2,
-      "generation_ms": 0.001333000000002471
+      "generation_ms": 0.009902000000010958
     },
     {
       "pathway": "oer-orr-oxygen-intermediates",
       "intermediate": "OOH",
       "atoms": 3,
-      "generation_ms": 0.0014579999999995152
+      "generation_ms": 0.009672000000023218
     },
     {
       "pathway": "oer-orr-oxygen-intermediates",
       "intermediate": "OOH",
       "atoms": 3,
-      "generation_ms": 0.0014999999999929514
+      "generation_ms": 0.011008000000060747
     },
     {
       "pathway": "oer-orr-oxygen-intermediates",
       "intermediate": "OOH",
       "atoms": 3,
-      "generation_ms": 0.0013749999999959073
+      "generation_ms": 0.010674999999991996
     }
   ]
 }

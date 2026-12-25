@@ -1,0 +1,34 @@
+/* Settings panel of every tool: resize edge, hide tab and the tab that brings it back (src/lib/sidePanel.js). */
+.pk-panel-chrome { position: absolute; z-index: 30; width: 0; pointer-events: none; }
+.pk-panel-handle { position: absolute; top: 0; left: -5px; width: 10px; height: 100%; cursor: col-resize; pointer-events: auto; outline: none; }
+.pk-panel-handle::after { content: ""; position: absolute; top: 0; bottom: 0; left: 4px; width: 2px; border-radius: 2px; background: transparent; transition: background-color .15s ease, box-shadow .15s ease; }
+.pk-panel-handle:hover::after, .pk-panel-chrome.dragging .pk-panel-handle::after, .pk-panel-handle:focus-visible::after {
+  background: var(--accent, #38bdf8); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #38bdf8) 22%, transparent);
+}
+body.pk-panel-resizing, body.pk-panel-resizing * { cursor: col-resize !important; user-select: none !important; }
+
+.pk-panel-toggle, .pk-panel-reopen {
+  display: grid; place-items: center; padding: 0; cursor: pointer; pointer-events: auto;
+  color: var(--text-dim, #94a3b8); background: var(--bg-elevated, var(--bg, #0f1622));
+  border: 1px solid var(--border, rgba(148, 163, 184, .22));
+  box-shadow: 0 4px 14px rgba(2, 6, 23, .28);
+  transition: color .15s ease, border-color .15s ease, opacity .15s ease, transform .15s ease;
+}
+.pk-panel-toggle svg, .pk-panel-reopen svg { width: 14px; height: 14px; }
+.pk-panel-toggle:hover, .pk-panel-reopen:hover, .pk-panel-toggle:focus-visible, .pk-panel-reopen:focus-visible {
+  color: var(--accent, #38bdf8); border-color: color-mix(in srgb, var(--accent, #38bdf8) 60%, transparent); outline: none;
+}
+/* the hide tab hangs over the view, just outside the panel's edge */
+.pk-panel-toggle { position: absolute; top: calc(50% - 24px); width: 16px; height: 48px; opacity: .6; }
+.pk-panel-toggle:hover { opacity: 1; }
+.pk-panel-right .pk-panel-toggle { left: -17px; border-right: 0; border-radius: 9px 0 0 9px; }
+.pk-panel-left .pk-panel-toggle { left: 1px; border-left: 0; border-radius: 0 9px 9px 0; }
+
+/* when hidden: a slim tab on the page edge */
+.pk-panel-reopen { position: absolute; z-index: 30; top: calc(50% - 52px); width: 24px; height: 104px; gap: 8px; align-content: center; }
+.pk-panel-reopen[hidden] { display: none; }
+.pk-panel-reopen span { writing-mode: vertical-rl; font: 600 var(--fs-xs) var(--font-ui, sans-serif); letter-spacing: .04em; }
+.pk-panel-reopen.pk-panel-right { right: 0; border-right: 0; border-radius: 10px 0 0 10px; }
+.pk-panel-reopen.pk-panel-left { left: 0; border-left: 0; border-radius: 0 10px 10px 0; }
+.pk-panel-reopen.pk-panel-left span { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .pk-panel-toggle, .pk-panel-reopen, .pk-panel-handle::after { transition: none; } }

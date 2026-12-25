@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "datasetVersion": "xrd-1.0.0",
+  "description": "Powder XRD reference set: NIST SRM 640c silicon line positions, NIST SRM 674a measured relative intensities (CeO2, ZnO), and an independent pymatgen calculation for six structures.",
+  "provenance": {
+    "structures": "CIF files written by pymatgen for standard reference structures (rutile TiO2, monoclinic ZrO2, disordered Cu0.5Au0.5, CeO2, corundum Al2O3, ZnO). Silicon is built in the runner from a = 5.4311946 Å (NIST SRM 640c certified lattice parameter).",
+    "pymatgen_reference.json": "pymatgen 2026.10.24 XRDCalculator(wavelength=1.5405929 Å), 2θ 10–120°, scaled to 100, no Debye–Waller factors, no anomalous scattering, peaks ≥ 1 %. Each entry is [2θ (°), relative intensity].",
+    "nist640c": "NIST SRM 640c certificate, Cu Kα1 line positions for Si 111…533.",
+    "nist674a": "NIST SRM 674a certificate, measured integrated intensities with Cu Kα and a graphite diffracted-beam monochromator; strongest line = 100. Isotropic B values (Å²) from the literature: Ce 0.27, O 0.55 (CeO2); Zn 0.53, O 0.50 (ZnO)."
+  },
+  "tolerances": {
+    "nist640cTwoThetaDeg": 0.0002,
+    "pymatgenTwoThetaDeg": 0.005,
+    "pymatgenRelativeIntensityPercent": 1.0,
+    "nist674aCeO2Points": 2.0,
+    "nist674aZnOPoints": 3.5
+  },
+  "tolerancesNote": "Same limits as test/xrd.test.js, fixed during development before this suite was added.",
+  "sha256": {
+    "CeO2.cif": "0bddae75796c792c72ee87aa9531be58aecdf12b8a37cae21e7d9238fffc7c1b",
+    "CuAu_disordered.cif": "a7baf4a53a470f88e9608fec58b0937e1f5fbab4682ac0bcdf1db1e5c6c3b785",
+    "ZnO.cif": "fdba5b3b92c794aba3e4181e5eeeb2231284489c49f3ade2482f4698d96a4f42",
+    "ZrO2_mono.cif": "413fe487c46c8a16ad490b53881e9d21c8d1142ef4be3e16d3bd700531b558fa",
+    "corundum.cif": "cf6ef78670e9ce74376b04a3c80179916d83358a8d6579f53bd3e70ed70b5db0",
+    "pymatgen_reference.json": "ab1dd3b562cfd7aee63d47a5c5271f13a6fd75e071002e5eb8690efeac2a16a1",
+    "rutile.cif": "dbfcd2192700be7543ad0c4d3c45db532e09c77a5a6212065472e52d3299d68e"
+  }
+}

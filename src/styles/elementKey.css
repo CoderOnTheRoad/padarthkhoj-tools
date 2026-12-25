@@ -1,0 +1,9 @@
+/* Element key controls (ElementKeyOverlay) — shared by the structure views. */
+.pk-ekey { margin-top: 10px; border: 1px solid var(--border, #2a3442); border-radius: 8px; padding: 6px 10px; font-size: 12px; }
+.pk-ekey > summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
+.pk-ekey-row { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+.pk-ekey-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin: 6px 0; }
+.pk-ekey-grid label { display: flex; flex-direction: column; gap: 2px; font-size: 11px; opacity: .9; }
+.pk-ekey-grid select, .pk-ekey-grid input { width: 100%; }
+.pk-ekey-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.pk-ekey-help { font-size: 11px; opacity: .75; margin: 4px 0 2px; }

@@ -1,7 +1,7 @@
 {
   "name": "padarthkhoj-tools",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -20,15 +20,38 @@
     "benchmark:free-energy": "node benchmarks/scripts/run-free-energy-benchmark.js",
     "benchmark:crystal-pipeline": "node benchmarks/scripts/run-crystal-pipeline-benchmark.js",
     "benchmark:qe-output": "node benchmarks/scripts/run-qe-output-benchmark.js",
+    "benchmark:xrd": "node benchmarks/scripts/run-xrd-benchmark.js",
+    "benchmark:image-studio": "node benchmarks/scripts/run-image-export-benchmark.js",
+    "benchmark:free-energy-electrochem": "node benchmarks/scripts/run-free-energy-electrochem-benchmark.js",
+    "benchmark:free-energy-builder": "node benchmarks/scripts/run-free-energy-builder-benchmark.js",
+    "benchmark:structure-formats": "node benchmarks/scripts/run-structure-formats-benchmark.js",
+    "benchmark:band-paths": "node benchmarks/scripts/run-band-path-benchmark.js",
+    "benchmark:structure-builder": "node benchmarks/scripts/run-structure-builder-benchmark.js",
+    "benchmark:view-tools": "node benchmarks/scripts/run-view-tools-benchmark.js",
+    "benchmark:undo-project": "node benchmarks/scripts/run-undo-project-benchmark.js",
+    "benchmark:transform": "node benchmarks/scripts/run-transform-benchmark.js",
+    "benchmark:data-plotter": "node benchmarks/scripts/run-data-plotter-benchmark.js",
+    "benchmark:figure-maker": "node benchmarks/scripts/run-figure-maker-benchmark.js",
+    "benchmark:free-energy-batch": "node benchmarks/scripts/run-free-energy-batch-benchmark.js",
+    "benchmark:pdos-visual": "node benchmarks/scripts/run-pdos-visual-benchmark.js",
+    "benchmark:assistant": "node benchmarks/scripts/run-assistant-benchmark.js",
+    "molecules:library": "node scripts/build-molecule-library.mjs",
+    "docs:k-paths": "node scripts/build-kpath-docs.mjs",
     "benchmark:pilot": "node benchmarks/scripts/run-benchmarks.js",
     "check": "npm run lint && npm test && npm run build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "assistant:eval": "node benchmarks/scripts/assistant-eval.js"
   },
   "dependencies": {
+    "@mlc-ai/web-llm": "0.2.89",
+    "@spglib/moyo-wasm": "0.22.0",
     "clsx": "^2.1.1",
     "jszip": "^3.10.1",
+    "openchemlib": "9.24.0",
+    "pdfjs-dist": "^6.5.438",
     "tailwind-merge": "^3.5.0",
-    "three": "^0.184.0"
+    "three": "^0.184.0",
+    "utif": "^3.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

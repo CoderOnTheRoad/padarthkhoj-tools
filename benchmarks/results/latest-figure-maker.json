@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Figure Maker — layouts, building blocks, pictures, export and journal checks",
+  "scopeNote": "Synthetic figures only (no user files). Drawing on screen, dialogs and file downloads are checked in the browser, not here. Journal numbers come from the publishers’ guides linked in src/lib/figureExport.js; Wiley and Science are marked approximate.",
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:30.944Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "summary": {
+    "cases": 12,
+    "pieces": 205,
+    "journals": 7,
+    "exportSizes": 16,
+    "plantedProblems": 68,
+    "foundProblems": 68,
+    "cleanFigures": 17,
+    "falseAlarms": 0,
+    "undoSteps": 500,
+    "maximumGeometryError": 7.105427357601002e-15,
+    "rules": 55,
+    "passed": 55,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "Layouts",
+      "rule": "all 14 presets + a custom 3 × 4 grid tile the page inside the margins, no overlaps, every cell used (4 page sizes × 3 gap/margin settings)",
+      "status": "pass",
+      "detail": "180/180"
+    },
+    {
+      "scope": "Layouts",
+      "rule": "1 × 2 on 17.8 cm with a 0.3 cm gap gives two 8.75 cm panels",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Layouts",
+      "rule": "a gap that leaves no room is refused with a message",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Letters",
+      "rule": "2 × 3 panels read a b c / d e f by rows",
+      "status": "pass",
+      "detail": "a b c d e f"
+    },
+    {
+      "scope": "Letters",
+      "rule": "by columns the first column is a b, the second c d, the third e f",
+      "status": "pass",
+      "detail": "abcdef"
+    },
+    {
+      "scope": "Letters",
+      "rule": "every letter style (7) gives the 1st, 2nd, 26th and 27th letter right",
+      "status": "pass",
+      "detail": "7 styles"
+    },
+    {
+      "scope": "Letters",
+      "rule": "a panel’s own letter replaces the automatic one; the others keep counting",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Building blocks",
+      "rule": "all 205 pieces draw as vectors with their default settings",
+      "status": "pass",
+      "detail": "205/205"
+    },
+    {
+      "scope": "Building blocks",
+      "rule": "every snap point lies on or inside its piece",
+      "status": "pass",
+      "detail": "205/205"
+    },
+    {
+      "scope": "Building blocks",
+      "rule": "snap points follow turning and flips exactly (2132 points × 4 transforms)",
+      "status": "pass",
+      "detail": "2132/2132"
+    },
+    {
+      "scope": "Building blocks",
+      "rule": "the connector is a real two-point line (its ends snap like any line)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Pictures",
+      "rule": "fit keeps the 4:3 shape and centres it in the box",
+      "status": "pass",
+      "detail": "8 × 6 at y 2"
+    },
+    {
+      "scope": "Pictures",
+      "rule": "fill covers a square box and crops the sides equally (crop w = 0.75, x = 0.125)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Pictures",
+      "rule": "the whole picture behind a crop keeps the scale (8 cm wide at 6 cm visible)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Pictures",
+      "rule": "cropping to a box shows exactly that box",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Pictures",
+      "rule": "a 1 µm scale bar on a 10 µm-wide picture shown 8 cm wide is 0.8 cm long",
+      "status": "pass",
+      "detail": "0.8 cm"
+    },
+    {
+      "scope": "Pictures",
+      "rule": "the same bar as 500 nm is 0.4 cm (units convert)",
+      "status": "pass",
+      "detail": "0.4 cm"
+    },
+    {
+      "scope": "Pictures",
+      "rule": "when the picture is enlarged ×2 the bar follows (0.8 cm)",
+      "status": "pass",
+      "detail": "0.8 cm"
+    },
+    {
+      "scope": "Pictures",
+      "rule": "zero length, negative size and unknown units are refused",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Pictures",
+      "rule": "graphs that fit keep their true size; larger ones shrink to the space keeping their shape",
+      "status": "pass",
+      "detail": "2 true size, 2 shrunk"
+    },
+    {
+      "scope": "Pictures",
+      "rule": "a re-sent graph keeps its place and width; the height follows its new shape",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Pictures",
+      "rule": "the send inbox keeps one waiting copy per graph, the newest",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Export",
+      "rule": "raster size = page cm × dpi / 2.54 for every journal width at 300 / 600 / 1200 dpi (48 sizes)",
+      "status": "pass",
+      "detail": "48/48"
+    },
+    {
+      "scope": "Export",
+      "rule": "SVG pages are exactly the page size in points (16 journal widths)",
+      "status": "pass",
+      "detail": "16/16"
+    },
+    {
+      "scope": "Export",
+      "rule": "a graph sent from a tool is embedded as SVG (stays vector) in SVG export",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Export",
+      "rule": "text stays text in SVG export (searchable, editable)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Export",
+      "rule": "PDF page (MediaBox) is the page size in points",
+      "status": "pass",
+      "detail": "504.5669 × 340.1575 pt"
+    },
+    {
+      "scope": "Journal checks",
+      "rule": "every planted problem is reported (68 problems across 7 presets)",
+      "status": "pass",
+      "detail": "68/68"
+    },
+    {
+      "scope": "Journal checks",
+      "rule": "clean figures at every journal width raise no warnings (17 figures)",
+      "status": "pass",
+      "detail": "0 false alarms"
+    },
+    {
+      "scope": "Journal checks",
+      "rule": "an off width offers the nearest journal width as a one-click fix (17.5 → 18.3 cm for Nature)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project file",
+      "rule": ".pkfig round trip is exact (objects, pictures, links, letters, export settings)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project file",
+      "rule": "a template keeps the panels, text and pieces but no pictures",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project file",
+      "rule": "damaged, foreign, newer and unknown-object files are refused with a readable message",
+      "status": "pass",
+      "detail": "5/5"
+    },
+    {
+      "scope": "Project file",
+      "rule": "duplicate ids in a hand-edited file get new unique ids",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Undo",
+      "rule": "500 random edits, undos and redos follow the reference history (30-step limit)",
+      "status": "pass",
+      "detail": "500 steps"
+    },
+    {
+      "scope": "Source data",
+      "rule": "four linked graphs on a 2 × 2 layout give a_, b_, c_, d_ files with exactly the data each tool plotted",
+      "status": "pass",
+      "detail": "a_plotted.csv,b_plotted.csv,c_plotted.csv,d_plotted.csv"
+    },
+    {
+      "scope": "Vector PDF",
+      "rule": "an SVG graph replayed into the PDF lands where the picture was (line end points exact) and keeps text as text",
+      "status": "pass",
+      "detail": "28.346,56.693 85.039,56.693"
+    },
+    {
+      "scope": "Vector PDF",
+      "rule": "line widths scale with the picture (2 units of 200 over 4 cm = 0.04 cm)",
+      "status": "pass",
+      "detail": "1.1338582677165354"
+    },
+    {
+      "scope": "Vector PDF",
+      "rule": "an SVG with embedded bitmaps is left as a picture (not replayed)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Colour vision",
+      "rule": "simulation equals the Machado et al. (2009) matrices in linear RGB (20 colours × 3 deficiencies, ≤ 1 level)",
+      "status": "pass",
+      "detail": "max 0 levels"
+    },
+    {
+      "scope": "Colour vision",
+      "rule": "the classic red/green pair is flagged; the Okabe–Ito blue/orange pair is not",
+      "status": "pass",
+      "detail": "1 / 0"
+    },
+    {
+      "scope": "Diagrams",
+      "rule": "octahedral d0–d10: unpaired electrons and CFSE (Δo) for high and low spin match the textbook table",
+      "status": "pass",
+      "detail": "11/11"
+    },
+    {
+      "scope": "Diagrams",
+      "rule": "tetrahedral d0–d10 (high spin) unpaired electrons",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Diagrams",
+      "rule": "second-row diatomics Li₂…Ne₂: bond order and unpaired electrons (O₂ paramagnetic, B₂ paramagnetic)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Diagrams",
+      "rule": "band alignment scale: 0 V vs NHE = −4.44 eV; H⁺/H₂ and O₂/H₂O move −0.0591 V per pH and stay 1.229 V apart",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Diagrams",
+      "rule": "alignment types I / II / III are named from the band edges",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Diagrams",
+      "rule": "periodic table has all 118 elements in distinct cells; catalytic-cycle sum and largest step",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Brillouin zone",
+      "rule": "zone volume = reciprocal-cell volume for 7 lattices (cubic P/F/I, hexagonal, tetragonal P/I, orthorhombic)",
+      "status": "pass",
+      "detail": "cP:6 cF:14 cI:12 hP:8 tP:6 tI:14 oP:6 "
+    },
+    {
+      "scope": "Brillouin zone",
+      "rule": "every high-symmetry point of the band-path module's k-path lies in or on the zone (43 points)",
+      "status": "pass",
+      "detail": "7/7"
+    },
+    {
+      "scope": "Structures",
+      "rule": "views and turns are rotations (det = 1) and the projection keeps interatomic distances",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Structures",
+      "rule": "“same Å scale”: a side view gets the same cm per Å as the top view (boxes kept to 0.001 cm)",
+      "status": "pass",
+      "detail": "0.7343281938325992 vs 0.7343550446998723"
+    },
+    {
+      "scope": "Editing",
+      "rule": "free-space placement: 12 items of random size, no overlap and nothing off the page",
+      "status": "pass",
+      "detail": "12 placed, 0 clashes"
+    },
+    {
+      "scope": "Editing",
+      "rule": "“same size” copies width and height of the first selected; the corner stays",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Editing",
+      "rule": "combined caption reads “Title. (a) …; (b) ….” in panel order",
+      "status": "pass",
+      "detail": "T. (a) PDOS; (b) ΔG diagram."
+    },
+    {
+      "scope": "Editing",
+      "rule": "one panel exported alone has the panel’s size and its contents at the origin",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "cases": [
+    {
+      "case": "layouts",
+      "rules": 3,
+      "runtime_ms": 1.681
+    },
+    {
+      "case": "letters",
+      "rules": 4,
+      "runtime_ms": 0.997
+    },
+    {
+      "case": "building-blocks",
+      "rules": 4,
+      "runtime_ms": 33.838
+    },
+    {
+      "case": "pictures",
+      "rules": 11,
+      "runtime_ms": 0.902
+    },
+    {
+      "case": "export-sizes",
+      "rules": 5,
+      "runtime_ms": 21.423
+    },
+    {
+      "case": "journal-checks",
+      "rules": 3,
+      "runtime_ms": 4.049
+    },
+    {
+      "case": "project-and-undo",
+      "rules": 5,
+      "runtime_ms": 47.195
+    },
+    {
+      "case": "linked-graphs",
+      "rules": 4,
+      "runtime_ms": 11.8
+    },
+    {
+      "case": "colour-vision",
+      "rules": 2,
+      "runtime_ms": 0.569
+    },
+    {
+      "case": "diagrams",
+      "rules": 6,
+      "runtime_ms": 1.531
+    },
+    {
+      "case": "brillouin-zones",
+      "rules": 2,
+      "runtime_ms": 45.436
+    },
+    {
+      "case": "structures-and-editing",
+      "rules": 6,
+      "runtime_ms": 14.581
+    }
+  ]
+}

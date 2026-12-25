@@ -1,7 +1,13 @@
 import { parseQEOutput, generateCIF, generateAtomicPositions } from '../lib/qeParser.js';
+import { STRUCTURE_ACCEPT, structureAsCIF } from '../lib/structureLoader.js';
 import { cifToQE } from '../lib/cifToQE.js';
 import { parseQEOut, patchInputFile, buildIN, hlCode, hlDiff } from '../lib/qeInputGenerator.js';
 
+import { showMessage } from '../lib/notify.js';
+import { addTestButton, feedInput, fetchExamples, makeMenu } from '../lib/uiKit.js';
+import { autoControlsTool } from '../lib/assistant/tools/autoControls.js';
+
+const ASSIST = autoControlsTool();   // ✦ Assistant: this page's own controls as actions
 // ─── Shared helpers ───────────────────────────────────────────────────────────
 function escapeHTML(s) {
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -111,8 +117,8 @@ class OutToCifPanel {
           <div class="qp-sb-btns">
             <input type="file" id="qp-add-input" accept=".out,.log,.txt,.pwout" multiple style="display:none">
             <button class="qp-sb-btn qp-sb-add" id="qp-add-btn">+ Add files</button>
-            <button class="qp-sb-btn qp-sb-zip" id="qp-zip-cif" disabled>↓ ZIP all CIFs</button>
-            <button class="qp-sb-btn qp-sb-zip" id="qp-zip-pos" disabled>↓ ZIP all positions</button>
+            <button class="qp-sb-btn qp-sb-zip" id="qp-zip-cif" disabled>ZIP of all CIFs</button>
+            <button class="qp-sb-btn qp-sb-zip" id="qp-zip-pos" disabled>ZIP of all ATOMIC_POSITIONS</button>
           </div>
         </div>
         <div class="qp-content">
@@ -130,6 +136,8 @@ class OutToCifPanel {
       </div>
     `;
     this._bindEvents();
+    makeMenu([this.container.querySelector('#qp-zip-cif'), this.container.querySelector('#qp-zip-pos')], { label: '↓ Download all', title: 'Download every loaded file as a ZIP', className: 'qp-sb-menu' });
+    addTestButton(this.container.querySelector('#qp-dz'), { files: ['2NCB_Ag_vcrelax.out'], input: this.container.querySelector('#qp-file-input'), title: 'Load a real vc-relax output from the benchmark set: 2NCB_Ag, 49 atoms, 14 ionic steps' });
   }
 
   _bindEvents() {
@@ -226,12 +234,20 @@ class OutToCifPanel {
     if (f.status === 'err')     { viewer.innerHTML = `<div class="qp-err-box">⚠ ${escapeHTML(f.error || 'Could not parse file')}</div>`; return; }
 
     const p = f.parsed;
+    const shown = geometryText(p), clean = p.jobDone && !p.errors.length, good = clean && p.finalCoordinatesComplete, scfDone = clean && p.calcType === 'scf' && Boolean(p.final);
     const notices = [
-      `Final-coordinate block: ${p.finalCoordinatesComplete ? 'complete' : 'not validated as complete'}. JOB DONE: ${p.jobDone ? 'present' : 'absent'}.`,
-      'Geometry availability does not independently certify convergence.',
-      ...(p.warnings || []), ...(p.errors || []).map(error => error.message),
-    ];
-    const alertHTML = `<div class="qp-alert"><span class="qp-alert-ico">ⓘ</span><div><strong class="qp-alert-title">Output status and geometry</strong><div class="qp-alert-body">${notices.map(escapeHTML).join('<br>')}</div></div></div>`;
+      `Final coordinates: ${p.finalCoordinatesComplete ? 'complete' : scfDone ? 'none in an SCF run' : 'not complete'} · JOB DONE: ${p.jobDone ? 'yes' : 'no, the run was interrupted or is still going'}`,
+      ...[...new Set(p.warnings)].slice(-4), ...[...new Set(p.errors.map(e => e.message))].slice(-3).map(e => `QE message: ${e}`),
+      good ? 'A complete geometry does not prove convergence: check forces and energies.' : '',
+    ].filter(Boolean);
+    const alertHTML = `
+      <div class="qp-alert${good || scfDone ? ' ok' : ''}">
+        <span class="qp-alert-ico">${good || scfDone ? 'ⓘ' : '⚠'}</span>
+        <div>
+          <strong class="qp-alert-title">${shown}</strong>
+          <div class="qp-alert-body">${notices.map(escapeHTML).join('<br>')}</div>
+        </div>
+      </div>`;
 
     let volBadge = '';
     if (p.initial && p.final) {
@@ -251,6 +267,7 @@ class OutToCifPanel {
       <div class="qp-dl-bar">
         <button class="qp-dl-btn qp-dlp" id="${baseId}-dl-cif">↓ Save as CIF</button>
         <button class="qp-dl-btn qp-dls" id="${baseId}-dl-pos">↓ ATOMIC_POSITIONS (.txt)</button>
+        <button class="qp-dl-btn qp-dls" id="${baseId}-to-builder" title="Open the final structure as a new window of the Surface & Molecule Builder">Open in Builder →</button>
       </div>
       <div class="qp-tabs-wrap">
         <div class="qp-tabs-bar">
@@ -258,7 +275,7 @@ class OutToCifPanel {
             <span class="qp-tab-dot accent"></span>Initial Structure
           </div>
           <div class="qp-tab" data-panel="${baseId}-final">
-            <span class="qp-tab-dot green"></span>${p.isRelaxed ? 'Final Structure' : 'Latest Structure'} ${volBadge}
+            <span class="qp-tab-dot green"></span>${p.isRelaxed ? 'Final Structure' : p.final?.source === 'latest' ? 'Latest Structure' : 'Starting Structure'} ${volBadge}
           </div>
         </div>
       </div>
@@ -279,12 +296,17 @@ class OutToCifPanel {
 
     viewer.querySelector(`#${baseId}-dl-cif`).addEventListener('click', () => {
       if (!p.final) return;
-      const sfx = p.isRelaxed ? '_final' : '_latest';
+      const sfx = suffixOf(p);
       dlBlob(generateCIF(p.final, f.name), f.name.replace(/\.(out|log|pwout|txt)$/i, '') + sfx + '.cif');
+    });
+    viewer.querySelector(`#${baseId}-to-builder`).addEventListener('click', () => {
+      if (!p.final) return;
+      const sfx = suffixOf(p);
+      window.dispatchEvent(new CustomEvent('pk-open-builder', { detail: { text: generateCIF(p.final, f.name), name: f.name.replace(/\.(out|log|pwout|txt)$/i, '') + sfx + '.cif' } }));
     });
     viewer.querySelector(`#${baseId}-dl-pos`).addEventListener('click', () => {
       if (!p.final) return;
-      const sfx = p.isRelaxed ? '_final' : '_latest';
+      const sfx = suffixOf(p);
       dlBlob(generateAtomicPositions(p.final), f.name.replace(/\.(out|log|pwout|txt)$/i, '') + sfx + '_positions.txt');
     });
     viewer.querySelector('#qp-clear-btn').addEventListener('click', () => {
@@ -300,10 +322,10 @@ class OutToCifPanel {
     if (!done.length) return;
     let JSZip;
     try { JSZip = (await import('jszip')).default; }
-    catch { alert('JSZip not available. Run: npm install jszip'); return; }
+    catch { showMessage('JSZip not available. Run: npm install jszip'); return; }
     const zip = new JSZip();
     for (const f of done) {
-      const sfx  = f.parsed.isRelaxed ? '_final' : '_latest';
+      const sfx  = suffixOf(f.parsed);
       const base = f.name.replace(/\.(out|log|pwout|txt)$/i, '');
       zip.file(
         type === 'cif' ? base + sfx + '.cif' : base + sfx + '_positions.txt',
@@ -347,11 +369,11 @@ class ExtractCoordsPanel {
         <div class="ec-left">
 
           <div>
-            <div class="ec-section-label">Upload CIF Files</div>
+            <div class="ec-section-label">Upload structure files</div>
             <div class="ec-dropzone" id="ec-dz">
-              <input type="file" id="ec-file-input" multiple accept=".cif">
+              <input type="file" id="ec-file-input" multiple accept="${STRUCTURE_ACCEPT}">
               <div class="ec-dz-icon">⚛</div>
-              <div class="ec-dz-main">Drop .cif files here</div>
+              <div class="ec-dz-main">Drop structure files here</div>
               <div class="ec-dz-sub">or click to browse · single &amp; bulk supported</div>
             </div>
           </div>
@@ -417,6 +439,7 @@ class ExtractCoordsPanel {
       </div>
     `;
     this._bindEvents();
+    addTestButton(this.container.querySelector('#ec-dz'), { files: ['halfc1.cif', 'full.cif'], input: this.container.querySelector('#ec-file-input'), title: 'Load the two benchmark catalyst CIFs: halfc1 (204 atoms) and full (336 atoms)' });
   }
 
   _bindEvents() {
@@ -439,7 +462,7 @@ class ExtractCoordsPanel {
   }
 
   _addFiles(fileList) {
-    const arr = Array.from(fileList).filter(f => f.name.toLowerCase().endsWith('.cif'));
+    const arr = Array.from(fileList);
     for (const f of arr) {
       if (!this.files.find(s => s.name === f.name && s.file.size === f.size)) {
         this.files.push({ file: f, name: f.name, result: null, error: null });
@@ -462,7 +485,7 @@ class ExtractCoordsPanel {
     if (!entry) return;
     const fn = this.container.querySelector('#ec-output-filename');
     fn.className = 'ec-output-filename';
-    fn.textContent = entry.name.replace(/\.cif$/i, '.txt');
+    fn.textContent = entry.name.replace(/\.[^.]+$/, '') + '.txt';
     if (entry.error)        this._showError(entry.error);
     else if (entry.result)  this._showResult(entry.result);
     else                    this._showPlaceholder('Click "Convert All" to process this file');
@@ -551,7 +574,7 @@ class ExtractCoordsPanel {
       const entry = this.files[i];
       entry.result = null; entry.error = null;
       try {
-        const text = await readFileText(entry.file);
+        const text = structureAsCIF(entry.name, await readFileText(entry.file)).text;
         entry.result = cifToQE(text, mode, dp);
       } catch (e) {
         entry.error = e.message;
@@ -581,7 +604,7 @@ class ExtractCoordsPanel {
   _downloadSingle() {
     const entry = this.files[this.activeIdx];
     if (!entry?.result) return;
-    dlBlob(entry.result.text, entry.name.replace(/\.cif$/i, '.txt'));
+    dlBlob(entry.result.text, entry.name.replace(/\.[^.]+$/, '') + '.txt');
   }
 
   async _downloadAll() {
@@ -590,9 +613,9 @@ class ExtractCoordsPanel {
     if (done.length === 1) { this.activeIdx = this.files.indexOf(done[0]); this._downloadSingle(); return; }
     let JSZip;
     try { JSZip = (await import('jszip')).default; }
-    catch { alert('JSZip not available. Run: npm install jszip'); return; }
+    catch { showMessage('JSZip not available. Run: npm install jszip'); return; }
     const zip = new JSZip();
-    for (const entry of done) zip.file(entry.name.replace(/\.cif$/i, '.txt'), entry.result.text);
+    for (const entry of done) zip.file(entry.name.replace(/\.[^.]+$/, '') + '.txt', entry.result.text);
     const blob = await zip.generateAsync({ type: 'blob' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = 'qe_atomic_positions.zip'; a.click();
@@ -633,7 +656,7 @@ class FixerPanel {
           <div class="if-mode-sub">Pick the workflow that matches what files you have available.</div>
           <div class="if-mode-cards">
             <div class="if-mode-card" id="if-card-combine">
-              <span class="if-mc-icon">🔗</span>
+              <span class="if-mc-icon">⇄</span>
               <div class="if-mc-title">Combine .in + .out</div>
               <div class="if-mc-desc">Upload your <strong>original .in file</strong> and the <strong>relaxation .out file</strong>. The app keeps your input exactly as-is and only updates <code>ATOMIC_POSITIONS</code> (and <code>CELL_PARAMETERS</code> for vc-relax) with the final relaxed values.</div>
               <span class="if-mc-tag if-chip if-cg">Recommended</span>
@@ -667,14 +690,14 @@ class FixerPanel {
           <div class="if-upload-row" id="if-upload-zone">
             <div class="if-dz" id="if-dz-in">
               <input type="file" id="if-in-input" accept=".in,.txt">
-              <span class="if-dz-ico">📄</span>
+              <span class="if-dz-ico">▤</span>
               <div class="if-dz-t">Original .in file</div>
               <div class="if-dz-s">Your pw.x input file with all namelists</div>
               <div class="if-dz-loaded" id="if-in-filename">—</div>
             </div>
             <div class="if-dz" id="if-dz-out">
               <input type="file" id="if-out-input" accept=".out,.log,.pwout,.txt">
-              <span class="if-dz-ico">📊</span>
+              <span class="if-dz-ico">▦</span>
               <div class="if-dz-t">Relaxation .out file</div>
               <div class="if-dz-s">pw.x output from relax or vc-relax</div>
               <div class="if-dz-loaded" id="if-out-filename">—</div>
@@ -684,7 +707,7 @@ class FixerPanel {
           <div class="if-upload-row if-single" id="if-upload-zone">
             <div class="if-dz" id="if-dz-out-only">
               <input type="file" id="if-out-only-input" accept=".out,.log,.pwout,.txt">
-              <span class="if-dz-ico">📊</span>
+              <span class="if-dz-ico">▦</span>
               <div class="if-dz-t">Drop your QE .out file</div>
               <div class="if-dz-s">relax or vc-relax pw.x output. The full .in will be reconstructed.</div>
               <div class="if-dz-loaded" id="if-out-only-filename">—</div>
@@ -702,6 +725,15 @@ class FixerPanel {
       </div>
     `;
     this._bindUploadEvents();
+    addTestButton(this.container.querySelector('#if-dz-out-only'), { files: ['2NCB_Ag_vcrelax.out'], input: this.container.querySelector('#if-out-only-input'), title: 'Load a real vc-relax output from the benchmark set (2NCB_Ag, 49 atoms)' });
+    if (this.container.querySelector('#if-dz-in')) {
+      const q = sel => this.container.querySelector(sel);
+      addTestButton(q('#if-upload-zone'), {
+        files: ['2NCB_Ag_vcrelax.in'], input: q('#if-in-input'),
+        title: 'Load a matching pair from the benchmark set: 2NCB_Ag_vcrelax.in and its vc-relax output (49 atoms)',
+        then: async () => { const [out] = await fetchExamples(['2NCB_Ag_vcrelax.out']); feedInput(q('#if-out-input'), [out]); },
+      });
+    }
   }
 
   _bindUploadEvents() {
@@ -751,8 +783,8 @@ class FixerPanel {
     let P, oldText, newText, patchResult = null;
     try {
       P = parseQEOut(this._files.outText);
-      if (!P.finalAtoms?.length) throw new Error('No complete geometry is available for input generation.');
       if (!P.alatAng) throw new Error('Could not parse lattice parameter (alat) from the .out file.');
+      if (!P.finalAtoms?.length) throw new Error('No complete geometry in this .out file, so no input was made.');
       if (this._mode === 'combine') {
         oldText = this._files.inText;
         patchResult = patchInputFile(this._files.inText, P);
@@ -763,7 +795,7 @@ class FixerPanel {
         newText = buildIN(P, false);
       }
     } catch (e) {
-      alert('Error: ' + e.message);
+      showMessage('Error: ' + e.message);
       return;
     }
     this._st = { oldText, newText, filename: this._files.outName, P, patchResult };
@@ -802,11 +834,11 @@ class FixerPanel {
           <span class="if-info-stats">${P.finalAtoms ? P.finalAtoms.length : (P.nat||0)} atoms · ${P.nSteps} ionic step${P.nSteps !== 1 ? 's' : ''}</span>
           <div class="if-info-right">
             <span class="if-chip if-cb">${escapeHTML(P.calcType)}</span>
-            <span class="if-chip ${isRelaxed ? 'if-cg' : 'if-cr'}">${isRelaxed ? '✓ complete final coordinates' : '⚠ latest complete geometry'}</span>
+            <span class="if-chip ${isRelaxed ? 'if-cg' : 'if-cr'}">${isRelaxed ? '✓ complete final coordinates' : `⚠ ${P.structureSource === 'latest' ? 'latest complete geometry' : 'starting geometry'}`}</span>
             <span class="if-chip ${mode === 'combine' ? 'if-cg' : 'if-cb'}">${mode === 'combine' ? 'combine' : 'reconstruct'}</span>
           </div>
         </div>
-        ${!isRelaxed ? `<div class="if-warn-bar"><span>⚠</span><span>Final-coordinate completeness was not established. Using a complete available geometry; inspect the source run status.</span></div>` : ''}
+        ${!isRelaxed ? `<div class="if-warn-bar"><span>⚠</span><span>No complete final coordinates${P.jobDone ? '' : ' and no JOB DONE'}. ${P.structureSource === 'latest' ? `This input uses the latest complete geometry (step ${P.nSteps}).` : 'This input uses the starting geometry of the run.'} ${escapeHTML(P.warnings.at(-1) || '')}</span></div>` : ''}
         <div class="if-diff-bar">${diffItems.join('<span class="if-dot-sep">·</span>')}</div>
         <div class="if-editors">
           <div class="if-pane">
@@ -820,7 +852,7 @@ class FixerPanel {
           <div class="if-pane">
             <div class="if-pane-head">
               <span class="if-pane-title">Updated Input</span>
-              <span class="if-pane-badge if-pb-new">${isRelaxed ? 'final coords' : 'latest coords'}</span>
+              <span class="if-pane-badge if-pb-new">${isRelaxed ? 'final coords' : P.structureSource === 'latest' ? 'latest coords' : 'starting coords'}</span>
               <button class="if-copy-mini" id="if-copy-new">COPY</button>
             </div>
             <div class="if-code-area" id="if-code-new"></div>
@@ -887,7 +919,14 @@ class FixerPanel {
 // ═══════════════════════════════════════════════════════════════════════════════
 // OutputProcessorPage
 // ═══════════════════════════════════════════════════════════════════════════════
+/** What the shown structure is, in words, and the ending of saved file names. */
+const geometryText = p => (p.isRelaxed ? 'Final coordinates' : p.final?.source === 'latest' ? 'Latest complete geometry, not final' : p.final ? 'Starting geometry' : 'No complete geometry in this file');
+const suffixOf = p => (p.isRelaxed ? '_final' : p.final?.source === 'latest' ? '_latest' : '_initial');
+
 export class OutputProcessorPage {
+  /** ✦ Assistant: the page's visible settings and buttons (read from the page), applied like clicks. */
+  assistantSpec() { return ASSIST.spec(this); }
+  assistantApply(changes) { return ASSIST.apply(this, changes); }
   constructor(container, appState) {
     this.container = container;
     this.appState  = appState;

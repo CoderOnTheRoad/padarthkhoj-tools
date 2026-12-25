@@ -1,0 +1,246 @@
+{
+ "generator": "spglib 2.8.0",
+ "symprec": 0.001,
+ "cases": [
+  {
+   "file": "band-paths/centred/Bi_R3m_hex.cif",
+   "number": 166,
+   "international": "R-3m",
+   "nops": 36
+  },
+  {
+   "file": "band-paths/centred/C2m_example.cif",
+   "number": 12,
+   "international": "C2/m",
+   "nops": 8
+  },
+  {
+   "file": "band-paths/centred/Fe_bcc.cif",
+   "number": 229,
+   "international": "Im-3m",
+   "nops": 96
+  },
+  {
+   "file": "band-paths/centred/Immm_example.cif",
+   "number": 71,
+   "international": "Immm",
+   "nops": 16
+  },
+  {
+   "file": "band-paths/centred/In_bct.cif",
+   "number": 139,
+   "international": "I4/mmm",
+   "nops": 32
+  },
+  {
+   "file": "band-paths/centred/NaCl.cif",
+   "number": 225,
+   "international": "Fm-3m",
+   "nops": 192
+  },
+  {
+   "file": "band-paths/centred/Si_diamond.cif",
+   "number": 227,
+   "international": "Fd-3m",
+   "nops": 192
+  },
+  {
+   "file": "band-paths/centred/TiO2_anatase.cif",
+   "number": 141,
+   "international": "I4_1/amd",
+   "nops": 32
+  },
+  {
+   "file": "band-paths/centred/TiSi2_Fddd.cif",
+   "number": 70,
+   "international": "Fddd",
+   "nops": 32
+  },
+  {
+   "file": "band-paths/centred/alpha_U.cif",
+   "number": 63,
+   "international": "Cmcm",
+   "nops": 16
+  },
+  {
+   "file": "builder/bulk/Al2O3_corundum.cif",
+   "number": 167,
+   "international": "R-3c",
+   "nops": 36
+  },
+  {
+   "file": "builder/bulk/Au_fcc.cif",
+   "number": 225,
+   "international": "Fm-3m",
+   "nops": 192
+  },
+  {
+   "file": "builder/bulk/C_diamond.cif",
+   "number": 227,
+   "international": "Fd-3m",
+   "nops": 192
+  },
+  {
+   "file": "builder/bulk/CaF2_fluorite.cif",
+   "number": 225,
+   "international": "Fm-3m",
+   "nops": 192
+  },
+  {
+   "file": "builder/bulk/CeO2_fluorite.cif",
+   "number": 225,
+   "international": "Fm-3m",
+   "nops": 192
+  },
+  {
+   "file": "builder/bulk/Cu2O_cuprite.cif",
+   "number": 224,
+   "international": "Pn-3m",
+   "nops": 48
+  },
+  {
+   "file": "builder/bulk/Cu_fcc.cif",
+   "number": 225,
+   "international": "Fm-3m",
+   "nops": 192
+  },
+  {
+   "file": "builder/bulk/Fe_bcc.cif",
+   "number": 229,
+   "international": "Im-3m",
+   "nops": 96
+  },
+  {
+   "file": "builder/bulk/GaAs_zb.cif",
+   "number": 216,
+   "international": "F-43m",
+   "nops": 96
+  },
+  {
+   "file": "builder/bulk/Ge_diamond.cif",
+   "number": 227,
+   "international": "Fd-3m",
+   "nops": 192
+  },
+  {
+   "file": "builder/bulk/MgO_rs.cif",
+   "number": 225,
+   "international": "Fm-3m",
+   "nops": 192
+  },
+  {
+   "file": "builder/bulk/Mg_hcp.cif",
+   "number": 194,
+   "international": "P6_3/mmc",
+   "nops": 24
+  },
+  {
+   "file": "builder/bulk/MoS2_2H.cif",
+   "number": 194,
+   "international": "P6_3/mmc",
+   "nops": 24
+  },
+  {
+   "file": "builder/bulk/NaCl_rs.cif",
+   "number": 225,
+   "international": "Fm-3m",
+   "nops": 192
+  },
+  {
+   "file": "builder/bulk/Ni_fcc.cif",
+   "number": 225,
+   "international": "Fm-3m",
+   "nops": 192
+  },
+  {
+   "file": "builder/bulk/Pt_fcc.cif",
+   "number": 225,
+   "international": "Fm-3m",
+   "nops": 192
+  },
+  {
+   "file": "builder/bulk/Ru_hcp.cif",
+   "number": 194,
+   "international": "P6_3/mmc",
+   "nops": 24
+  },
+  {
+   "file": "builder/bulk/Si_diamond.cif",
+   "number": 227,
+   "international": "Fd-3m",
+   "nops": 192
+  },
+  {
+   "file": "builder/bulk/SrTiO3_perov.cif",
+   "number": 221,
+   "international": "Pm-3m",
+   "nops": 48
+  },
+  {
+   "file": "builder/bulk/TiO2_anatase.cif",
+   "number": 141,
+   "international": "I4_1/amd",
+   "nops": 32
+  },
+  {
+   "file": "builder/bulk/TiO2_rutile.cif",
+   "number": 136,
+   "international": "P4_2/mnm",
+   "nops": 16
+  },
+  {
+   "file": "builder/bulk/ZnO_wz.cif",
+   "number": 186,
+   "international": "P6_3mc",
+   "nops": 12
+  },
+  {
+   "file": "builder/bulk/graphite.cif",
+   "number": 194,
+   "international": "P6_3/mmc",
+   "nops": 24
+  },
+  {
+   "file": "builder/bulk/hBN.cif",
+   "number": 194,
+   "international": "P6_3/mmc",
+   "nops": 24
+  },
+  {
+   "file": "xrd/CeO2.cif",
+   "number": 225,
+   "international": "Fm-3m",
+   "nops": 192
+  },
+  {
+   "file": "xrd/CuAu_disordered.cif",
+   "number": 225,
+   "international": "Fm-3m",
+   "nops": 192
+  },
+  {
+   "file": "xrd/ZnO.cif",
+   "number": 186,
+   "international": "P6_3mc",
+   "nops": 12
+  },
+  {
+   "file": "xrd/ZrO2_mono.cif",
+   "number": 14,
+   "international": "P2_1/c",
+   "nops": 4
+  },
+  {
+   "file": "xrd/corundum.cif",
+   "number": 167,
+   "international": "R-3c",
+   "nops": 36
+  },
+  {
+   "file": "xrd/rutile.cif",
+   "number": 136,
+   "international": "P4_2/mnm",
+   "nops": 16
+  }
+ ]
+}

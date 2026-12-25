@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Free energies from a reaction and output files (Reaction → ΔG)",
+  "scopeNote": "Reaction text, free energies with the computational hydrogen electrode, file-name matching, energies read from pw.x and VASP files, and the master file. The pw.x energies are checked against ASE on three real outputs and the OUTCAR reader on two real relaxations; the choice between the three VASP energies, the OSZICAR and the vasprun.xml readers are checked on controlled files only. The window itself (dropping files, tables, hand-off to the diagram) is checked in the browser, not here.",
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:30.132Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "summary": {
+    "cases": 5,
+    "mechanisms": 9,
+    "pathways": 225,
+    "filesMatched": 14436,
+    "realOutputs": 5,
+    "maxErrorEv": 1.2969334051149417e-8,
+    "rules": 103,
+    "passed": 103,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "Reaction text",
+      "rule": "8 ways of writing one step read the same",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "coefficients: 1/2 O2 and 2H+ + 2e-",
+      "status": "pass",
+      "detail": "[]"
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "HER: balanced, one route of 3 states, and the written-back text reads the same",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "OER: balanced, one route of 5 states, and the written-back text reads the same",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "ORR 4e: balanced, one route of 5 states, and the written-back text reads the same",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "ORR 2e: balanced, one route of 3 states, and the written-back text reads the same",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "CO2 to CO: balanced, one route of 4 states, and the written-back text reads the same",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "CO2 to HCOOH: balanced, one route of 3 states, and the written-back text reads the same",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "CO2 to CH4: balanced, one route of 9 states, and the written-back text reads the same",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "NRR distal: balanced, one route of 9 states, and the written-back text reads the same",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "CO coupling: balanced, one route of 5 states, and the written-back text reads the same",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "refused with a reason: * + CO2 -> *CO",
+      "status": "pass",
+      "detail": "Line 1 is not balanced: the left side has C O2, the right side has C O."
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "refused with a reason: * + CO2 + H+ + e- -> *COH",
+      "status": "pass",
+      "detail": "Line 1 is not balanced: the left side has C H O2, the right side has C H O."
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "refused with a reason: * + H2O -> *OH + H+",
+      "status": "pass",
+      "detail": "Line 1: H⁺ and e⁻ must come together as (H⁺ + e⁻): steps with only a proton or only an electron are not supported. Line 1 is not balanced: the left side has H2 O, the right side has H O."
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "refused with a reason: * + H2O + e- -> *OH",
+      "status": "pass",
+      "detail": "Line 1: H⁺ and e⁻ must come together as (H⁺ + e⁻): steps with only a proton or only an electron are not supported. Line 1 is not balanced: the left side has H2 O, the right side has H O."
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "refused with a reason: * + OH- -> *OH + e-",
+      "status": "pass",
+      "detail": "Line 1: “OH-” is not a chemical formula (charged species such as OH⁻ are not supported). Line 1: H⁺ and e⁻ must come together as (H⁺ + e⁻): steps with only a proton or only an electron are not supported. Line 1 is not balanced: the left side has —, the right side has H O."
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "refused with a reason: * + NH4+ -> *NH3 + H+ + e-",
+      "status": "pass",
+      "detail": "Line 1: a “+” has nothing after it (charged species such as NH4⁺ or OH⁻ are not supported)."
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "refused with a reason: CO2 + H2 -> HCOOH",
+      "status": "pass",
+      "detail": "Line 1: no surface (*) on either side. Mark adsorbed species with *, and the free site with a lone *."
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "refused with a reason: * + CO2 + H+ + e- *COOH",
+      "status": "pass",
+      "detail": "Line 1: write one step as “left -> right”, for example “* + CO2 + H+ + e- -> *COOH”."
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "refused with a reason: * + Zz2 -> *Zz2",
+      "status": "pass",
+      "detail": "Line 1: “Zz2” is not a chemical formula (at “Zz2”). Line 1: “Zz2” is not a chemical formula (at “Zz2”)."
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "refused with a reason: * + 2H+ + e- -> *H",
+      "status": "pass",
+      "detail": "Line 1: the numbers of H⁺ and e⁻ differ. Line 1 is not balanced: the left side has H2, the right side has H."
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "refused with a reason: -> *H",
+      "status": "pass",
+      "detail": "Line 1: write one step as “left -> right”, for example “* + CO2 + H+ + e- -> *COOH”."
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "two steps from the same state make two routes, named after the state that differs",
+      "status": "pass",
+      "detail": "via *COOH, via *OCHO"
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "routes that split and meet again are both followed to the end",
+      "status": "pass",
+      "detail": "* + N2>*N2>*NNH>*NNH2>*NHNH2>*NH2NH2 ; * + N2>*N2>*NNH>*NHNH>*NHNH2>*NH2NH2"
+    },
+    {
+      "scope": "Reaction text",
+      "rule": "a cycle ends when it returns to a state; a step that is never reached is reported",
+      "status": "pass",
+      "detail": "Line 3 is never reached: no earlier step ends in *OH. The first line sets where the reaction starts."
+    },
+    {
+      "scope": "Free energies",
+      "rule": "HER: ΔG of every state for 25 random catalysts equals the state-label engine and the written-out formula (≤ 1e-9 eV)",
+      "status": "pass",
+      "detail": "largest difference 4.26e-14 eV"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "HER: electrons per step and the limiting potential",
+      "status": "pass",
+      "detail": "largest difference in U_L 2.84e-14 V"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "OER: ΔG of every state for 25 random catalysts equals the state-label engine and the written-out formula (≤ 1e-9 eV)",
+      "status": "pass",
+      "detail": "largest difference 5.68e-14 eV"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "OER: electrons per step and the limiting potential",
+      "status": "pass",
+      "detail": "largest difference in U_L 2.66e-14 V"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "ORR 4e: ΔG of every state for 25 random catalysts equals the state-label engine and the written-out formula (≤ 1e-9 eV)",
+      "status": "pass",
+      "detail": "largest difference 1.07e-13 eV"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "ORR 4e: electrons per step and the limiting potential",
+      "status": "pass",
+      "detail": "largest difference in U_L 5.33e-14 V"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "ORR 2e: ΔG of every state for 25 random catalysts equals the state-label engine and the written-out formula (≤ 1e-9 eV)",
+      "status": "pass",
+      "detail": "largest difference 7.11e-14 eV"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "ORR 2e: electrons per step and the limiting potential",
+      "status": "pass",
+      "detail": "largest difference in U_L 4.62e-14 V"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "CO2 to CO: ΔG of every state for 25 random catalysts equals the state-label engine and the written-out formula (≤ 1e-9 eV)",
+      "status": "pass",
+      "detail": "largest difference 8.88e-14 eV"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "CO2 to CO: electrons per step and the limiting potential",
+      "status": "pass",
+      "detail": "largest difference in U_L 2.49e-14 V"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "CO2 to HCOOH: ΔG of every state for 25 random catalysts equals the state-label engine and the written-out formula (≤ 1e-9 eV)",
+      "status": "pass",
+      "detail": "largest difference 4.97e-14 eV"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "CO2 to HCOOH: electrons per step and the limiting potential",
+      "status": "pass",
+      "detail": "largest difference in U_L 2.84e-14 V"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "CO2 to CH4: ΔG of every state for 25 random catalysts equals the state-label engine and the written-out formula (≤ 1e-9 eV)",
+      "status": "pass",
+      "detail": "largest difference 1.41e-13 eV"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "CO2 to CH4: electrons per step and the limiting potential",
+      "status": "pass",
+      "detail": "largest difference in U_L 2.84e-14 V"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "NRR distal: ΔG of every state for 25 random catalysts equals the state-label engine and the written-out formula (≤ 1e-9 eV)",
+      "status": "pass",
+      "detail": "largest difference 1.30e-13 eV"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "NRR distal: electrons per step and the limiting potential",
+      "status": "pass",
+      "detail": "largest difference in U_L 4.26e-14 V"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "CO coupling: ΔG of every state for 25 random catalysts equals the state-label engine and the written-out formula (≤ 1e-9 eV)",
+      "status": "pass",
+      "detail": "largest difference 7.11e-14 eV"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "CO coupling: electrons per step and the limiting potential",
+      "status": "pass",
+      "detail": "largest difference in U_L 2.84e-14 V"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "a branched reaction gives each path the values it has on its own",
+      "status": "pass",
+      "detail": "0.00e+0"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "the best path of a reduction is the one with the highest limiting potential",
+      "status": "pass",
+      "detail": "-13.132,-23.973 → 0"
+    },
+    {
+      "scope": "Free energies",
+      "rule": "diagram rows: paths that end in different products are drawn whole, with their electrons",
+      "status": "pass",
+      "detail": "[[\"via *COOH\",1],[\"via *COOH\",2],[\"via *COOH\",3],[\"via *COOH\",4],[\"via *OCHO\",1],[\"via *OCHO\",2],[\"via *OCHO\",3]]"
+    },
+    {
+      "scope": "Identities",
+      "rule": "OER: the four steps add up to 4.92 eV on 50 random catalysts when G(O2) is fixed by water splitting",
+      "status": "pass",
+      "detail": "1.78e-15"
+    },
+    {
+      "scope": "Identities",
+      "rule": "OER: U_eq = 1.23 V from the molecules; U_L is the largest step and η = U_L − 1.23 V",
+      "status": "pass",
+      "detail": "1.78e-15"
+    },
+    {
+      "scope": "Identities",
+      "rule": "the ideal OER catalyst (all steps 1.23 eV) has zero overpotential",
+      "status": "pass",
+      "detail": "1.230000,1.230000,1.230000,1.230000 η 1.021405182655144e-14"
+    },
+    {
+      "scope": "Identities",
+      "rule": "ORR is OER run backwards: same steps with opposite sign, and U_L(ORR) is the smallest OER step",
+      "status": "pass",
+      "detail": "-0.5423582124710116 vs -0.5423582124710116"
+    },
+    {
+      "scope": "Identities",
+      "rule": "HER: U_eq = 0 V, the two steps are ±ΔG(*H), and η = |ΔG(*H)|",
+      "status": "pass",
+      "detail": "ΔG(*H) = -0.0550 eV, η = 0.05499999999997973"
+    },
+    {
+      "scope": "Identities",
+      "rule": "adding a constant to every energy of a catalyst changes nothing",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Identities",
+      "rule": "a missing energy gives no number, and is named",
+      "status": "pass",
+      "detail": "[\"H\"]"
+    },
+    {
+      "scope": "Identities",
+      "rule": "without the H2 energy no step with H⁺ + e⁻ is given",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "File names",
+      "rule": "catalyst_state.out: 2406 files of 600 catalysts with awkward names go to the right catalyst, state or molecule",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "File names",
+      "rule": "catalyst_state.txt: 2406 files of 600 catalysts with awkward names go to the right catalyst, state or molecule",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "File names",
+      "rule": "catalyst_state_OUTCAR: 2406 files of 600 catalysts with awkward names go to the right catalyst, state or molecule",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "File names",
+      "rule": "folder/catalyst/state.out: 2406 files of 600 catalysts with awkward names go to the right catalyst, state or molecule",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "File names",
+      "rule": "folder/catalyst/state/OUTCAR: 2406 files of 600 catalysts with awkward names go to the right catalyst, state or molecule",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "File names",
+      "rule": "folder/catalyst_state/pw.out: 2406 files of 600 catalysts with awkward names go to the right catalyst, state or molecule",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "File names",
+      "rule": "a file called CO is the molecule on its own, and *CO inside a catalyst folder",
+      "status": "pass",
+      "detail": "mol CO, Cu|slab, Cu|CO, mol CO"
+    },
+    {
+      "scope": "File names",
+      "rule": "state names are matched without regard to case; the catalyst keeps its spelling",
+      "status": "pass",
+      "detail": "cu|slab, cu|COOH, Cu|COOH"
+    },
+    {
+      "scope": "File names",
+      "rule": "a state name without a catalyst, and unrelated files, are left out with a reason",
+      "status": "pass",
+      "detail": "none, none, none, none"
+    },
+    {
+      "scope": "File names",
+      "rule": "one dropped folder of a single catalyst gives that catalyst",
+      "status": "pass",
+      "detail": "Cu111|slab, Cu111|COOH, Cu111|OCHO, Cu111|CO"
+    },
+    {
+      "scope": "File names",
+      "rule": "the state is what follows the last underscore, whatever the catalyst name contains",
+      "status": "pass",
+      "detail": "Cu_CO|slab, slab|CO, CO|COOH, Pt_COOH|CO"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "full_scf.out: final energy equals ASE 3.30.0 (≤ 1e-8 Ry) and the run counts as converged",
+      "status": "pass",
+      "detail": "-4296.74159793 Ry, difference 0.0e+0"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "full_scf.out: the atoms equal ASE's",
+      "status": "pass",
+      "detail": "{\"C\":200,\"N\":16,\"H\":136}"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "full_scf.out: the same energy and atoms from the first and last megabytes alone",
+      "status": "pass",
+      "detail": "0.1 MB"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "full_scf.out: cut off after the last energy, it is flagged as not finished",
+      "status": "pass",
+      "detail": "the run did not end (no JOB DONE)"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "full_relax.out: final energy equals ASE 3.30.0 (≤ 1e-8 Ry) and the run counts as converged",
+      "status": "pass",
+      "detail": "-4278.31286654 Ry, difference 0.0e+0"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "full_relax.out: the atoms equal ASE's",
+      "status": "pass",
+      "detail": "{\"C\":200,\"N\":16,\"H\":120}"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "full_relax.out: the same energy and atoms from the first and last megabytes alone",
+      "status": "pass",
+      "detail": "14.8 MB"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "full_relax.out: cut off after the last energy, it is flagged as not finished",
+      "status": "pass",
+      "detail": "the relaxation did not finish"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "2NCB_Ag_vcrelax.out: final energy equals ASE 3.30.0 (≤ 1e-8 Ry) and the run counts as converged",
+      "status": "pass",
+      "detail": "-690.36319702 Ry, difference 0.0e+0"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "2NCB_Ag_vcrelax.out: the atoms equal ASE's",
+      "status": "pass",
+      "detail": "{\"C\":45,\"N\":2,\"Ag\":1,\"B\":1}"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "2NCB_Ag_vcrelax.out: the same energy and atoms from the first and last megabytes alone",
+      "status": "pass",
+      "detail": "1.2 MB"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "2NCB_Ag_vcrelax.out: cut off after the last energy, it is flagged as not finished",
+      "status": "pass",
+      "detail": "the run did not end (no JOB DONE)"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "example OUTCAR (OUTCAR_example_slab): final energy(sigma→0) equals ASE 3.30.0 (≤ 1e-8 eV)",
+      "status": "pass",
+      "detail": "-134.27518346 eV"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "example OUTCAR (OUTCAR_example_slab): the atoms equal ASE's",
+      "status": "pass",
+      "detail": "{\"Cu\":36}"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "example OUTCAR (OUTCAR_example_slab): the finished relaxation counts as converged",
+      "status": "pass",
+      "detail": "converged"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "example OUTCAR (OUTCAR_example_O): final energy(sigma→0) equals ASE 3.30.0 (≤ 1e-8 eV)",
+      "status": "pass",
+      "detail": "-139.80364912 eV"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "example OUTCAR (OUTCAR_example_O): the atoms equal ASE's",
+      "status": "pass",
+      "detail": "{\"Cu\":36,\"O\":1}"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "example OUTCAR (OUTCAR_example_O): the relaxation that ran into NSW is flagged as not converged",
+      "status": "pass",
+      "detail": "the relaxation stopped at the step limit (NSW)"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "the two example OUTCARs as Cu111_slab and Cu111_O: both read, the atoms of the O file are the clean surface plus one O, and only the unconverged run is marked",
+      "status": "pass",
+      "detail": "Cu111|1:O: the relaxation stopped at the step limit (NSW)"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "the same two files with their names swapped are caught: the “O” file has fewer atoms than the “slab” file",
+      "status": "pass",
+      "detail": "the file has fewer atoms than the clean surface more than the clean surface, but *O needs O"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "OUTCAR (controlled): the last of each of the three energies is read, sigma→0 by default",
+      "status": "pass",
+      "detail": "-150.12345678,-150.2,-150.05"
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "OUTCAR (controlled): atoms from VRHFIN and “ions per type”",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "OUTCAR (controlled): a relaxation without “reached required accuracy”, or a run that did not end, is flagged; a single point is not",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "OSZICAR or VASP screen output (controlled): the last F and E0; convergence is said to be unknown",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "vasprun.xml (controlled): the last energies",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Energies from files",
+      "rule": "a pw.x run without a converged SCF, and a file of another program, are refused with a reason",
+      "status": "pass",
+      "detail": "no final energy (“! total energy”): the SCF did not finish | no energy found: this is not a pw.x output, OUTCAR, OSZICAR or vasprun.xml"
+    },
+    {
+      "scope": "Whole run",
+      "rule": "2405 files: 2,399 surface energies and 5 molecules read, 1 file left out, none refused",
+      "status": "pass",
+      "detail": "[2399,5,1,0]"
+    },
+    {
+      "scope": "Whole run",
+      "rule": "599 complete catalysts: ΔG of every step and U_L of both paths equal the energies written into the files (≤ 1e-6 eV)",
+      "status": "pass",
+      "detail": "largest difference 1.30e-8 eV"
+    },
+    {
+      "scope": "Whole run",
+      "rule": "the catalyst with a missing file is named, keeps the path it has, and loses only the other",
+      "status": "pass",
+      "detail": "Ni_117: COOH"
+    },
+    {
+      "scope": "Whole run",
+      "rule": "the one file with the wrong atoms and the one unconverged run are the only cells marked",
+      "status": "pass",
+      "detail": "Pt_133|1:OCHO:error Au_144|1:OCHO:warn"
+    },
+    {
+      "scope": "Master file",
+      "rule": "CSV: reaction, molecules, corrections, settings and 600 × 4 energies come back with identical results",
+      "status": "pass",
+      "detail": "621 lines, 40 kB"
+    },
+    {
+      "scope": "Master file",
+      "rule": "CSV saved again by a spreadsheet (BOM, CRLF, semicolons) reads the same",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Master file",
+      "rule": "Excel workbook: identical results, with a Results sheet beside the five input sheets",
+      "status": "pass",
+      "detail": "557 kB"
+    },
+    {
+      "scope": "Master file",
+      "rule": "a workbook written by a spreadsheet program (shared strings, sparse cells, extra sheet) is read",
+      "status": "pass",
+      "detail": "U_L -0.10000000000000009"
+    },
+    {
+      "scope": "Master file",
+      "rule": "refused with a reason: a diagram CSV",
+      "status": "pass",
+      "detail": "This is not a free-energy batch file: the first line should start with “#PadarthKhoj free-energy batch”."
+    },
+    {
+      "scope": "Master file",
+      "rule": "refused with a reason: an unknown state column",
+      "status": "pass",
+      "detail": "The energy table has columns that are not states of the reaction: slabb."
+    },
+    {
+      "scope": "Master file",
+      "rule": "refused with a reason: a catalyst listed twice",
+      "status": "pass",
+      "detail": "The catalyst “Cu_100” appears twice in the energy table."
+    },
+    {
+      "scope": "Master file",
+      "rule": "refused with a reason: no reaction",
+      "status": "pass",
+      "detail": "This file has no reaction steps."
+    }
+  ],
+  "cases": [
+    {
+      "case": "reaction-text",
+      "rules": 25,
+      "runtime_ms": 12.777
+    },
+    {
+      "case": "free-energies",
+      "rules": 29,
+      "runtime_ms": 55.486
+    },
+    {
+      "case": "file-names",
+      "rules": 11,
+      "runtime_ms": 41.9
+    },
+    {
+      "case": "energies-from-files",
+      "rules": 26,
+      "runtime_ms": 141.797
+    },
+    {
+      "case": "whole-run",
+      "rules": 12,
+      "runtime_ms": 202.321
+    }
+  ]
+}

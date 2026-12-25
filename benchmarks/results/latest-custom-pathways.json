@@ -41,12 +41,12 @@
     ]
   },
   "environment": {
-    "timestampUtc": "2026-08-14T10:10:57.844Z",
-    "node": "v24.15.0",
-    "platform": "darwin",
-    "architecture": "arm64",
-    "osRelease": "25.5.0",
-    "cpu": "Apple M2"
+    "timestampUtc": "2026-12-25T19:39:05.244Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
   },
   "summary": {
     "uploadedMolecules": 3,
@@ -183,13 +183,13 @@
       "scope": "halfc1",
       "rule": "ZIP JSON fidelity",
       "status": "pass",
-      "detail": "30923 ZIP bytes"
+      "detail": "30947 ZIP bytes"
     },
     {
       "scope": "halfc1",
       "rule": "generation completed",
       "status": "pass",
-      "detail": "7.162 ms"
+      "detail": "44.056 ms"
     },
     {
       "scope": "full",
@@ -267,13 +267,13 @@
       "scope": "full",
       "rule": "ZIP JSON fidelity",
       "status": "pass",
-      "detail": "48250 ZIP bytes"
+      "detail": "48274 ZIP bytes"
     },
     {
       "scope": "full",
       "rule": "generation completed",
       "status": "pass",
-      "detail": "4.167 ms"
+      "detail": "68.556 ms"
     },
     {
       "scope": "negative controls",

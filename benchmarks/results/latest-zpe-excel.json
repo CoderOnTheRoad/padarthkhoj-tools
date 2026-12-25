@@ -28,17 +28,17 @@
     "note": "The workbook does not state temperature in kelvin. kT in joules and kT in eV are preserved exactly as used and are not mutually equivalent under the stated eV conversion."
   },
   "environment": {
-    "timestampUtc": "2026-08-14T10:10:57.401Z",
-    "applicationVersion": "1.0.0",
-    "gitCommit": "unavailable",
+    "timestampUtc": "2026-12-25T19:39:03.916Z",
+    "applicationVersion": "2.0.0",
+    "gitCommit": "1bb6b161a178054a0f3c63d769ad278259d1f70c",
     "gitDirty": true,
-    "node": "v24.15.0",
-    "platform": "darwin",
-    "architecture": "arm64",
-    "osRelease": "25.5.0",
-    "cpu": "Apple M2",
-    "logicalCpus": 8,
-    "totalMemoryBytes": 17179869184
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logicalCpus": 2,
+    "totalMemoryBytes": 8413270016
   },
   "summary": {
     "total": 23,
@@ -88,7 +88,7 @@
         "zpe": -0.07029184808411934,
         "ts": 3.0591186496784855
       },
-      "durationMs": 0.248375
+      "durationMs": 0.364277
     },
     {
       "id": "excel-co",
@@ -119,7 +119,7 @@
         "zpe": -0.07029184808413737,
         "ts": 3.07079496639207
       },
-      "durationMs": 0.020417
+      "durationMs": 0.020528
     },
     {
       "id": "excel-cho",
@@ -150,7 +150,7 @@
         "zpe": -0.07029184808413125,
         "ts": 3.030224440647314
       },
-      "durationMs": 0.017875
+      "durationMs": 0.014733
     },
     {
       "id": "excel-coh",
@@ -181,7 +181,7 @@
         "zpe": -0.07029184808411112,
         "ts": 3.0930193847617637
       },
-      "durationMs": 0.01475
+      "durationMs": 0.011971
     },
     {
       "id": "excel-2co",
@@ -212,7 +212,7 @@
         "zpe": -0.07029184808412939,
         "ts": 3.0326789206070743
       },
-      "durationMs": 0.017125
+      "durationMs": 0.01344
     },
     {
       "id": "excel-cocoh",
@@ -243,7 +243,7 @@
         "zpe": -0.0702918480841183,
         "ts": 3.067864725606365
       },
-      "durationMs": 0.017666
+      "durationMs": 0.013098
     },
     {
       "id": "excel-cco",
@@ -274,7 +274,7 @@
         "zpe": -0.07029184808413275,
         "ts": 3.0176487185447485
       },
-      "durationMs": 0.014083
+      "durationMs": 0.010542
     },
     {
       "id": "excel-chco",
@@ -305,7 +305,7 @@
         "zpe": -0.07029184808413831,
         "ts": 3.0821831124536745
       },
-      "durationMs": 0.015875
+      "durationMs": 0.011367
     },
     {
       "id": "excel-chcho",
@@ -336,7 +336,7 @@
         "zpe": -0.07029184808413758,
         "ts": 3.0909391639380113
       },
-      "durationMs": 0.027917
+      "durationMs": 0.038994
     },
     {
       "id": "excel-ch2cho",
@@ -367,7 +367,7 @@
         "zpe": -0.07029184808415373,
         "ts": 2.9969734286401617
       },
-      "durationMs": 0.041875
+      "durationMs": 0.029484
     },
     {
       "id": "excel-o",
@@ -398,7 +398,7 @@
         "zpe": -0.07029184808413995,
         "ts": 3.217575468842045
       },
-      "durationMs": 0.011833
+      "durationMs": 0.009457
     },
     {
       "id": "excel-oh",
@@ -429,7 +429,7 @@
         "zpe": -0.07029184808414443,
         "ts": 3.0787046242430085
       },
-      "durationMs": 0.013208
+      "durationMs": 0.008419
     },
     {
       "id": "excel-ch3cho",
@@ -460,7 +460,7 @@
         "zpe": -0.07029184808414876,
         "ts": 2.9774089427445625
       },
-      "durationMs": 0.018333
+      "durationMs": 0.013973
     },
     {
       "id": "excel-ch3ch2o",
@@ -491,7 +491,7 @@
         "zpe": -0.07029184808414109,
         "ts": 3.0226620375242224
       },
-      "durationMs": 0.01975
+      "durationMs": 0.014568
     },
     {
       "id": "excel-ch3ch2oh",
@@ -522,7 +522,7 @@
         "zpe": -0.07029184808413703,
         "ts": 3.0004634528061227
       },
-      "durationMs": 0.0195
+      "durationMs": 0.020929
     },
     {
       "id": "excel-co-free",
@@ -553,7 +553,7 @@
         "zpe": -0.07029184808413219,
         "ts": 3.1236530085824774
       },
-      "durationMs": 0.007083
+      "durationMs": 0.0051
     },
     {
       "id": "excel-h2",
@@ -584,7 +584,7 @@
         "zpe": -0.07029184808411842,
         "ts": 2.92317528095763
       },
-      "durationMs": 0.008209
+      "durationMs": 0.005284
     },
     {
       "id": "excel-o2",
@@ -615,7 +615,7 @@
         "zpe": -0.0702918480841558,
         "ts": 2.8636882917159547
       },
-      "durationMs": 0.006708
+      "durationMs": 0.007939
     },
     {
       "id": "excel-co2-free",
@@ -646,7 +646,7 @@
         "zpe": -0.07029184808412602,
         "ts": 2.9199441253321106
       },
-      "durationMs": 0.008875
+      "durationMs": 0.006169
     },
     {
       "id": "excel-h2o",
@@ -677,7 +677,7 @@
         "zpe": -0.07029184808412324,
         "ts": 3.020941847836319
       },
-      "durationMs": 0.008458
+      "durationMs": 0.009206
     },
     {
       "id": "excel-h2o2",
@@ -708,7 +708,7 @@
         "zpe": -0.07029184808412649,
         "ts": 2.8846276558297577
       },
-      "durationMs": 0.010459
+      "durationMs": 0.009508
     },
     {
       "id": "excel-c2h4",
@@ -739,7 +739,7 @@
         "zpe": -0.07029184808412936,
         "ts": 3.03927069674144
       },
-      "durationMs": 0.012625
+      "durationMs": 0.011584
     },
     {
       "id": "excel-ch4",
@@ -770,7 +770,7 @@
         "zpe": -0.07029184808412023,
         "ts": 2.869084607045917
       },
-      "durationMs": 0.011667
+      "durationMs": 0.039912
     }
   ]
 }

@@ -1,0 +1,1770 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Powder XRD Simulator — peak positions, multiplicities and intensities against NIST and pymatgen",
+  "scopeNote": "Kinematic ideal-powder model. Sample effects (texture, micro-absorption, extinction, particle statistics) are outside the model; see XRD_VALIDATION.md for the full NIST comparison including Cr2O3, rutile and corundum.",
+  "datasetVersion": "xrd-1.0.0",
+  "tolerances": {
+    "nist640cTwoThetaDeg": 0.0002,
+    "pymatgenTwoThetaDeg": 0.005,
+    "pymatgenRelativeIntensityPercent": 1,
+    "nist674aCeO2Points": 2,
+    "nist674aZnOPoints": 3.5
+  },
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:12.950Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "summary": {
+    "structures": 7,
+    "referenceSets": 3,
+    "pymatgenPeaks": 204,
+    "nistLines": 20,
+    "maximumTwoThetaErrorDeg": 0.00004989969137625394,
+    "maximumPymatgenIntensityErrorPercent": 0.5920198961240501,
+    "maximumNistIntensityErrorPoints": 3.1338115374722264,
+    "rules": 236,
+    "passed": 236,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "fixtures",
+      "rule": "SHA-256 CeO2.cif",
+      "status": "pass",
+      "detail": "0bddae75796c792c",
+      "error": null
+    },
+    {
+      "scope": "fixtures",
+      "rule": "SHA-256 CuAu_disordered.cif",
+      "status": "pass",
+      "detail": "a7baf4a53a470f88",
+      "error": null
+    },
+    {
+      "scope": "fixtures",
+      "rule": "SHA-256 ZnO.cif",
+      "status": "pass",
+      "detail": "fdba5b3b92c794ab",
+      "error": null
+    },
+    {
+      "scope": "fixtures",
+      "rule": "SHA-256 ZrO2_mono.cif",
+      "status": "pass",
+      "detail": "413fe487c46c8a16",
+      "error": null
+    },
+    {
+      "scope": "fixtures",
+      "rule": "SHA-256 corundum.cif",
+      "status": "pass",
+      "detail": "cf6ef78670e9ce74",
+      "error": null
+    },
+    {
+      "scope": "fixtures",
+      "rule": "SHA-256 pymatgen_reference.json",
+      "status": "pass",
+      "detail": "ab1dd3b562cfd7ae",
+      "error": null
+    },
+    {
+      "scope": "fixtures",
+      "rule": "SHA-256 rutile.cif",
+      "status": "pass",
+      "detail": "dbfcd2192700be75",
+      "error": null
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "2θ of 111",
+      "status": "pass",
+      "detail": "28.44093° vs 28.4409°",
+      "error": 0.000027268647109224275
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "2θ of 220",
+      "status": "pass",
+      "detail": "47.30026° vs 47.3003°",
+      "error": 0.00003523736066313177
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "2θ of 311",
+      "status": "pass",
+      "detail": "56.11934° vs 56.1193°",
+      "error": 0.00004226355641634427
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "2θ of 400",
+      "status": "pass",
+      "detail": "69.12609° vs 69.1261°",
+      "error": 0.000008853864400748535
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "2θ of 331",
+      "status": "pass",
+      "detail": "76.37176° vs 76.3718°",
+      "error": 0.000040279817469013324
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "2θ of 422",
+      "status": "pass",
+      "detail": "88.02469° vs 88.0247°",
+      "error": 0.000009272879296418068
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "2θ of 511",
+      "status": "pass",
+      "detail": "94.94633° vs 94.9463°",
+      "error": 0.00003143042093256554
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "2θ of 440",
+      "status": "pass",
+      "detail": "106.70086° vs 106.7009°",
+      "error": 0.00003951624364617601
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "2θ of 531",
+      "status": "pass",
+      "detail": "114.08342° vs 114.0834°",
+      "error": 0.000020665893032401073
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "2θ of 620",
+      "status": "pass",
+      "detail": "127.53303° vs 127.533°",
+      "error": 0.000026306139616849578
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "2θ of 533",
+      "status": "pass",
+      "detail": "136.87885° vs 136.8789°",
+      "error": 0.00004807379193039196
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "forbidden 200 absent",
+      "status": "pass",
+      "detail": "diamond-structure extinction",
+      "error": null
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "forbidden 222 absent",
+      "status": "pass",
+      "detail": "diamond-structure extinction",
+      "error": null
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "multiplicity of 111",
+      "status": "pass",
+      "detail": "8 (expected 8)",
+      "error": null
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "multiplicity of 311",
+      "status": "pass",
+      "detail": "24 (expected 24)",
+      "error": null
+    },
+    {
+      "scope": "NIST SRM 640c Si",
+      "rule": "multiplicity of 511",
+      "status": "pass",
+      "detail": "32 (expected 32, 511/333 overlap)",
+      "error": null
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 27.434°",
+      "status": "pass",
+      "detail": "Δ2θ 9.42e-8°, ΔI 0.000 %",
+      "error": 0
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 36.078°",
+      "status": "pass",
+      "detail": "Δ2θ 1.22e-5°, ΔI 0.128 %",
+      "error": 0.12765881883694163
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 39.188°",
+      "status": "pass",
+      "detail": "Δ2θ 4.54e-5°, ΔI 0.058 %",
+      "error": 0.05802758331672653
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 41.237°",
+      "status": "pass",
+      "detail": "Δ2θ 2.46e-5°, ΔI 0.011 %",
+      "error": 0.011113125552185465
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 44.041°",
+      "status": "pass",
+      "detail": "Δ2θ 2.86e-5°, ΔI 0.002 %",
+      "error": 0.00181912824225261
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 54.317°",
+      "status": "pass",
+      "detail": "Δ2θ 2.14e-5°, ΔI 0.284 %",
+      "error": 0.28445399388635195
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 56.623°",
+      "status": "pass",
+      "detail": "Δ2θ 2.54e-5°, ΔI 0.046 %",
+      "error": 0.0461480981536333
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 62.755°",
+      "status": "pass",
+      "detail": "Δ2θ 9.83e-6°, ΔI 0.015 %",
+      "error": 0.01517806621233575
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 64.043°",
+      "status": "pass",
+      "detail": "Δ2θ 2.52e-5°, ΔI 0.054 %",
+      "error": 0.053739157703873275
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 69.000°",
+      "status": "pass",
+      "detail": "Δ2θ 1.90e-5°, ΔI 0.134 %",
+      "error": 0.13395347445766248
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 69.797°",
+      "status": "pass",
+      "detail": "Δ2θ 2.23e-5°, ΔI 0.110 %",
+      "error": 0.10955481383263077
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 72.414°",
+      "status": "pass",
+      "detail": "Δ2θ 2.26e-5°, ΔI 0.004 %",
+      "error": 0.004327552908380827
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 76.533°",
+      "status": "pass",
+      "detail": "Δ2θ 5.06e-7°, ΔI 0.068 %",
+      "error": 0.06789836177487807
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 79.825°",
+      "status": "pass",
+      "detail": "Δ2θ 4.80e-5°, ΔI 0.007 %",
+      "error": 0.006710572023441497
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 82.331°",
+      "status": "pass",
+      "detail": "Δ2θ 2.94e-5°, ΔI 0.116 %",
+      "error": 0.11607410828275633
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 84.243°",
+      "status": "pass",
+      "detail": "Δ2θ 3.21e-5°, ΔI 0.037 %",
+      "error": 0.03690460706799881
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 87.474°",
+      "status": "pass",
+      "detail": "Δ2θ 2.59e-5°, ΔI 0.006 %",
+      "error": 0.005817388761233833
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 89.544°",
+      "status": "pass",
+      "detail": "Δ2θ 2.58e-5°, ΔI 0.039 %",
+      "error": 0.03900007602966582
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 90.697°",
+      "status": "pass",
+      "detail": "Δ2θ 4.31e-5°, ΔI 0.014 %",
+      "error": 0.014238520063993398
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 95.249°",
+      "status": "pass",
+      "detail": "Δ2θ 3.23e-5°, ΔI 0.000 %",
+      "error": 0.00039287967790002654
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 95.999°",
+      "status": "pass",
+      "detail": "Δ2θ 2.54e-5°, ΔI 0.006 %",
+      "error": 0.006428145698265553
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 97.159°",
+      "status": "pass",
+      "detail": "Δ2θ 4.20e-5°, ΔI 0.011 %",
+      "error": 0.01121096070396499
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 106.032°",
+      "status": "pass",
+      "detail": "Δ2θ 2.54e-5°, ΔI 0.058 %",
+      "error": 0.05784013531474086
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 116.225°",
+      "status": "pass",
+      "detail": "Δ2θ 2.81e-6°, ΔI 0.138 %",
+      "error": 0.13803910545091647
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 117.516°",
+      "status": "pass",
+      "detail": "Δ2θ 2.54e-5°, ΔI 0.152 %",
+      "error": 0.1522126650488076
+    },
+    {
+      "scope": "pymatgen rutile",
+      "rule": "peak at 119.876°",
+      "status": "pass",
+      "detail": "Δ2θ 3.24e-5°, ΔI 0.017 %",
+      "error": 0.016940740942663846
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 17.430°",
+      "status": "pass",
+      "detail": "Δ2θ 2.15e-5°, ΔI 0.032 %",
+      "error": 0.031519281718322745
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 24.045°",
+      "status": "pass",
+      "detail": "Δ2θ 6.72e-6°, ΔI 0.032 %",
+      "error": 0.03226294006614516
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 24.441°",
+      "status": "pass",
+      "detail": "Δ2θ 1.85e-5°, ΔI 0.056 %",
+      "error": 0.05555297191818376
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 28.167°",
+      "status": "pass",
+      "detail": "Δ2θ 2.95e-5°, ΔI 0.000 %",
+      "error": 0
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 31.456°",
+      "status": "pass",
+      "detail": "Δ2θ 1.68e-5°, ΔI 0.259 %",
+      "error": 0.25929973558758945
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 34.139°",
+      "status": "pass",
+      "detail": "Δ2θ 4.68e-5°, ΔI 0.177 %",
+      "error": 0.17707845398020083
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 34.388°",
+      "status": "pass",
+      "detail": "Δ2θ 4.97e-5°, ΔI 0.063 %",
+      "error": 0.0629374389203079
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 35.280°",
+      "status": "pass",
+      "detail": "Δ2θ 2.85e-5°, ΔI 0.125 %",
+      "error": 0.12507903289166755
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 35.875°",
+      "status": "pass",
+      "detail": "Δ2θ 1.76e-5°, ΔI 0.010 %",
+      "error": 0.00956235949632056
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 38.542°",
+      "status": "pass",
+      "detail": "Δ2θ 4.71e-6°, ΔI 0.084 %",
+      "error": 0.08380361807313896
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 40.703°",
+      "status": "pass",
+      "detail": "Δ2θ 4.33e-5°, ΔI 0.274 %",
+      "error": 0.27427923991236547
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 41.129°",
+      "status": "pass",
+      "detail": "Δ2θ 4.74e-5°, ΔI 0.107 %",
+      "error": 0.10670494189684643
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 41.366°",
+      "status": "pass",
+      "detail": "Δ2θ 1.76e-5°, ΔI 0.106 %",
+      "error": 0.10597258412818089
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 44.803°",
+      "status": "pass",
+      "detail": "Δ2θ 4.72e-5°, ΔI 0.163 %",
+      "error": 0.1631933164042776
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 45.486°",
+      "status": "pass",
+      "detail": "Δ2θ 4.21e-5°, ΔI 0.158 %",
+      "error": 0.15843195137267418
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 48.899°",
+      "status": "pass",
+      "detail": "Δ2θ 3.03e-5°, ΔI 0.048 %",
+      "error": 0.04833091605879325
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 49.239°",
+      "status": "pass",
+      "detail": "Δ2θ 4.34e-5°, ΔI 0.470 %",
+      "error": 0.4700277849265184
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 50.091°",
+      "status": "pass",
+      "detail": "Δ2θ 9.64e-6°, ΔI 0.592 %",
+      "error": 0.5920198961240501
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 50.541°",
+      "status": "pass",
+      "detail": "Δ2θ 2.09e-5°, ΔI 0.332 %",
+      "error": 0.3319949458745999
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 51.169°",
+      "status": "pass",
+      "detail": "Δ2θ 2.93e-5°, ΔI 0.147 %",
+      "error": 0.14658819353418018
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 54.060°",
+      "status": "pass",
+      "detail": "Δ2θ 4.85e-5°, ΔI 0.317 %",
+      "error": 0.3170814487892777
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 54.073°",
+      "status": "pass",
+      "detail": "Δ2θ 2.96e-5°, ΔI 0.042 %",
+      "error": 0.04222210435329821
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 55.253°",
+      "status": "pass",
+      "detail": "Δ2θ 4.78e-5°, ΔI 0.115 %",
+      "error": 0.11514737055580593
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 55.349°",
+      "status": "pass",
+      "detail": "Δ2θ 4.68e-5°, ΔI 0.269 %",
+      "error": 0.2692089313117503
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 55.565°",
+      "status": "pass",
+      "detail": "Δ2θ 3.21e-6°, ΔI 0.183 %",
+      "error": 0.18274830562740796
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 55.885°",
+      "status": "pass",
+      "detail": "Δ2θ 9.26e-6°, ΔI 0.232 %",
+      "error": 0.23157411156904395
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 57.127°",
+      "status": "pass",
+      "detail": "Δ2θ 4.48e-5°, ΔI 0.252 %",
+      "error": 0.25217411501460063
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 57.856°",
+      "status": "pass",
+      "detail": "Δ2θ 2.89e-5°, ΔI 0.174 %",
+      "error": 0.17422346501694186
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 58.243°",
+      "status": "pass",
+      "detail": "Δ2θ 4.91e-5°, ΔI 0.119 %",
+      "error": 0.1189344791176099
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 59.768°",
+      "status": "pass",
+      "detail": "Δ2θ 1.15e-5°, ΔI 0.304 %",
+      "error": 0.303622505936465
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 59.998°",
+      "status": "pass",
+      "detail": "Δ2θ 3.85e-5°, ΔI 0.236 %",
+      "error": 0.2356388302942971
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 61.324°",
+      "status": "pass",
+      "detail": "Δ2θ 1.54e-5°, ΔI 0.221 %",
+      "error": 0.22124873570950854
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 61.932°",
+      "status": "pass",
+      "detail": "Δ2θ 1.09e-5°, ΔI 0.264 %",
+      "error": 0.26393427951257564
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 62.795°",
+      "status": "pass",
+      "detail": "Δ2θ 3.33e-5°, ΔI 0.398 %",
+      "error": 0.3977403946724909
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 64.055°",
+      "status": "pass",
+      "detail": "Δ2θ 1.67e-5°, ΔI 0.051 %",
+      "error": 0.051164770603622234
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 64.250°",
+      "status": "pass",
+      "detail": "Δ2θ 4.51e-5°, ΔI 0.038 %",
+      "error": 0.03822930480537878
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 64.253°",
+      "status": "pass",
+      "detail": "Δ2θ 1.44e-5°, ΔI 0.065 %",
+      "error": 0.06456261352576176
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 65.350°",
+      "status": "pass",
+      "detail": "Δ2θ 3.17e-5°, ΔI 0.104 %",
+      "error": 0.10441624641932146
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 65.659°",
+      "status": "pass",
+      "detail": "Δ2θ 1.57e-5°, ΔI 0.222 %",
+      "error": 0.22206491888864388
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 65.670°",
+      "status": "pass",
+      "detail": "Δ2θ 1.53e-5°, ΔI 0.080 %",
+      "error": 0.0798593144566011
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 65.886°",
+      "status": "pass",
+      "detail": "Δ2θ 1.11e-5°, ΔI 0.050 %",
+      "error": 0.049535154328668174
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 68.900°",
+      "status": "pass",
+      "detail": "Δ2θ 4.31e-5°, ΔI 0.124 %",
+      "error": 0.12367730239034813
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 71.018°",
+      "status": "pass",
+      "detail": "Δ2θ 2.27e-5°, ΔI 0.139 %",
+      "error": 0.13942068560061704
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 71.224°",
+      "status": "pass",
+      "detail": "Δ2θ 2.10e-5°, ΔI 0.217 %",
+      "error": 0.21741754114109124
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 71.898°",
+      "status": "pass",
+      "detail": "Δ2θ 2.47e-5°, ΔI 0.050 %",
+      "error": 0.04966882330882183
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 72.070°",
+      "status": "pass",
+      "detail": "Δ2θ 5.00e-6°, ΔI 0.083 %",
+      "error": 0.08284930805917057
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 72.487°",
+      "status": "pass",
+      "detail": "Δ2θ 1.62e-5°, ΔI 0.068 %",
+      "error": 0.0676016659502292
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 72.584°",
+      "status": "pass",
+      "detail": "Δ2θ 3.28e-5°, ΔI 0.064 %",
+      "error": 0.06383500792014218
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 74.613°",
+      "status": "pass",
+      "detail": "Δ2θ 4.04e-5°, ΔI 0.125 %",
+      "error": 0.12525794298535198
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 75.058°",
+      "status": "pass",
+      "detail": "Δ2θ 1.69e-6°, ΔI 0.295 %",
+      "error": 0.29504354060273563
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 76.371°",
+      "status": "pass",
+      "detail": "Δ2θ 1.05e-5°, ΔI 0.194 %",
+      "error": 0.19373149280059776
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 78.841°",
+      "status": "pass",
+      "detail": "Δ2θ 1.53e-5°, ΔI 0.107 %",
+      "error": 0.1071699689194936
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 78.858°",
+      "status": "pass",
+      "detail": "Δ2θ 1.55e-6°, ΔI 0.092 %",
+      "error": 0.09189948751109656
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 81.541°",
+      "status": "pass",
+      "detail": "Δ2θ 3.24e-5°, ΔI 0.197 %",
+      "error": 0.19720343512207883
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 82.512°",
+      "status": "pass",
+      "detail": "Δ2θ 4.71e-5°, ΔI 0.164 %",
+      "error": 0.16422790403869136
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 83.051°",
+      "status": "pass",
+      "detail": "Δ2θ 4.66e-5°, ΔI 0.206 %",
+      "error": 0.2062876011376371
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 83.266°",
+      "status": "pass",
+      "detail": "Δ2θ 5.71e-6°, ΔI 0.087 %",
+      "error": 0.08719684272464145
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 83.821°",
+      "status": "pass",
+      "detail": "Δ2θ 3.08e-6°, ΔI 0.153 %",
+      "error": 0.15341874531461785
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 83.869°",
+      "status": "pass",
+      "detail": "Δ2θ 3.25e-6°, ΔI 0.067 %",
+      "error": 0.06737632077789568
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 84.105°",
+      "status": "pass",
+      "detail": "Δ2θ 2.45e-5°, ΔI 0.154 %",
+      "error": 0.15432858865339272
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 84.803°",
+      "status": "pass",
+      "detail": "Δ2θ 4.07e-5°, ΔI 0.183 %",
+      "error": 0.1825086474930746
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 86.062°",
+      "status": "pass",
+      "detail": "Δ2θ 4.69e-5°, ΔI 0.178 %",
+      "error": 0.17831124193045733
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 87.384°",
+      "status": "pass",
+      "detail": "Δ2θ 2.07e-5°, ΔI 0.259 %",
+      "error": 0.2585721655498556
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 88.112°",
+      "status": "pass",
+      "detail": "Δ2θ 1.20e-5°, ΔI 0.231 %",
+      "error": 0.23141109530665682
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 88.457°",
+      "status": "pass",
+      "detail": "Δ2θ 1.08e-5°, ΔI 0.329 %",
+      "error": 0.3293497162623211
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 89.261°",
+      "status": "pass",
+      "detail": "Δ2θ 3.51e-5°, ΔI 0.121 %",
+      "error": 0.12111290865345947
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 89.706°",
+      "status": "pass",
+      "detail": "Δ2θ 2.05e-5°, ΔI 0.358 %",
+      "error": 0.35774678004933946
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 89.885°",
+      "status": "pass",
+      "detail": "Δ2θ 4.74e-5°, ΔI 0.085 %",
+      "error": 0.08450290672422289
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 90.549°",
+      "status": "pass",
+      "detail": "Δ2θ 2.90e-5°, ΔI 0.090 %",
+      "error": 0.09027673862407704
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 91.210°",
+      "status": "pass",
+      "detail": "Δ2θ 4.88e-5°, ΔI 0.161 %",
+      "error": 0.1610824870573757
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 93.693°",
+      "status": "pass",
+      "detail": "Δ2θ 7.35e-6°, ΔI 0.217 %",
+      "error": 0.21667876325086244
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 94.734°",
+      "status": "pass",
+      "detail": "Δ2θ 1.29e-6°, ΔI 0.152 %",
+      "error": 0.15192266015377243
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 94.980°",
+      "status": "pass",
+      "detail": "Δ2θ 1.49e-5°, ΔI 0.127 %",
+      "error": 0.12744294804626
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 95.159°",
+      "status": "pass",
+      "detail": "Δ2θ 1.24e-5°, ΔI 0.171 %",
+      "error": 0.1707806299294632
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 96.090°",
+      "status": "pass",
+      "detail": "Δ2θ 2.28e-5°, ΔI 0.334 %",
+      "error": 0.3343429588246032
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 96.438°",
+      "status": "pass",
+      "detail": "Δ2θ 1.81e-5°, ΔI 0.124 %",
+      "error": 0.12357217284097866
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 96.465°",
+      "status": "pass",
+      "detail": "Δ2θ 4.69e-5°, ΔI 0.151 %",
+      "error": 0.15127870057484327
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 96.540°",
+      "status": "pass",
+      "detail": "Δ2θ 3.04e-5°, ΔI 0.163 %",
+      "error": 0.1633687297997406
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 96.933°",
+      "status": "pass",
+      "detail": "Δ2θ 1.29e-6°, ΔI 0.345 %",
+      "error": 0.3454451687193161
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 97.945°",
+      "status": "pass",
+      "detail": "Δ2θ 8.38e-6°, ΔI 0.307 %",
+      "error": 0.30744099825504545
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 98.506°",
+      "status": "pass",
+      "detail": "Δ2θ 3.49e-5°, ΔI 0.112 %",
+      "error": 0.1123626337684751
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 98.745°",
+      "status": "pass",
+      "detail": "Δ2θ 3.84e-5°, ΔI 0.176 %",
+      "error": 0.1757285370948629
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 99.305°",
+      "status": "pass",
+      "detail": "Δ2θ 4.34e-6°, ΔI 0.347 %",
+      "error": 0.34702606588443263
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 99.315°",
+      "status": "pass",
+      "detail": "Δ2θ 2.21e-5°, ΔI 0.165 %",
+      "error": 0.16495528067495724
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 100.227°",
+      "status": "pass",
+      "detail": "Δ2θ 4.01e-5°, ΔI 0.164 %",
+      "error": 0.16432204727950306
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 100.691°",
+      "status": "pass",
+      "detail": "Δ2θ 3.47e-5°, ΔI 0.090 %",
+      "error": 0.0900331737049822
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 100.724°",
+      "status": "pass",
+      "detail": "Δ2θ 9.52e-6°, ΔI 0.182 %",
+      "error": 0.18213018218639077
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 101.297°",
+      "status": "pass",
+      "detail": "Δ2θ 2.03e-5°, ΔI 0.328 %",
+      "error": 0.3284042265113598
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 105.345°",
+      "status": "pass",
+      "detail": "Δ2θ 3.19e-6°, ΔI 0.118 %",
+      "error": 0.11751503284368958
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 106.380°",
+      "status": "pass",
+      "detail": "Δ2θ 9.33e-6°, ΔI 0.242 %",
+      "error": 0.24205393545282528
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 107.819°",
+      "status": "pass",
+      "detail": "Δ2θ 2.29e-5°, ΔI 0.275 %",
+      "error": 0.2752657615032814
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 108.821°",
+      "status": "pass",
+      "detail": "Δ2θ 4.68e-5°, ΔI 0.200 %",
+      "error": 0.20021277877199628
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 108.825°",
+      "status": "pass",
+      "detail": "Δ2θ 2.89e-6°, ΔI 0.153 %",
+      "error": 0.15273154268324007
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 109.821°",
+      "status": "pass",
+      "detail": "Δ2θ 3.59e-5°, ΔI 0.307 %",
+      "error": 0.3072488314840438
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 110.145°",
+      "status": "pass",
+      "detail": "Δ2θ 1.97e-5°, ΔI 0.214 %",
+      "error": 0.21441331288909238
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 110.629°",
+      "status": "pass",
+      "detail": "Δ2θ 3.64e-5°, ΔI 0.325 %",
+      "error": 0.3246587961426277
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 110.859°",
+      "status": "pass",
+      "detail": "Δ2θ 7.52e-6°, ΔI 0.270 %",
+      "error": 0.2695947662222835
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 111.656°",
+      "status": "pass",
+      "detail": "Δ2θ 2.37e-5°, ΔI 0.100 %",
+      "error": 0.10012901833954979
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 111.817°",
+      "status": "pass",
+      "detail": "Δ2θ 3.54e-7°, ΔI 0.296 %",
+      "error": 0.29590765403638075
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 112.161°",
+      "status": "pass",
+      "detail": "Δ2θ 1.31e-5°, ΔI 0.131 %",
+      "error": 0.13149479082617832
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 113.031°",
+      "status": "pass",
+      "detail": "Δ2θ 2.64e-5°, ΔI 0.214 %",
+      "error": 0.2139167608317889
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 114.819°",
+      "status": "pass",
+      "detail": "Δ2θ 1.21e-5°, ΔI 0.121 %",
+      "error": 0.12114522663509697
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 116.555°",
+      "status": "pass",
+      "detail": "Δ2θ 2.45e-5°, ΔI 0.299 %",
+      "error": 0.2985549076527403
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 117.928°",
+      "status": "pass",
+      "detail": "Δ2θ 2.44e-6°, ΔI 0.119 %",
+      "error": 0.11940683569452792
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 118.050°",
+      "status": "pass",
+      "detail": "Δ2θ 2.10e-5°, ΔI 0.218 %",
+      "error": 0.2181852636003312
+    },
+    {
+      "scope": "pymatgen ZrO2_mono",
+      "rule": "peak at 119.761°",
+      "status": "pass",
+      "detail": "Δ2θ 1.84e-5°, ΔI 0.119 %",
+      "error": 0.11929579369860255
+    },
+    {
+      "scope": "pymatgen CuAu_disordered",
+      "rule": "peak at 40.333°",
+      "status": "pass",
+      "detail": "Δ2θ 1.06e-5°, ΔI 0.000 %",
+      "error": 0
+    },
+    {
+      "scope": "pymatgen CuAu_disordered",
+      "rule": "peak at 46.917°",
+      "status": "pass",
+      "detail": "Δ2θ 3.84e-5°, ΔI 0.075 %",
+      "error": 0.07544427862050895
+    },
+    {
+      "scope": "pymatgen CuAu_disordered",
+      "rule": "peak at 68.524°",
+      "status": "pass",
+      "detail": "Δ2θ 1.49e-5°, ΔI 0.130 %",
+      "error": 0.12997222543648945
+    },
+    {
+      "scope": "pymatgen CuAu_disordered",
+      "rule": "peak at 82.623°",
+      "status": "pass",
+      "detail": "Δ2θ 2.28e-5°, ΔI 0.028 %",
+      "error": 0.028391465036854413
+    },
+    {
+      "scope": "pymatgen CuAu_disordered",
+      "rule": "peak at 87.182°",
+      "status": "pass",
+      "detail": "Δ2θ 9.98e-6°, ΔI 0.029 %",
+      "error": 0.028867048565370368
+    },
+    {
+      "scope": "pymatgen CuAu_disordered",
+      "rule": "peak at 105.532°",
+      "status": "pass",
+      "detail": "Δ2θ 3.06e-6°, ΔI 0.043 %",
+      "error": 0.04260014818118396
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 28.549°",
+      "status": "pass",
+      "detail": "Δ2θ 2.92e-5°, ΔI 0.000 %",
+      "error": 0
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 33.083°",
+      "status": "pass",
+      "detail": "Δ2θ 1.37e-5°, ΔI 0.313 %",
+      "error": 0.31260621330768146
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 47.487°",
+      "status": "pass",
+      "detail": "Δ2θ 2.74e-5°, ΔI 0.072 %",
+      "error": 0.07158592520711693
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 56.346°",
+      "status": "pass",
+      "detail": "Δ2θ 2.49e-5°, ΔI 0.530 %",
+      "error": 0.5296065121544018
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 59.093°",
+      "status": "pass",
+      "detail": "Δ2θ 3.73e-5°, ΔI 0.201 %",
+      "error": 0.2012409458448552
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 69.419°",
+      "status": "pass",
+      "detail": "Δ2θ 1.95e-5°, ΔI 0.015 %",
+      "error": 0.014524029055328569
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 76.707°",
+      "status": "pass",
+      "detail": "Δ2θ 1.39e-5°, ΔI 0.065 %",
+      "error": 0.06452578818305454
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 79.082°",
+      "status": "pass",
+      "detail": "Δ2θ 1.67e-5°, ΔI 0.008 %",
+      "error": 0.007873107602128115
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 88.436°",
+      "status": "pass",
+      "detail": "Δ2θ 1.25e-5°, ΔI 0.354 %",
+      "error": 0.35374419042323524
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 95.411°",
+      "status": "pass",
+      "detail": "Δ2θ 1.98e-5°, ΔI 0.325 %",
+      "error": 0.32546597282270007
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 107.275°",
+      "status": "pass",
+      "detail": "Δ2θ 5.20e-7°, ΔI 0.164 %",
+      "error": 0.16365846647864224
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 114.743°",
+      "status": "pass",
+      "detail": "Δ2θ 1.18e-5°, ΔI 0.388 %",
+      "error": 0.3875041767944083
+    },
+    {
+      "scope": "pymatgen CeO2",
+      "rule": "peak at 117.327°",
+      "status": "pass",
+      "detail": "Δ2θ 3.14e-5°, ΔI 0.139 %",
+      "error": 0.139366564135468
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 25.574°",
+      "status": "pass",
+      "detail": "Δ2θ 2.39e-5°, ΔI 0.143 %",
+      "error": 0.14261985164051083
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 35.148°",
+      "status": "pass",
+      "detail": "Δ2θ 4.61e-5°, ΔI 0.167 %",
+      "error": 0.16726812076187514
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 37.773°",
+      "status": "pass",
+      "detail": "Δ2θ 4.15e-5°, ΔI 0.058 %",
+      "error": 0.05811460595845119
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 43.350°",
+      "status": "pass",
+      "detail": "Δ2θ 3.90e-5°, ΔI 0.262 %",
+      "error": 0.2620109854496917
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 46.174°",
+      "status": "pass",
+      "detail": "Δ2θ 4.59e-5°, ΔI 0.021 %",
+      "error": 0.0208765301784819
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 52.547°",
+      "status": "pass",
+      "detail": "Δ2θ 2.73e-5°, ΔI 0.200 %",
+      "error": 0.19968197428478618
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 57.496°",
+      "status": "pass",
+      "detail": "Δ2θ 2.75e-5°, ΔI 0.000 %",
+      "error": 1.4210854715202004e-14
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 59.735°",
+      "status": "pass",
+      "detail": "Δ2θ 4.04e-5°, ΔI 0.007 %",
+      "error": 0.006741706864171082
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 61.124°",
+      "status": "pass",
+      "detail": "Δ2θ 3.27e-5°, ΔI 0.009 %",
+      "error": 0.009373374832544634
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 61.301°",
+      "status": "pass",
+      "detail": "Δ2θ 4.77e-5°, ΔI 0.022 %",
+      "error": 0.02156147333616154
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 66.512°",
+      "status": "pass",
+      "detail": "Δ2θ 1.13e-5°, ΔI 0.368 %",
+      "error": 0.3680269521943842
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 68.202°",
+      "status": "pass",
+      "detail": "Δ2θ 2.66e-5°, ΔI 0.465 %",
+      "error": 0.4652633751958817
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 70.410°",
+      "status": "pass",
+      "detail": "Δ2θ 3.11e-5°, ΔI 0.000 %",
+      "error": 0.0003828904723164328
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 74.297°",
+      "status": "pass",
+      "detail": "Δ2θ 4.42e-5°, ΔI 0.038 %",
+      "error": 0.0377425139842118
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 76.872°",
+      "status": "pass",
+      "detail": "Δ2θ 1.71e-6°, ΔI 0.314 %",
+      "error": 0.3138157205278205
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 77.233°",
+      "status": "pass",
+      "detail": "Δ2θ 9.94e-6°, ΔI 0.015 %",
+      "error": 0.014688465477316726
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 80.690°",
+      "status": "pass",
+      "detail": "Δ2θ 6.69e-6°, ΔI 0.194 %",
+      "error": 0.19431256909665873
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 84.347°",
+      "status": "pass",
+      "detail": "Δ2θ 2.92e-5°, ΔI 0.013 %",
+      "error": 0.013451028221693306
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 86.342°",
+      "status": "pass",
+      "detail": "Δ2θ 1.61e-5°, ΔI 0.044 %",
+      "error": 0.04361117100885803
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 86.497°",
+      "status": "pass",
+      "detail": "Δ2θ 4.02e-5°, ΔI 0.057 %",
+      "error": 0.057382306926988313
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 88.993°",
+      "status": "pass",
+      "detail": "Δ2θ 3.87e-5°, ΔI 0.135 %",
+      "error": 0.13454433681806677
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 90.708°",
+      "status": "pass",
+      "detail": "Δ2θ 3.22e-5°, ΔI 0.003 %",
+      "error": 0.0027819772915322893
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 91.178°",
+      "status": "pass",
+      "detail": "Δ2θ 2.42e-5°, ΔI 0.140 %",
+      "error": 0.14001882846248925
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 95.239°",
+      "status": "pass",
+      "detail": "Δ2θ 9.34e-6°, ΔI 0.084 %",
+      "error": 0.08395698205118052
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 98.381°",
+      "status": "pass",
+      "detail": "Δ2θ 4.99e-5°, ΔI 0.002 %",
+      "error": 0.00221000803088911
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 101.069°",
+      "status": "pass",
+      "detail": "Δ2θ 3.75e-5°, ΔI 0.071 %",
+      "error": 0.07149465965498791
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 103.304°",
+      "status": "pass",
+      "detail": "Δ2θ 4.96e-5°, ΔI 0.039 %",
+      "error": 0.039217717842985333
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 110.978°",
+      "status": "pass",
+      "detail": "Δ2θ 2.16e-5°, ΔI 0.070 %",
+      "error": 0.07029838727349702
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 114.059°",
+      "status": "pass",
+      "detail": "Δ2θ 5.13e-6°, ΔI 0.038 %",
+      "error": 0.03821807908759567
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 116.083°",
+      "status": "pass",
+      "detail": "Δ2θ 1.97e-5°, ΔI 0.388 %",
+      "error": 0.3876494133234587
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 116.601°",
+      "status": "pass",
+      "detail": "Δ2θ 3.11e-5°, ΔI 0.199 %",
+      "error": 0.19944107206089257
+    },
+    {
+      "scope": "pymatgen corundum",
+      "rule": "peak at 117.833°",
+      "status": "pass",
+      "detail": "Δ2θ 3.50e-5°, ΔI 0.449 %",
+      "error": 0.4493049151822799
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 31.776°",
+      "status": "pass",
+      "detail": "Δ2θ 1.12e-5°, ΔI 0.020 %",
+      "error": 0.020377205372334117
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 34.422°",
+      "status": "pass",
+      "detail": "Δ2θ 4.69e-5°, ΔI 0.005 %",
+      "error": 0.004985048775751011
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 36.261°",
+      "status": "pass",
+      "detail": "Δ2θ 1.12e-5°, ΔI 0.000 %",
+      "error": 0
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 47.546°",
+      "status": "pass",
+      "detail": "Δ2θ 3.31e-5°, ΔI 0.082 %",
+      "error": 0.08249292529526642
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 56.610°",
+      "status": "pass",
+      "detail": "Δ2θ 2.32e-5°, ΔI 0.179 %",
+      "error": 0.17926004538393414
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 62.863°",
+      "status": "pass",
+      "detail": "Δ2θ 3.88e-5°, ΔI 0.161 %",
+      "error": 0.16095218287575364
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 66.394°",
+      "status": "pass",
+      "detail": "Δ2θ 2.15e-5°, ΔI 0.019 %",
+      "error": 0.018733712688963955
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 67.962°",
+      "status": "pass",
+      "detail": "Δ2θ 4.92e-5°, ΔI 0.096 %",
+      "error": 0.09625650062737989
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 69.104°",
+      "status": "pass",
+      "detail": "Δ2θ 8.11e-6°, ΔI 0.042 %",
+      "error": 0.04156539458436903
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 72.569°",
+      "status": "pass",
+      "detail": "Δ2θ 4.42e-5°, ΔI 0.001 %",
+      "error": 0.0009495391798437502
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 76.977°",
+      "status": "pass",
+      "detail": "Δ2θ 4.53e-5°, ΔI 0.008 %",
+      "error": 0.008190900333047146
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 81.392°",
+      "status": "pass",
+      "detail": "Δ2θ 7.14e-6°, ΔI 0.017 %",
+      "error": 0.01739592748660046
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 89.630°",
+      "status": "pass",
+      "detail": "Δ2θ 4.57e-5°, ΔI 0.080 %",
+      "error": 0.07974887863432478
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 92.821°",
+      "status": "pass",
+      "detail": "Δ2θ 5.46e-6°, ΔI 0.028 %",
+      "error": 0.028432186696534245
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 95.336°",
+      "status": "pass",
+      "detail": "Δ2θ 1.37e-5°, ΔI 0.143 %",
+      "error": 0.14307180275138442
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 98.633°",
+      "status": "pass",
+      "detail": "Δ2θ 3.54e-6°, ΔI 0.087 %",
+      "error": 0.08737171243646813
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 102.963°",
+      "status": "pass",
+      "detail": "Δ2θ 3.70e-5°, ΔI 0.046 %",
+      "error": 0.0460949668700783
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 104.141°",
+      "status": "pass",
+      "detail": "Δ2θ 3.50e-5°, ΔI 0.076 %",
+      "error": 0.07587211287816764
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 107.457°",
+      "status": "pass",
+      "detail": "Δ2θ 2.78e-5°, ΔI 0.015 %",
+      "error": 0.015082174256313419
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 110.425°",
+      "status": "pass",
+      "detail": "Δ2θ 1.98e-5°, ΔI 0.042 %",
+      "error": 0.04191260845349287
+    },
+    {
+      "scope": "pymatgen ZnO",
+      "rule": "peak at 116.309°",
+      "status": "pass",
+      "detail": "Δ2θ 2.70e-6°, ΔI 0.078 %",
+      "error": 0.07823335078917637
+    },
+    {
+      "scope": "NIST SRM 674a CeO2",
+      "rule": "relative intensity of 200",
+      "status": "pass",
+      "detail": "28.9 vs measured 27.8 (tolerance 2)",
+      "error": 1.138034403465717
+    },
+    {
+      "scope": "NIST SRM 674a CeO2",
+      "rule": "relative intensity of 220",
+      "status": "pass",
+      "detail": "54.6 vs measured 55.2 (tolerance 2)",
+      "error": 0.615783655478225
+    },
+    {
+      "scope": "NIST SRM 674a CeO2",
+      "rule": "relative intensity of 311",
+      "status": "pass",
+      "detail": "44.2 vs measured 43.8 (tolerance 2)",
+      "error": 0.3536415326405873
+    },
+    {
+      "scope": "NIST SRM 674a ZnO",
+      "rule": "relative intensity of 100",
+      "status": "pass",
+      "detail": "54.8 vs measured 57.9 (tolerance 3.5)",
+      "error": 3.1338115374722264
+    },
+    {
+      "scope": "NIST SRM 674a ZnO",
+      "rule": "relative intensity of 002",
+      "status": "pass",
+      "detail": "41.0 vs measured 42.1 (tolerance 3.5)",
+      "error": 1.0797492449777764
+    },
+    {
+      "scope": "NIST SRM 674a ZnO",
+      "rule": "relative intensity of 102",
+      "status": "pass",
+      "detail": "23.2 vs measured 23.5 (tolerance 3.5)",
+      "error": 0.3246128982791845
+    },
+    {
+      "scope": "NIST SRM 674a ZnO",
+      "rule": "relative intensity of 110",
+      "status": "pass",
+      "detail": "35.3 vs measured 35.4 (tolerance 3.5)",
+      "error": 0.07040343236763391
+    },
+    {
+      "scope": "NIST SRM 674a ZnO",
+      "rule": "relative intensity of 103",
+      "status": "pass",
+      "detail": "32.5 vs measured 31.6 (tolerance 3.5)",
+      "error": 0.9432893223369945
+    },
+    {
+      "scope": "NIST SRM 674a ZnO",
+      "rule": "relative intensity of 112",
+      "status": "pass",
+      "detail": "27.6 vs measured 25.6 (tolerance 3.5)",
+      "error": 1.9914657884650886
+    }
+  ],
+  "cases": [
+    {
+      "case": "nist-640c-si",
+      "reference": "NIST SRM 640c",
+      "structure": "Si (Fd-3m)",
+      "compared": 11,
+      "max_two_theta_error_deg": 0.00004807379193039196,
+      "max_intensity_error_percent": "",
+      "runtime_ms": 9.097
+    },
+    {
+      "case": "pymatgen-rutile",
+      "reference": "pymatgen 2026.10.24",
+      "structure": "rutile",
+      "compared": 26,
+      "max_two_theta_error_deg": 0.00004799701757463026,
+      "max_intensity_error_percent": 0.2845,
+      "runtime_ms": 3.328
+    },
+    {
+      "case": "pymatgen-ZrO2_mono",
+      "reference": "pymatgen 2026.10.24",
+      "structure": "ZrO2_mono",
+      "compared": 106,
+      "max_two_theta_error_deg": 0.00004970575913887387,
+      "max_intensity_error_percent": 0.592,
+      "runtime_ms": 6.862
+    },
+    {
+      "case": "pymatgen-CuAu_disordered",
+      "reference": "pymatgen 2026.10.24",
+      "structure": "CuAu_disordered",
+      "compared": 6,
+      "max_two_theta_error_deg": 0.00003841207317378803,
+      "max_intensity_error_percent": 0.13,
+      "runtime_ms": 9.836
+    },
+    {
+      "case": "pymatgen-CeO2",
+      "reference": "pymatgen 2026.10.24",
+      "structure": "CeO2",
+      "compared": 13,
+      "max_two_theta_error_deg": 0.00003731271391416158,
+      "max_intensity_error_percent": 0.5296,
+      "runtime_ms": 10.673
+    },
+    {
+      "case": "pymatgen-corundum",
+      "reference": "pymatgen 2026.10.24",
+      "structure": "corundum",
+      "compared": 32,
+      "max_two_theta_error_deg": 0.00004989969137625394,
+      "max_intensity_error_percent": 0.4653,
+      "runtime_ms": 26.564
+    },
+    {
+      "case": "pymatgen-ZnO",
+      "reference": "pymatgen 2026.10.24",
+      "structure": "ZnO",
+      "compared": 21,
+      "max_two_theta_error_deg": 0.000049210744251126926,
+      "max_intensity_error_percent": 0.1793,
+      "runtime_ms": 3.439
+    },
+    {
+      "case": "nist-674a-CeO2",
+      "reference": "NIST SRM 674a (measured)",
+      "structure": "CeO2",
+      "compared": 3,
+      "max_two_theta_error_deg": "",
+      "max_intensity_error_percent": 1.138,
+      "runtime_ms": 7.117
+    },
+    {
+      "case": "nist-674a-ZnO",
+      "reference": "NIST SRM 674a (measured)",
+      "structure": "ZnO",
+      "compared": 6,
+      "max_two_theta_error_deg": "",
+      "max_intensity_error_percent": 3.134,
+      "runtime_ms": 1.229
+    }
+  ]
+}

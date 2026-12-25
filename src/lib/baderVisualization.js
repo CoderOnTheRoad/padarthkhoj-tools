@@ -13,6 +13,26 @@ export function chargeColour(charge, limit, style = 'solid') {
   return '#' + rgb(neutral).map((start, i) => Math.round(start + (rgb(end)[i] - start) * t).toString(16).padStart(2, '0')).join('');
 }
 
+/**
+ * The charge range the colours are scaled to. Automatic: the shown atoms' own range (each side on its own).
+ * Fixed ({ min, max }): the same range in every figure, so equal colours mean equal charges; charges beyond it
+ * get the full colour and are counted in below / above.
+ */
+export function chargeScale(charges, fixed = null) {
+  const list = charges.filter(Number.isFinite);
+  if (!fixed) return { min: Math.min(0, ...list), max: Math.max(0, ...list), fixed: false, below: 0, above: 0 };
+  const min = Math.min(-1e-3, -Math.abs(Number(fixed.min) || 0)), max = Math.max(1e-3, Math.abs(Number(fixed.max) || 0));
+  return { min, max, fixed: true, below: list.filter(c => c < min - 1e-9).length, above: list.filter(c => c > max + 1e-9).length };
+}
+
+/** A tidy fixed range that holds these charges: rounded out to 0.05 e; the same on both sides when symmetric. */
+export function roundedChargeScale(charges, symmetric = true) {
+  const list = charges.filter(Number.isFinite), up = v => Math.ceil(v / 0.05 - 1e-9) * 0.05, r = v => Math.round(v * 100) / 100;
+  let lo = up(Math.abs(Math.min(0, ...list))), hi = up(Math.max(0, ...list));
+  if (symmetric) lo = hi = Math.max(lo, hi);
+  return { min: r(-(lo || 0.05)), max: r(hi || 0.05) };
+}
+
 export function parseAtomNumberSelection(input, atomCount) {
   const selected = new Set(), errors = [];
   const cleaned = String(input ?? '').replace(/[\[\](){}]/g, ' ').trim();

@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "benchmarkType": "Crystal Structure Studio CIF editing, bonding, round trip, and QE conversion",
   "environment": {
-    "timestampUtc": "2026-08-14T10:10:58.912Z",
-    "node": "v24.15.0",
-    "platform": "darwin",
-    "architecture": "arm64",
-    "osRelease": "25.5.0",
-    "cpu": "Apple M2"
+    "timestampUtc": "2026-12-25T19:39:10.384Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
   },
   "summary": {
     "structures": 4,
@@ -522,9 +522,9 @@
       "k_mesh": "3x3x2",
       "bonds_80_percent": 0,
       "bonds_115_percent": 0,
-      "parse_ms": 0.897708999999999,
-      "bond_ms": 0.07441699999999685,
-      "edit_export_qe_ms": 0.7600839999999991
+      "parse_ms": 3.0263339999999914,
+      "bond_ms": 0.18318299999999965,
+      "edit_export_qe_ms": 1.1073309999999879
     },
     {
       "case": "nacl-symmetry",
@@ -536,9 +536,9 @@
       "k_mesh": "3x3x3",
       "bonds_80_percent": 1,
       "bonds_115_percent": 1,
-      "parse_ms": 0.17433299999999718,
-      "bond_ms": 0.0733329999999981,
-      "edit_export_qe_ms": 0.22845800000000338
+      "parse_ms": 0.5255269999999967,
+      "bond_ms": 0.05625600000000475,
+      "edit_export_qe_ms": 0.4468699999999899
     },
     {
       "case": "halfc1-real",
@@ -550,9 +550,9 @@
       "k_mesh": "1x1x1",
       "bonds_80_percent": 0,
       "bonds_115_percent": 232,
-      "parse_ms": 4.701374999999999,
-      "bond_ms": 10.832875000000001,
-      "edit_export_qe_ms": 1.9280830000000009
+      "parse_ms": 12.709897000000012,
+      "bond_ms": 24.52476999999999,
+      "edit_export_qe_ms": 10.378032999999988
     },
     {
       "case": "full-real",
@@ -564,9 +564,9 @@
       "k_mesh": "1x1x1",
       "bonds_80_percent": 0,
       "bonds_115_percent": 388,
-      "parse_ms": 1.288375000000002,
-      "bond_ms": 23.011875000000003,
-      "edit_export_qe_ms": 3.084666999999996
+      "parse_ms": 16.581364000000008,
+      "bond_ms": 35.77855600000001,
+      "edit_export_qe_ms": 10.500754
     }
   ]
 }

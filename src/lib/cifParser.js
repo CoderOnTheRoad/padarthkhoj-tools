@@ -1,9 +1,10 @@
-import { parseCIFSymmetry } from './cifSymmetry.js';
-import { assertOrderedCIF, assertOrderedAtoms, orderingError } from './cifValidation.js';
+import { cifOrderingProblem, isFull, orderingMark } from './cifOrdering.js';
+import { isHexagonal60, parseCIFSymmetry, symmetryFromCell } from './cifSymmetry.js';
 
 export function parseCIF(text) {
-  assertOrderedCIF(text);
   // Attach full symmetry/ibrav data (accessible as result.symmetry)
+  let orderingProblem = null;
+  try { orderingProblem = cifOrderingProblem(text); } catch { /* unreadable files are reported below */ }
   let _symmetry = null;
   try { _symmetry = parseCIFSymmetry(text); } catch { /* optional metadata */ }
   const lines = text.split(/\r?\n/);
@@ -14,8 +15,8 @@ export function parseCIF(text) {
       const l = lines[j].trim().toLowerCase();
       if(l.startsWith(k)) {
         const parts = lines[j].trim().split(/\s+/);
-        if(parts.length > 1) return parts[1].replace(/[()]/g,'');
-        if(j+1 < lines.length) return lines[j+1].trim().replace(/[()]/g,'');
+        if(parts.length > 1) return parts[1].replace(/\(\d*\)/g,'');
+        if(j+1 < lines.length) return lines[j+1].trim().replace(/\(\d*\)/g,'');
       }
     }
     return null;
@@ -156,13 +157,14 @@ export function parseCIF(text) {
         inLoop = false; continue;
       }
 
-      // ── Atom site loop ──
-      if(headers.includes('_atom_site_fract_x')) {
+      // ── Atom site loop (fractional, or Cartesian _atom_site_Cartn_* in the standard CIF orientation) ──
+      const cartesian = !headers.includes('_atom_site_fract_x') && headers.includes('_atom_site_cartn_x');
+      if(headers.includes('_atom_site_fract_x') || cartesian) {
         const colLabel  = headers.indexOf('_atom_site_label');
         const colSym    = headers.indexOf('_atom_site_type_symbol');
-        const colFx     = headers.indexOf('_atom_site_fract_x');
-        const colFy     = headers.indexOf('_atom_site_fract_y');
-        const colFz     = headers.indexOf('_atom_site_fract_z');
+        const colFx     = headers.indexOf(cartesian ? '_atom_site_cartn_x' : '_atom_site_fract_x');
+        const colFy     = headers.indexOf(cartesian ? '_atom_site_cartn_y' : '_atom_site_fract_y');
+        const colFz     = headers.indexOf(cartesian ? '_atom_site_cartn_z' : '_atom_site_fract_z');
         const colOcc    = headers.indexOf('_atom_site_occupancy');
 
         for(let k=j; k<lines.length; k++) {
@@ -181,10 +183,15 @@ export function parseCIF(text) {
           }
           if(!sym) { j = k; continue; }
 
-          const fx  = colFx  >= 0 ? parseFloat(parts[colFx].replace(/[()]/g,''))  : NaN;
-          const fy  = colFy  >= 0 ? parseFloat(parts[colFy].replace(/[()]/g,''))  : NaN;
-          const fz  = colFz  >= 0 ? parseFloat(parts[colFz].replace(/[()]/g,''))  : NaN;
-          const occ = colOcc >= 0 ? parseFloat(parts[colOcc].replace(/[()]/g,'')) : 1.0;
+          let fx  = colFx  >= 0 ? parseFloat(parts[colFx].replace(/\(\d*\)/g,''))  : NaN;
+          let fy  = colFy  >= 0 ? parseFloat(parts[colFy].replace(/\(\d*\)/g,''))  : NaN;
+          let fz  = colFz  >= 0 ? parseFloat(parts[colFz].replace(/\(\d*\)/g,''))  : NaN;
+          if (cartesian) {
+            // The cell matrix is upper triangular: solve for fractional coordinates by back-substitution
+            const z = fz / mat[2][2], y = (fy - mat[1][2] * z) / mat[1][1], x = (fx - mat[0][1] * y - mat[0][2] * z) / mat[0][0];
+            fx = x; fy = y; fz = z;
+          }
+          const occ = colOcc >= 0 ? parseFloat(parts[colOcc].replace(/\(\d*\)/g,'')) : 1.0;
           if(isNaN(fx) || isNaN(fy) || isNaN(fz)) { j = k; continue; }
 
           const label = colLabel >= 0 && parts[colLabel] ? parts[colLabel].replace(/['"]/g,'') : `${sym}${rawPrimAtoms.length+1}`;
@@ -240,7 +247,7 @@ export function parseCIF(text) {
         for(const ex of expandedAtoms) {
           const dx = nx-ex.x, dy = ny-ex.y, dz = nz-ex.z;
           if(dx*dx + dy*dy + dz*dz < R_MIN_SQ) {
-            if (base.sym !== ex.sym) throw orderingError('Symmetry expansion places different species at the same position.');
+            if (ex.sym !== base.sym) orderingProblem ??= `Symmetry puts ${ex.sym} and ${base.sym} at the same position.`;
             dup = true; break;
           }
         }
@@ -251,40 +258,59 @@ export function parseCIF(text) {
       }
     }
 
-    // Expanded atoms occupy the supplied CIF cell, not a reduced primitive cell.
-    // A centred Bravais ibrav would otherwise change that cell under these atoms.
-    const symmetry = _symmetry && parsedOps.length > 1
-      ? { ..._symmetry, sourceIbrav: _symmetry.ibrav, ibrav: 0 }
-      : _symmetry;
-    return {cell, atoms: expandedAtoms, mat, symmetry, symmetryOperationCount:parsedOps.length, asymmetricAtomCount:primAtoms.length};
-  } catch(e) {
-    if (e.code === 'CIF_ORDERING_REQUIRED') throw e;
-    console.error('CIF parse error:', e); return null;
-  }
+    return hexagonalSetting({cell, atoms: expandedAtoms, mat, orderingProblem, symmetry: _symmetry, symmetryOperationCount:parsedOps.length, asymmetricAtomCount:primAtoms.length});
+  } catch(e) { console.error('CIF parse error:', e); return null; }
 }
 
-export function markCIFAsP1(cifData) {
-  if (cifData.symmetry) cifData.symmetry = { ...cifData.symmetry, sgName: 'P 1', itNumber: 1, ibrav: 0 };
-  cifData.symmetryOperationCount = 1;
-  cifData.asymmetricAtomCount = cifData.atoms.length;
+const DEG = 180 / Math.PI;
+
+/**
+ * Hexagonal cells written with γ = 60° (a = b, α = β = 90°; common for slabs
+ * built with ASE fcc111/hcp0001) describe the same lattice as QE's γ = 120°
+ * setting (ibrav = 4). Rewrite them as b' = b − a so the lattice is recognised
+ * as hexagonal. Fractional coordinates become x' = x + y, y' = y, z' = z; atoms
+ * are wrapped back into the cell, so every atom stays at the same position (or a
+ * periodic image of it). Other cells are returned unchanged.
+ */
+export function hexagonalSetting(data) {
+  const { cell, mat, atoms } = data;
+  if (!isHexagonal60(cell.a, cell.b, cell.c, cell.alpha * DEG, cell.beta * DEG, cell.gamma * DEG)) return data;
+  const col = k => [mat[0][k], mat[1][k], mat[2][k]];
+  const va = col(0), vb = col(1).map((v, i) => v - va[i]), vc = col(2);
+  const len = v => Math.hypot(...v), ang = (u, w) => Math.acos((u[0] * w[0] + u[1] * w[1] + u[2] * w[2]) / (len(u) * len(w)));
+  const newCell = { a: len(va), b: len(vb), c: len(vc), alpha: ang(vb, vc), beta: ang(va, vc), gamma: ang(va, vb) };
+  const newMat = [0, 1, 2].map(i => [va[i], vb[i], vc[i]]);
+  const wrap = v => { const w = v - Math.floor(v); return w >= 1 - 1e-12 ? 0 : w; };
+  const newAtoms = atoms.map(atom => {
+    const fx = wrap(atom.fx + atom.fy), fy = atom.fy, fz = atom.fz;
+    return { ...atom, fx, fy, fz,
+      x: newMat[0][0] * fx + newMat[0][1] * fy + newMat[0][2] * fz,
+      y: newMat[1][0] * fx + newMat[1][1] * fy + newMat[1][2] * fz,
+      z: newMat[2][0] * fx + newMat[2][1] * fy + newMat[2][2] * fz };
+  });
+  const symmetry = symmetryFromCell(newCell.a, newCell.b, newCell.c, newCell.alpha * DEG, newCell.beta * DEG, newCell.gamma * DEG,
+    data.symmetry?.sgName || '', data.symmetry?.itNumber ?? null);
+  symmetry.converted = `γ = ${Number((cell.gamma * DEG).toFixed(4))}° cell rewritten as the equivalent γ = 120° hexagonal cell (b → b − a). Atom positions are unchanged.`;
+  return { ...data, cell: newCell, mat: newMat, atoms: newAtoms, symmetry, convertedFrom60: true };
 }
 
 export function exportCIF(state) {
   const {cell, atoms} = state.cifData;
-  assertOrderedAtoms(atoms);
   const {a,b,c,alpha,beta,gamma} = cell;
   const toDeg = v => (v * 180/Math.PI).toFixed(4);
-  let out = `# CIF generated by QE Studio\n\ndata_structure\n\n`;
+  const partial = atoms.some(a => !isFull(a.occupancy));
+  let out = `# CIF generated by Padarthkhoj Tools\n${orderingMark(state.cifData.orderingProblem)}\ndata_structure\n\n`;
   out += `_cell_length_a   ${a.toFixed(6)}\n`;
   out += `_cell_length_b   ${b.toFixed(6)}\n`;
   out += `_cell_length_c   ${c.toFixed(6)}\n`;
   out += `_cell_angle_alpha ${toDeg(alpha)}\n`;
   out += `_cell_angle_beta  ${toDeg(beta)}\n`;
   out += `_cell_angle_gamma ${toDeg(gamma)}\n\n`;
-  out += `_space_group_name_H-M_alt 'P 1'\n_space_group_IT_number 1\n\nloop_\n_space_group_symop_operation_xyz\n'x,y,z'\n\n`;
-  out += `loop_\n  _atom_site_label\n  _atom_site_type_symbol\n  _atom_site_fract_x\n  _atom_site_fract_y\n  _atom_site_fract_z\n`;
+  // Every atom is listed, so the file is P1: the original symmetry must not multiply or restore edited atoms.
+  out += `_symmetry_space_group_name_H-M  'P 1'\n_symmetry_Int_Tables_number     1\n\nloop_\n  _symmetry_equiv_pos_as_xyz\n  'x, y, z'\n\n`;
+  out += `loop_\n  _atom_site_label\n  _atom_site_type_symbol\n  _atom_site_fract_x\n  _atom_site_fract_y\n  _atom_site_fract_z\n${partial ? '  _atom_site_occupancy\n' : ''}`;
   atoms.forEach((a,i) => {
-    out += `  ${(a.sym+i).padEnd(6)} ${a.sym.padEnd(4)} ${a.fx.toFixed(6)} ${a.fy.toFixed(6)} ${a.fz.toFixed(6)}\n`;
+    out += `  ${(a.sym+i).padEnd(6)} ${a.sym.padEnd(4)} ${a.fx.toFixed(6)} ${a.fy.toFixed(6)} ${a.fz.toFixed(6)}${partial ? ` ${Number.isFinite(a.occupancy ?? 1) ? a.occupancy ?? 1 : '?'}` : ''}\n`;
   });
   return out;
 }

@@ -1,14 +1,27 @@
+import { addTestButton } from '../lib/uiKit.js';
+import { STRUCTURE_ACCEPT, structureAsCIF } from '../lib/structureLoader.js';
 import { IntermediatePlacementViewer } from '../components/IntermediatePlacementViewer.js';
+import { ElementKeyOverlay, viewerElements } from '../components/ElementKeyOverlay.js';
 import { getIntermediatePathway, INTERMEDIATE_PATHWAYS } from '../data/reactionPathways.js';
 import { exportZIP, parseCIF } from '../lib/cifGenerator.js';
 import { anglesFromDirection, buildIntermediateCIF, directionFromAngles, evaluatePlacement, evaluatePlacementVolume, placeAnchoredIntermediate } from '../lib/intermediateMaker.js';
 
+import { refuseUnordered } from '../components/OrderedStructureDialog.js';
+import { requireOrdered } from '../lib/cifOrdering.js';
+import { showMessage } from '../lib/notify.js';
+import { UndoStack, bindUndoKeys, downloadProject, parseProject, projectButtons, undoButtons } from '../lib/undoProject.js';
+import { autoControlsTool } from '../lib/assistant/tools/autoControls.js';
+
+const ASSIST = autoControlsTool();   // ✦ Assistant: this page's own controls as actions
 const readFileText = file => new Promise((resolve,reject) => {
   const reader=new FileReader(); reader.onload=event=>resolve(event.target.result); reader.onerror=()=>reject(new Error('Could not read the CIF file')); reader.readAsText(file);
 });
 const cloneDirection = direction => ({ x:direction.x,y:direction.y,z:direction.z });
 
 export class IntermediateMakerPage {
+  /** ✦ Assistant: the page's visible settings and buttons (read from the page), applied like clicks. */
+  assistantSpec() { return ASSIST.spec(this); }
+  assistantApply(changes) { return ASSIST.apply(this, changes); }
   constructor(container) {
     this.container=container; this.parsed=null; this.filename='structure.cif'; this.activeIndex=-1; this.stage='setup'; this.viewLocked=false;
     this.anchor={ distance:1.8,direction:directionFromAngles(0,60),twist:0,tilt:0 };
@@ -20,11 +33,11 @@ export class IntermediateMakerPage {
   render() {
     this.container.innerHTML=`<div class="im-layout">
       <section class="im-viewer"><canvas id="im-canvas"></canvas>
-        <div class="im-upload" id="im-upload"><div class="im-drop" id="im-drop"><div class="im-drop-icon">◉</div><strong>Upload catalyst CIF</strong><span>Drop a .cif file or click to browse</span><input id="im-file" type="file" accept=".cif"></div></div>
+        <div class="im-upload" id="im-upload"><div class="im-drop" id="im-drop"><div class="im-drop-icon">◉</div><strong>Upload catalyst structure</strong><span>Drop a CIF, POSCAR, QE input/output, XSF, XYZ or MOL file, or click to browse</span><input id="im-file" type="file" accept="${STRUCTURE_ACCEPT}"></div><div class="pk-test-row" data-test-slot></div></div>
         <div class="im-hud" id="im-hud" hidden><span id="im-file-name"></span><span id="im-active-label">Select the active-site atom</span></div>
-        <div class="im-view-help" id="im-help" hidden>Unlocked: rotate, pan, zoom and select site<br>Locked: drag anchor or glowing intermediate</div>
+        <div class="im-view-help pk-hint" id="im-help" hidden tabindex="0" aria-label="Mouse controls">Unlocked: rotate, pan, zoom and select site<br>Locked: drag anchor or glowing intermediate</div>
       </section>
-      <aside class="im-panel"><header><h2>Preset Reaction Pathways</h2><p>Built-in catalytic pathways with anchor placement</p></header>
+      <aside class="im-panel"><header><h2>Preset Reaction Pathways</h2><p>Built-in catalytic pathways with anchor placement</p></header><div class="pk-undo-bar im-undo-bar" data-undo-slot></div>
         <div class="im-stepper"><span data-step="setup" class="active">1 Surface</span><span data-step="anchor">2 Anchor</span><span data-step="pathway">3 Pathway</span></div>
 
         <div class="im-stage" data-stage="setup"><div class="im-section"><h3>1. Prepare surface</h3>
@@ -62,10 +75,13 @@ export class IntermediateMakerPage {
         </div>
         <div class="im-actions"><button class="btn btn-ghost" id="im-download" disabled>Download preview CIF</button><button class="btn btn-primary" id="im-download-all" disabled>Download all ZIP</button></div></div>
       </aside></div>`;
-    this.viewer=new IntermediatePlacementViewer(this.container.querySelector('#im-canvas'));
+    this.viewer=new IntermediatePlacementViewer(this.container.querySelector('#im-canvas'));this._setupElementKey('im');
+    // tool rail: Undo uses this page's history; Move and Delete open the structure in the Builder
+    this.viewer.editHooks={undo:()=>this.undo?.undo(),canUndo:()=>Boolean(this.undo?.canUndo)};
     this.viewer.onSelectionChange=indices=>{ this.activeIndex=indices[0]??-1; this._updateSetup(); };
     this.viewer.onAnchorMove=direction=>{ this._setCurrentDirection(direction); this._syncAnchorControls(); this._updateViewer(); };
-    this._bindEvents(); this._renderPathwayUI(); this._setStage('setup');
+    this._bindEvents(); this._renderPathwayUI(); this._setStage('setup'); this._setupUndo();
+    addTestButton(this.container.querySelector('[data-test-slot]'), { files: ['halfc1.cif'], input: this.container.querySelector('#im-file'), where: 'append' });
   }
 
   _bindEvents() {
@@ -101,13 +117,68 @@ export class IntermediateMakerPage {
 
   async _loadFile(file) {
     if(!file)return;
-    try { const text=await readFileText(file), parsed=parseCIF(text); if(!parsed.atoms.length)throw new Error('No atoms found in the CIF atom-site loop');
-      this.parsed=parsed;this.filename=file.name;this.activeIndex=-1;this.generated=false;this.placements.clear();this.viewer.buildStructure(parsed);
-      this.container.querySelector('#im-upload').hidden=true;this.container.querySelector('#im-hud').hidden=false;this.container.querySelector('#im-help').hidden=false;this.container.querySelector('#im-file-name').textContent=`${file.name} · ${parsed.atoms.length} atoms`;this._setStage('setup');this._updateSetup();
-    } catch(error){alert(error.message);}
+    let text='';
+    try { text=structureAsCIF(file.name,await readFileText(file)).text; this._openCatalyst(file.name,text); this._setLocked(false); this._setStage('setup');this._updateSetup(); this.undo.reset(); }
+    catch(error){if(error.code==='ORDERING_REQUIRED')refuseUnordered(error,{name:file.name,text,onUse:(name,cif)=>this._loadFile(new File([cif],name))});else showMessage(error.message);}
   }
 
-  _setStage(stage) { this.stage=stage;this.container.querySelectorAll('[data-stage]').forEach(node=>node.hidden=node.dataset.stage!==stage);this.container.querySelectorAll('[data-step]').forEach(node=>node.classList.toggle('active',node.dataset.step===stage)); }
+  /** Show a catalyst (CIF text) and forget the previous site and placements. */
+  _openCatalyst(name,text){
+    const parsed=parseCIF(text); if(!parsed.atoms.length)throw new Error('No atoms found in the CIF atom-site loop'); requireOrdered(parsed);
+    this.parsed=parsed;this.cifText=text;this.filename=name;this.activeIndex=-1;this.generated=false;this.placements.clear();this.viewer.buildStructure(parsed);
+    this.container.querySelector('#im-upload').hidden=true;this.container.querySelector('#im-hud').hidden=false;this.container.querySelector('#im-help').hidden=false;this.container.querySelector('#im-file-name').textContent=`${name} · ${parsed.atoms.length} atoms`;
+  }
+
+  // ── Undo / redo and project files ─────────────────────────────────────────
+  _state(){return{stage:this.stage,activeIndex:this.activeIndex,anchor:{...this.anchor,direction:cloneDirection(this.anchor.direction)},clearanceRadius:this.clearanceRadius,minimumDistance:this.minimumDistance,showClearance:this.showClearance,generated:this.generated,pathwayId:this.pathwayId,templateId:this.templateId,placements:Object.fromEntries([...this.placements].map(([k,v])=>[k,{...v,direction:cloneDirection(v.direction)}]))};}
+  _applyState(s){
+    if(!this.parsed)return;
+    const pathway=getIntermediatePathway(s.pathwayId);
+    this.pathwayId=pathway.id;this.templateId=pathway.templates.some(t=>t.id===s.templateId)?s.templateId:pathway.templates[0].id;
+    this.anchor={distance:Number(s.anchor?.distance)||1.8,direction:cloneDirection(s.anchor?.direction||directionFromAngles(0,60)),twist:Number(s.anchor?.twist)||0,tilt:Number(s.anchor?.tilt)||0};
+    this.clearanceRadius=Number(s.clearanceRadius)||1.2;this.minimumDistance=Number(s.minimumDistance)||1.6;this.showClearance=s.showClearance!==false;
+    this.activeIndex=Number.isInteger(s.activeIndex)&&s.activeIndex<this.parsed.atoms.length?s.activeIndex:-1;
+    this.placements=new Map(Object.entries(s.placements||{}).filter(([id])=>pathway.templates.some(t=>t.id===id)).map(([id,v])=>[id,{distance:Number(v.distance)||1.8,direction:cloneDirection(v.direction),twist:Number(v.twist)||0,tilt:Number(v.tilt)||0}]));
+    this.generated=Boolean(s.generated)&&this.activeIndex>=0&&pathway.templates.every(t=>this.placements.has(t.id));
+    this.viewer.selectActive(this.activeIndex);
+    if(this.activeIndex<0)this.viewer.clearPlacement();
+    this._renderPathwayUI();
+    this.container.querySelector('#im-template').value=this.templateId;
+    this.container.querySelector('#im-generated-tools').hidden=!this.generated;
+    this.container.querySelector('#im-download').disabled=!this.generated;this.container.querySelector('#im-download-all').disabled=!this.generated;
+    this.container.querySelector('#im-toggle-clearance').textContent=this.showClearance?'Hide clearance':'Show clearance';
+    this.container.querySelector('#im-min-distance').value=this.minimumDistance.toFixed(2);
+    const stage=this.activeIndex<0?'setup':['setup','anchor','pathway'].includes(s.stage)?s.stage:'setup';
+    this._setStage(stage);
+    if(stage!=='setup')this._setLocked(true);
+    this._syncAnchorControls();this._syncPathControls();this._updateSetup();
+    if(this.activeIndex>=0&&stage!=='setup')this._updateViewer();else this.viewer.clearPlacement();
+  }
+  _setupUndo(){
+    this.undo=new UndoStack({capture:()=>this._state(),restore:s=>this._applyState(s),onChange:()=>this._undoUi?.update()});
+    this._undoUi=undoButtons(this.undo,{className:'btn btn-ghost'});
+    const slot=this.container.querySelector('[data-undo-slot]');
+    slot.append(this._undoUi.el,projectButtons({className:'btn btn-ghost',onSave:()=>this._saveProject(),onOpen:(text,file)=>this._openProject(text,file)}));
+    this._unbindKeys=bindUndoKeys(this.container,this.undo);
+    this.undo.reset();
+  }
+  _saveProject(){
+    if(!this.parsed){showMessage('Load a catalyst first: there is nothing to save yet.','warning');return;}
+    const name=downloadProject('intermediate-maker',{catalyst:{name:this.filename,cif:this.cifText},state:this._state()},`${this._baseName()}_intermediates`);
+    showMessage(`Saved ${name}.`,'success');
+  }
+  _openProject(text,file){
+    try{
+      const {data}=parseProject(text,'intermediate-maker');
+      if(!data.catalyst?.cif)throw new Error('This project has no catalyst structure.');
+      this._openCatalyst(data.catalyst.name||'catalyst.cif',data.catalyst.cif);
+      this._applyState(data.state||{});
+      this.undo.reset();
+      showMessage(`Opened ${file?.name||'the project'}.`,'success');
+    }catch(error){showMessage(error.message);}
+  }
+
+  _setStage(stage) { this.stage=stage;this.undo?.recordSoon(150);this.container.querySelectorAll('[data-stage]').forEach(node=>node.hidden=node.dataset.stage!==stage);this.container.querySelectorAll('[data-step]').forEach(node=>node.classList.toggle('active',node.dataset.step===stage)); }
   _setLocked(locked) {
     this.viewLocked=Boolean(locked&&this.activeIndex>=0);
     this.viewer.setViewLocked(this.viewLocked);
@@ -120,7 +191,7 @@ export class IntermediateMakerPage {
     });
   }
   _resetSite(){this._setLocked(false);this.activeIndex=-1;this.viewer.activeIndex=-1;this.viewer.clearSelection();this.viewer.clearPlacement();this._updateSetup();}
-  _updateSetup(){const has=this.activeIndex>=0;this.container.querySelector('#im-reset-site').disabled=!has;this.container.querySelector('#im-lock-view').disabled=!has;this.container.querySelector('#im-to-anchor').disabled=!has;this.container.querySelector('#im-active-label').textContent=has?`Active site: ${this.parsed.atoms[this.activeIndex].label} (${this.parsed.atoms[this.activeIndex].element})`:'Select the active-site atom';}
+  _updateSetup(){this.undo?.recordSoon(150);const has=this.activeIndex>=0;this.container.querySelector('#im-reset-site').disabled=!has;this.container.querySelector('#im-lock-view').disabled=!has;this.container.querySelector('#im-to-anchor').disabled=!has;this.container.querySelector('#im-active-label').textContent=has?`Active site: ${this.parsed.atoms[this.activeIndex].label} (${this.parsed.atoms[this.activeIndex].element})`:'Select the active-site atom';}
   _syncAnchorControls(){const angles=anglesFromDirection(this.anchor.direction);this.container.querySelector('#im-distance').value=this.anchor.distance.toFixed(2);this.container.querySelector('#im-distance-range').value=this.anchor.distance;this.container.querySelector('#im-clearance-radius').value=this.clearanceRadius;this.container.querySelector('#im-clearance-number').value=this.clearanceRadius.toFixed(2);this.container.querySelector('#im-azimuth').value=angles.azimuth.toFixed(1);this.container.querySelector('#im-elevation').value=angles.elevation.toFixed(1);}
   _setCurrentDirection(direction){if(this.generated){this._currentState().direction=cloneDirection(direction);}else this.anchor.direction=cloneDirection(direction);}
   _currentState(){return this.placements.get(this.templateId);}
@@ -128,7 +199,7 @@ export class IntermediateMakerPage {
   _template(){return this._pathway().templates.find(item=>item.id===this.templateId);}
   _statePlacement(template=this._template(),state=this.generated?this._currentState():this.anchor){const atoms=placeAnchoredIntermediate(template,this.parsed.atoms[this.activeIndex],state);const validation=evaluatePlacement(this.parsed.atoms,atoms,this.activeIndex,this.minimumDistance);const volume=evaluatePlacementVolume(this.parsed.atoms,atoms,this.activeIndex,this.clearanceRadius);return{atoms,validation,volume};}
 
-  _updateViewer(){if(!this.parsed||this.activeIndex<0)return;const state=this.generated?this._currentState():this.anchor;const placement=this._statePlacement(this._template(),state);this.currentPlacement=placement;const valid=placement.validation.valid;
+  _updateViewer(){if(!this.parsed||this.activeIndex<0)return;this.undo?.recordSoon(350);const state=this.generated?this._currentState():this.anchor;const placement=this._statePlacement(this._template(),state);this.currentPlacement=placement;const valid=placement.validation.valid;
     this.viewer.showAnchor({activeIndex:this.activeIndex,distance:state.distance,direction:state.direction,atoms:placement.atoms,showAtoms:this.generated,showClearance:this.showClearance,clearanceRadius:this.clearanceRadius,valid});
     if(this.stage==='anchor'){const status=this.container.querySelector('#im-anchor-status');status.className=`im-status ${valid?'valid':'invalid'}`;status.textContent=valid?'Anchor is clear. The molecule will point outward along this vector.':`${placement.validation.collisions} close contact(s); move the anchor before continuing.`;}
     if(this.generated){const status=this.container.querySelector('#im-status');status.className=`im-status ${valid?'valid':'invalid'}`;status.textContent=`Previewing ${this._template().label} · perpendicular axis · ${state.distance.toFixed(2)} Å · ${valid?'no close contacts':`${placement.validation.collisions} close contact(s)`}`;}
@@ -140,9 +211,16 @@ export class IntermediateMakerPage {
   _generateAll(){this.placements.clear();this._pathway().templates.forEach(template=>this.placements.set(template.id,{distance:this.anchor.distance,direction:cloneDirection(this.anchor.direction),twist:0,tilt:0}));this.generated=true;this.container.querySelector('#im-generated-tools').hidden=false;this.container.querySelector('#im-download').disabled=false;this.container.querySelector('#im-download-all').disabled=false;this._syncPathControls();this._updateViewer();}
   _syncPathControls(){if(!this.generated)return;const state=this._currentState();this.container.querySelector('#im-twist').value=state.twist;this.container.querySelector('#im-tilt').value=state.tilt;this.container.querySelectorAll('[data-template]').forEach(button=>button.classList.toggle('active',button.dataset.template===this.templateId));}
   _applyCurrentToAll(){const source=this._currentState();this.placements.forEach(state=>{state.distance=source.distance;state.direction=cloneDirection(source.direction);state.twist=source.twist;state.tilt=source.tilt;});this._updateViewer();}
-  _baseName(){return this.filename.replace(/\.cif$/i,'').replace(/[^A-Za-z0-9._-]+/g,'_');}
+  _baseName(){return this.filename.replace(/\.[^.]+$/,'').replace(/[^A-Za-z0-9._-]+/g,'_');}
   _fileFor(template){const state=this.placements.get(template.id),atoms=this._statePlacement(template,state).atoms,name=`${this._baseName()}_${template.id}.cif`;return{name,content:buildIntermediateCIF(this.parsed,atoms,name)};}
   _downloadCurrent(){if(!this.generated)return;const file=this._fileFor(this._template()),anchor=document.createElement('a');anchor.href=URL.createObjectURL(new Blob([file.content],{type:'chemical/x-cif'}));anchor.download=file.name;anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);}
   async _downloadAll(){if(!this.generated)return;const pathway=this._pathway(),files=pathway.templates.map((template,index)=>{const file=this._fileFor(template);return{name:`${String(index+1).padStart(2,'0')}_${file.name}`,content:file.content};});files.push({name:'placement.json',content:JSON.stringify({warning:'Initial geometric placements only; inspect and optimize every structure.',pathway:pathway.reactionLabel,activeAtomIndex:this.activeIndex+1,placements:Object.fromEntries(this.placements)},null,2)});await exportZIP(files,`${this._baseName()}_${pathway.exportLabel}_intermediates.zip`);}
-  destroy(){window.removeEventListener('theme-changed',this._themeListener);this.viewer?.dispose();}
+  /** Element key (balls + symbols) over the 3D view, with "Save picture (PNG)" = view + key. */
+  _setupElementKey(pre){
+    this.elementKey=new ElementKeyOverlay(this.viewer.container,{source:()=>viewerElements(this.viewer),theme:()=>this.viewer.isLight});
+    const box=document.createElement('div');box.className='im-section';box.innerHTML=this.elementKey.controlsHtml(pre+'-ekey',{saveButton:true});
+    this.container.querySelector('.im-panel')?.appendChild(box);
+    this.elementKey.bindControls(box,{onSave:async()=>{const blob=await this.elementKey.snapshot(this.viewer,2);if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=pre==='cpb'?'pathway_view.png':'intermediate_view.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}});
+  }
+  destroy(){this._unbindKeys?.();window.removeEventListener('theme-changed',this._themeListener);this.elementKey?.dispose();this.viewer?.dispose();}
 }

@@ -6,10 +6,11 @@ This document converts the scientific claims of Padarthkhoj Tools into reproduci
 
 ## Current benchmark status
 
-- The repository currently contains 60 automated tests.
-- Existing tests cover QE workflow generation, QE/VASP PDOS parsing, Bader analysis, orbital metrics, ZPE/TS calculations, CIF processing, reaction intermediates, free-energy data, plotting templates, and bond generation.
-- The reproducible publication benchmark now contains 11 suites and 1,465 validation units; the current reference run passes 1,465/1,465 units.
+- The repository currently contains 210 automated tests (all passing on the reference machine with the benchmark fixtures present).
+- Existing tests cover QE workflow generation, QE/VASP PDOS parsing, Bader analysis, orbital metrics, ZPE/TS calculations, CIF processing (fractional and Cartesian coordinates), reaction intermediates, free-energy data and labels, computational-hydrogen-electrode analysis, ΔG building from DFT energies, structure file formats and conversion, plotting templates, DOS smoothing and window integration, free energies of many catalysts from output files, the 3D-viewer tool rail, bond generation, powder XRD simulation, figure-file encoding (PNG/JPEG/TIFF), and the Structure Image Studio model.
+- The reproducible publication benchmark now contains 21 suites and 2,783 validation units; the current reference run (2026-11-17) passes 2,783/2,783 units. The newest suite covers free energies of many catalysts from a typed reaction and pw.x/VASP output files (103 units, energies against ASE), and the DOS/PDOS pipeline suite gained 14 rules for window integration and display smoothing against NumPy, VASP's integrated DOS and pymatgen (now 99 units). Before these, four suites cover band-structure k-paths against ASE (43 units), the Surface & Molecule Builder against ASE, spglib and pymatgen (357 units), the measure and scale tools against ASE (112 units), and undo/redo with project files (39 units). Before these, a suite was added for structure file formats and conversion (196 units) against files written by ASE 3.29 and the pw.x lattice definitions. The two before it cover Free Energy electrochemistry with the computational hydrogen electrode (46 units) and the ΔG builder, state labels and file formats (22 units).
 - Frozen real datasets include seven QE PDOS files, real VASP spin and non-spin DOSCAR/structure pairs, three valid QE/VASP Bader datasets, three production QE outputs, two real catalyst structures, and the curated 23-sheet ZPE/TS reference dataset.
+- External scientific references now include NIST SRM 640c (certified Si line positions), NIST SRM 674a (measured relative intensities), an independent pymatgen calculation of 204 powder-diffraction peaks for six structures, and 31 structure files written and read back by ASE 3.29.
 - Numerical references, tolerances, provenance manifests, SHA-256 fixture protection, machine-readable reports, and supplementary validation text are implemented.
 - The remaining publication-strengthening work is external reproduction, repeated multi-platform performance testing, usability evidence, and archival release/DOI preparation; these are not represented by the 100% software-rule pass rate.
 
@@ -49,6 +50,8 @@ This document converts the scientific claims of Padarthkhoj Tools into reproduci
 | C7 | Multiple-file workflows remain reliable and responsive | Runtime, peak memory, successful completion | Controlled scaling datasets |
 | C8 | The interface reduces effort without reducing correctness | Completion time, error count, success rate, workload score | Randomized crossover user study |
 | C9 | Results are reproducible across supported environments | Output hash/numerical agreement and reproduction success | Clean-machine/browser repetitions |
+| C10 | Simulated powder XRD patterns are correct for an ideal powder | Peak-position error, multiplicities, relative-intensity error | NIST SRM 640c and 674a; pymatgen |
+| C11 | Exported figures carry the requested size and resolution without altering pixels | DPI metadata, pixel-exact decoding, print-size arithmetic | Independent PNG/TIFF readers; Pillow cross-check |
 
 ## Phased execution
 
@@ -68,6 +71,12 @@ This document converts the scientific claims of Padarthkhoj Tools into reproduci
 - [x] Orbital occupancy/centre set: 54 real QE channel metrics.
 - [x] Bader set: 696 per-atom records across three valid datasets plus a mismatched negative control.
 - [x] PDOS pipeline set: four real QE groups and two real VASP datasets spanning spin and non-spin modes.
+- [x] Free-energy electrochemistry: limiting potentials and overpotentials against the Man et al. (2011) OER reference cases, ORR and HER, RHE/SHE conversion, and 200 random pathways against an independent bisection search.
+- [x] ΔG builder bookkeeping: 200 random pathways of seven kinds recovered exactly from total energies, the atom-balance check, and the energy and composition of a real QE output.
+- [x] DOS window integration and display smoothing: ∫ total DOS up to E<sub>F</sub> against NumPy and VASP's integrated DOS (valence-electron count) on both real DOSCARs, window integrals against NumPy, area-preserving smoothing against pymatgen, and the band gap against pymatgen.
+- [x] Free energies of many catalysts from output files: nine mechanisms against the state-label engine, OER/ORR/HER identities, and real pw.x outputs and OUTCARs against ASE.
+- [ ] DOS integration for a QE total DOS (`dos.x` output with its integrated column) as a second code.
+- [ ] Rebuild a published free-energy diagram from its reported DFT energies with the ΔG builder (needs a dataset with total energies and corrections, e.g. from the group's own CO₂RR work).
 
 **Exit condition:** every numerical quantity has an independent reference and documented tolerance.
 
@@ -91,6 +100,15 @@ This document converts the scientific claims of Padarthkhoj Tools into reproduci
 - [x] Measure distance, orientation, periodic-boundary collisions, and export validity.
 
 **Exit condition:** at least 15 geometry cases with explicit geometric metrics and no unsupported energetic claims.
+
+### Phase 4b — Diffraction and figure output
+
+- [x] Powder XRD: NIST SRM 640c line positions, NIST SRM 674a measured intensities (CeO₂, ZnO), and pymatgen agreement for six structures (204 peaks).
+- [x] Figure files: PNG/JPEG resolution metadata, TIFF LZW and uncompressed decoding, print sizes, (h k l) surface-slab cells and values files.
+- [ ] Add the remaining NIST SRM 674a/676 materials (rutile, Cr₂O₃, corundum) as descriptive, not pass/fail, rows in the benchmark report.
+- [ ] Browser-based rendering checks for Structure Image Studio (WebGL output) on at least two browsers.
+
+**Exit condition:** every diffraction quantity has an external reference; every exported figure format is decoded by an independent reader.
 
 ### Phase 5 — Robustness and scaling
 

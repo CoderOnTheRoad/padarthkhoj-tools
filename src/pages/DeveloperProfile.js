@@ -1,5 +1,4 @@
-import { paperCardHTML, bindPaperButtons } from '../lib/paper.js';
-import '../styles/home.css';
+import { bindPaper, paperCard } from '../lib/paper.js';
 
 export class DeveloperProfilePage {
   constructor(container) {
@@ -14,7 +13,7 @@ export class DeveloperProfilePage {
         <section class="developer-primary-column" aria-label="Sourav Ghosh profile">
         <section class="developer-hero" aria-labelledby="developer-name">
           <figure class="developer-portrait">
-            <img src="./developer/sourav-ghosh-animated.gif" alt="Animated portrait of Sourav Ghosh">
+            <picture><source srcset="./developer/sourav-ghosh-animated.webp" type="image/webp"><img src="./developer/sourav-ghosh-animated.gif" alt="Animated portrait of Sourav Ghosh" width="400" height="400" decoding="async"></picture>
           </figure>
           <div class="developer-intro">
             <div class="developer-kicker">Developer · Computational materials tools</div>
@@ -73,7 +72,7 @@ export class DeveloperProfilePage {
           <article class="developer-card">
             <span class="developer-card-index">04</span>
             <h2>Article on Padarthkhoj Tools</h2>
-            ${paperCardHTML()}
+            ${paperCard()}
           </article>
         </section>
 
@@ -87,7 +86,7 @@ export class DeveloperProfilePage {
         <section class="mentor-profile" aria-labelledby="mentor-name">
           <header class="mentor-header">
             <figure class="mentor-photo">
-              <img src="./developer/ranjit-thapa.jpg" alt="Official faculty portrait of Prof. Ranjit Thapa">
+              <img src="./developer/ranjit-thapa.jpg" alt="Official faculty portrait of Prof. Ranjit Thapa" loading="lazy" decoding="async">
             </figure>
             <div>
               <div class="developer-kicker">Research mentor</div>
@@ -134,7 +133,7 @@ export class DeveloperProfilePage {
         <section class="mentor-profile" aria-labelledby="om-jadhav-name">
           <header class="mentor-header">
             <figure class="mentor-photo mentor-photo-om">
-              <img src="./developer/om-jadhav.png" alt="Portrait of Om Jadhav">
+              <picture><source srcset="./developer/om-jadhav.webp" type="image/webp"><img src="./developer/om-jadhav.png" alt="Portrait of Om Jadhav" width="320" height="320" loading="lazy" decoding="async"></picture>
             </figure>
             <div>
               <div class="developer-kicker">Research mentor</div>
@@ -170,7 +169,7 @@ export class DeveloperProfilePage {
         </div>
        </div>
       </div>`;
-    bindPaperButtons(this.container);
+    bindPaper(this.container);
   }
 
   destroy() {

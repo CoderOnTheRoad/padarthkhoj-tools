@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use Padarthkhoj Tools, please cite the article below and give the release or commit used."
+message: "If you use Padarthkhoj Tools in your research, please cite the article below and give the release or commit used."
 title: "Padarthkhoj Tools"
 type: software
 authors:
@@ -8,8 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0007-4964-6573"
 repository-code: "https://github.com/CoderOnTheRoad/padarthkhoj-tools"
 url: "https://github.com/CoderOnTheRoad/padarthkhoj-tools"
-version: "1.0.0"
-date-released: "2026-09-29"
+version: "2.0.0"
 license: "GPL-3.0-only"
 keywords:
   - computational materials science
@@ -20,7 +19,6 @@ keywords:
   - projected density of states
   - reaction intermediates
   - scientific workflows
-
 preferred-citation:
   type: article
   title: "Padarthkhoj Tools: Platform-Independent Web-Based, Plugin for AI/ML-Assisted Pipeline in Material Discovery"
@@ -35,3 +33,4 @@ preferred-citation:
   journal: "ACS Applied Energy Materials"
   doi: "10.1021/acsaem.6c03654"
   status: in-press
+date-released: "2026-12-26"

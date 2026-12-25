@@ -27,7 +27,7 @@ import JSZip from 'jszip';
 import { findBonds } from '../src/lib/bonding.js';
 import { findPeriodicEdgeReplicas } from '../src/lib/periodicEdgeAtoms.js';
 import { parseCustomPathwayJSON, serializeCustomPathway, templateFromCIF } from '../src/lib/customPathway.js';
-import { applyDosTemplate, createDatasetView, getDosFillPoints, parseDosCsv, parseDosTemplate, serializeDosTemplate } from '../src/lib/scientificDosPlot.js';
+import { applyDosTemplate, createDatasetView, exportPixelPlan, getDosFillPoints, parseDosCsv, parseDosTemplate, serializeDosTemplate } from '../src/lib/scientificDosPlot.js';
 import { buildPdosExportFilename, parseAtomNumberSelection, parsePdosFile, parsePdosFilename, parsePdosUpload, parseVaspDoscar, parseVaspPoscarSpecies, pdosResultToCsv, sumPdosRecords, validatePdosCollection } from '../src/lib/pdosAnalysis.js';
 import { addDerivedColumn, applyOrbitalMetricsTemplate, buildOrbitalMetricsWorkbook, calculateOrbitalMetric, compileColumnFormula, evaluateMetrics, metricsToCsv, parseOrbitalMetricsCsv, parseOrbitalMetricsTemplate, serializeOrbitalMetricsTemplate } from '../src/lib/orbitalMetrics.js';
 import { PlotEngine } from '../src/lib/freeEnergyPlot.js';
@@ -546,7 +546,7 @@ test('occupation choices use smearing for SCF and tetrahedra for DOS NSCF', asyn
 test('Bands protocol generates SCF, band-path NSCF, bands.x, and submit inputs', async () => {
   const cifData = parseCIF(await fixture('triclinic.cif'));
   cifData.filename = 'first.cif';
-  const workflow = generateBandsWorkflow(cifData, { baseName: 'first', outdir: '"./out"', kPath:[{label:'G',x:0,y:0,z:0,points:20},{label:'Y',x:0,y:.5,z:0,points:20}] });
+  const workflow = generateBandsWorkflow(cifData, { baseName: 'first', outdir: '"./out"' });
   assert.deepEqual(workflow.files.map(file => file.filename), [
     'first_scf.in', 'first_nscf.in', 'first_bands.in', 'first_submit.sh', 'first_path.json',
   ]);
@@ -556,9 +556,10 @@ test('Bands protocol generates SCF, band-path NSCF, bands.x, and submit inputs',
   assert.match(nscf, /calculation\s+=\s+'bands'/);
   assert.match(nscf, /occupations\s+=\s+"smearing"/);
   assert.match(nscf, /smearing\s+=\s+"gaussian"/);
-  assert.match(nscf, /K_POINTS crystal\n21/);
-  assert.match(nscf, /0\.000000000000 0\.500000000000 0\.000000000000 1\.0/);
-  assert.match(nscf, /User-selected band path/);
+  // triclinic cell: the standard TRI path, written in this cell's reciprocal basis
+  assert.match(nscf, /K_POINTS crystal_b\n11\n/);
+  assert.match(nscf, /K path: standard path for this cell, triclinic \(TRI1[ab]\): X–Γ–Y \| L–Γ–Z \| N–Γ–M \| R–Γ/);
+  assert.match(nscf, /Setyawan & Curtarolo/);
   assert.match(bands, /^&BANDS$/m);
   assert.match(bands, /prefix\s+=\s+'first'/);
   assert.match(bands, /filband\s+=\s+'first_H1\.out'/);
@@ -571,14 +572,24 @@ test('Bands protocol generates SCF, band-path NSCF, bands.x, and submit inputs',
   assert.match(submit, /bands\.x -i 'first_bands\.in' \| tee 'first_bands\.out'/);
 });
 
-test('Bands workflow waits for user choice instead of assigning a detected-family path', async () => {
+test('Bands workflow writes the standard path of the cell pw.x uses, keeps edits, and resets them when the cell changes', async () => {
   const cifData = parseCIF(await fixture('triclinic.cif'));
   cifData.symmetry.ibrav = 4;
-  const workflow = generateBandsWorkflow(cifData, { baseName:'user-path' });
-  assert.equal(workflow.params.bandPathPreset,'manual');
-  assert.deepEqual(workflow.params.kPath,[]);
-  assert.match(workflow.files[1].text,/BAND PATH DRAFT/);
-  assert.match(workflow.files[3].text,/exit 2/);
+  const recommended = generateBandsWorkflow(cifData, { baseName: 'hex' });
+  assert.equal(recommended.params.bandLattice, 'hexagonal (HEX)');
+  assert.deepEqual(recommended.params.kPath.map(point => point.label), ['G','M','K','G','A','L','H','A','L','M','K','H']);
+  // jumps (L–M | K–H) carry weight 1
+  assert.deepEqual(recommended.params.kPath.map(point => point.points === 1), [false, false, false, false, false, false, false, true, false, true, false, true]);
+
+  const edited = recommended.params.kPath.slice(0, 3);
+  const kept = generateBandsWorkflow(cifData, { ...recommended.params, kPath: edited });
+  assert.deepEqual(kept.params.kPath.map(point => point.label), ['G', 'M', 'K']);
+  assert.match(kept.files[1].text, /K path: edited by hand/);
+
+  cifData.symmetry.ibrav = 0;
+  const changed = generateBandsWorkflow(cifData, { ...kept.params, ibrav: 0 });
+  assert.equal(changed.params.bandPathReset, true);
+  assert.match(changed.params.bandLattice, /triclinic/);
 });
 
 test('QE inputs use readable angstrom lattice parameters for non-zero ibrav', async () => {
@@ -1008,4 +1019,13 @@ test('shared CIF bond engine applies covalent and custom VESTA-style distance ru
   assert.equal(findBonds(atoms,lattice,{scale:1.15}).length,1);
   const custom = findBonds(atoms,lattice,{scale:1.15,rules:[{a:'C',b:'H',min:3,max:6}]});
   assert.equal(custom.filter(bond => bond.i===0 && bond.j===2).length,1);
+});
+
+test('DOS Plotter PNG export keeps the true-size layout and scales it to the DPI', () => {
+  const plan = exportPixelPlan({ widthIn: 6, heightIn: 4, dpi: 300 });
+  assert.deepEqual([plan.cssWidth, plan.cssHeight, plan.pixelWidth, plan.pixelHeight], [576, 384, 1800, 1200]);
+  assert.equal(plan.scale, 300 / 96);
+  const low = exportPixelPlan({ widthIn: 6, heightIn: 4, dpi: 150 });
+  assert.equal(low.cssWidth, plan.cssWidth);   // same layout at any DPI, so text keeps its size
+  assert.equal(exportPixelPlan({ widthIn: 'x', dpi: 0 }).pixelWidth, 6 * 300);   // bad values fall back to 6 in, 300 DPI
 });

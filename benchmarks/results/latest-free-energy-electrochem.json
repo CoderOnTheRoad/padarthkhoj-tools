@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Free Energy Diagram Studio — electrochemistry (computational hydrogen electrode)",
+  "scopeNote": "Thermodynamic CHE model: energies at U = 0 V vs RHE; kinetic barriers are not part of this model.",
+  "references": [
+    "Nørskov et al., J. Phys. Chem. B 108 (2004) 17886",
+    "Man et al., ChemCatChem 3 (2011) 1159"
+  ],
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:13.415Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "summary": {
+    "cases": 9,
+    "randomPathways": 200,
+    "presets": 10,
+    "maximumAbsoluteError": 3.50316214335622e-7,
+    "rules": 46,
+    "passed": 46,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "OER (Man 2011)",
+      "rule": "ideal catalyst: U_L = 1.23 V",
+      "status": "pass",
+      "detail": "1.230000 V",
+      "error": 0
+    },
+    {
+      "scope": "OER (Man 2011)",
+      "rule": "ideal catalyst: η = 0",
+      "status": "pass",
+      "detail": "0.00e+0 V",
+      "error": 0
+    },
+    {
+      "scope": "OER (Man 2011)",
+      "rule": "ideal catalyst: four equal 1.23 eV steps",
+      "status": "pass",
+      "detail": "1.23, 1.23, 1.23, 1.23",
+      "error": null
+    },
+    {
+      "scope": "OER (Man 2011)",
+      "rule": "scaling optimum, ΔG_HO* = 0.2 eV: η = 0.37 V",
+      "status": "pass",
+      "detail": "0.370000 V",
+      "error": 3.3306690738754696e-16
+    },
+    {
+      "scope": "OER (Man 2011)",
+      "rule": "scaling optimum, ΔG_HO* = 0.6 eV: η = 0.37 V",
+      "status": "pass",
+      "detail": "0.370000 V",
+      "error": 1.1102230246251565e-16
+    },
+    {
+      "scope": "OER (Man 2011)",
+      "rule": "scaling optimum, ΔG_HO* = 1 eV: η = 0.37 V",
+      "status": "pass",
+      "detail": "0.370000 V",
+      "error": 1.1102230246251565e-16
+    },
+    {
+      "scope": "OER (Man 2011)",
+      "rule": "scaling optimum, ΔG_HO* = 1.4 eV: η = 0.37 V",
+      "status": "pass",
+      "detail": "0.370000 V",
+      "error": 1.1102230246251565e-16
+    },
+    {
+      "scope": "OER (Man 2011)",
+      "rule": "ΔG_O* − ΔG_HO* = 2.0 eV: η = 0.77 V (O* step limits)",
+      "status": "pass",
+      "detail": "0.770 V",
+      "error": 2.220446049250313e-16
+    },
+    {
+      "scope": "ORR",
+      "rule": "U_L = 0.82 V, η = 0.41 V, PDS O2 → *OOH",
+      "status": "pass",
+      "detail": "U_L 0.820, η 0.410",
+      "error": 3.3306690738754696e-16
+    },
+    {
+      "scope": "ORR",
+      "rule": "at U = U_L every electrochemical step is downhill or flat",
+      "status": "pass",
+      "detail": "0.000, -0.680, -0.880, -0.080",
+      "error": null
+    },
+    {
+      "scope": "ORR",
+      "rule": "at U = U_L the potential-determining step is exactly flat",
+      "status": "pass",
+      "detail": "0.00e+0",
+      "error": 0
+    },
+    {
+      "scope": "HER",
+      "rule": "ΔG_H* = -0.3 eV: η = |ΔG_H*|",
+      "status": "pass",
+      "detail": "0.300 V",
+      "error": 0
+    },
+    {
+      "scope": "HER",
+      "rule": "ΔG_H* = -0.1 eV: η = |ΔG_H*|",
+      "status": "pass",
+      "detail": "0.100 V",
+      "error": 0
+    },
+    {
+      "scope": "HER",
+      "rule": "ΔG_H* = 0 eV: η = |ΔG_H*|",
+      "status": "pass",
+      "detail": "0.000 V",
+      "error": 0
+    },
+    {
+      "scope": "HER",
+      "rule": "ΔG_H* = 0.08 eV: η = |ΔG_H*|",
+      "status": "pass",
+      "detail": "0.080 V",
+      "error": 0
+    },
+    {
+      "scope": "HER",
+      "rule": "ΔG_H* = 0.25 eV: η = |ΔG_H*|",
+      "status": "pass",
+      "detail": "0.250 V",
+      "error": 0
+    },
+    {
+      "scope": "Steps",
+      "rule": "CO desorption (chemical, +0.3 eV) does not set U_L",
+      "status": "pass",
+      "detail": "-0.400 V",
+      "error": null
+    },
+    {
+      "scope": "Steps",
+      "rule": "uphill chemical step is reported",
+      "status": "pass",
+      "detail": "0.300 eV",
+      "error": null
+    },
+    {
+      "scope": "Steps",
+      "rule": "a 2 H⁺/e⁻ step is compared per electron (1.0 eV / 2)",
+      "status": "pass",
+      "detail": "0.500 eV per e⁻",
+      "error": null
+    },
+    {
+      "scope": "Steps",
+      "rule": "a 2 H⁺/e⁻ step shifts by 2eU",
+      "status": "pass",
+      "detail": "-1.000 eV",
+      "error": null
+    },
+    {
+      "scope": "Scales",
+      "rule": "k_B·T·ln10/e at 298.15 K = 0.059160 V",
+      "status": "pass",
+      "detail": "0.0591593 V",
+      "error": null
+    },
+    {
+      "scope": "Scales",
+      "rule": "pH 0: U_SHE = −0.40 V equals U_RHE = -0.400 V",
+      "status": "pass",
+      "detail": "identical energies",
+      "error": null
+    },
+    {
+      "scope": "Scales",
+      "rule": "pH 7: U_SHE = −0.40 V equals U_RHE = 0.014 V",
+      "status": "pass",
+      "detail": "identical energies",
+      "error": null
+    },
+    {
+      "scope": "Scales",
+      "rule": "pH 14: U_SHE = −0.40 V equals U_RHE = 0.428 V",
+      "status": "pass",
+      "detail": "identical energies",
+      "error": null
+    },
+    {
+      "scope": "Independent check",
+      "rule": "200 random pathways: closed-form U_L equals bisection U_L",
+      "status": "pass",
+      "detail": "200/200 agree, worst difference 1.00e-12 V",
+      "error": 1.000088900582341e-12
+    },
+    {
+      "scope": "Presets",
+      "rule": "oer: 4 H⁺/e⁻ pairs over 5 states",
+      "status": "pass",
+      "detail": "4 transferred",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "oer: U_eq = 1.23 V vs RHE",
+      "status": "pass",
+      "detail": "1.23 V",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "orr4: 4 H⁺/e⁻ pairs over 5 states",
+      "status": "pass",
+      "detail": "4 transferred",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "orr4: U_eq = 1.23 V vs RHE",
+      "status": "pass",
+      "detail": "1.23 V",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "orr2: 2 H⁺/e⁻ pairs over 3 states",
+      "status": "pass",
+      "detail": "2 transferred",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "orr2: U_eq = 0.7 V vs RHE",
+      "status": "pass",
+      "detail": "0.7 V",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "her: 2 H⁺/e⁻ pairs over 3 states",
+      "status": "pass",
+      "detail": "2 transferred",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "her: U_eq = 0 V vs RHE",
+      "status": "pass",
+      "detail": "0 V",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "co2-co: 2 H⁺/e⁻ pairs over 4 states",
+      "status": "pass",
+      "detail": "2 transferred",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "co2-co: U_eq = -0.1 V vs RHE",
+      "status": "pass",
+      "detail": "-0.1 V",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "co2-hcooh: 2 H⁺/e⁻ pairs over 3 states",
+      "status": "pass",
+      "detail": "2 transferred",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "co2-hcooh: U_eq = -0.12 V vs RHE",
+      "status": "pass",
+      "detail": "-0.12 V",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "co2-ch3oh: 6 H⁺/e⁻ pairs over 7 states",
+      "status": "pass",
+      "detail": "6 transferred",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "co2-ch3oh: U_eq = 0.03 V vs RHE",
+      "status": "pass",
+      "detail": "0.03 V",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "co2-ch4: 8 H⁺/e⁻ pairs over 9 states",
+      "status": "pass",
+      "detail": "8 transferred",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "co2-ch4: U_eq = 0.17 V vs RHE",
+      "status": "pass",
+      "detail": "0.17 V",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "co-c2h4: 8 H⁺/e⁻ pairs over 10 states",
+      "status": "pass",
+      "detail": "8 transferred",
+      "error": null
+    },
+    {
+      "scope": "Presets",
+      "rule": "nrr: 6 H⁺/e⁻ pairs over 9 states",
+      "status": "pass",
+      "detail": "6 transferred",
+      "error": null
+    },
+    {
+      "scope": "Paths",
+      "rule": "longest branch becomes the main path",
+      "status": "pass",
+      "detail": "main, ethanol",
+      "error": null
+    },
+    {
+      "scope": "Paths",
+      "rule": "side branch follows the main path up to where it starts",
+      "status": "pass",
+      "detail": "10 states",
+      "error": null
+    },
+    {
+      "scope": "Paths",
+      "rule": "main path: largest step +0.66 eV (*O + C2H4 → *OH), U_L = −0.66 V",
+      "status": "pass",
+      "detail": "-0.66 V",
+      "error": null
+    }
+  ],
+  "cases": [
+    {
+      "case": "man2011-ideal-oer",
+      "rules": 3,
+      "runtime_ms": 0.589
+    },
+    {
+      "case": "man2011-scaling-minimum",
+      "rules": 5,
+      "runtime_ms": 0.369
+    },
+    {
+      "case": "orr-ladder",
+      "rules": 3,
+      "runtime_ms": 0.205
+    },
+    {
+      "case": "her-volcano",
+      "rules": 5,
+      "runtime_ms": 0.981
+    },
+    {
+      "case": "chemical-and-multielectron-steps",
+      "rules": 4,
+      "runtime_ms": 0.275
+    },
+    {
+      "case": "rhe-she-scales",
+      "rules": 4,
+      "runtime_ms": 0.213
+    },
+    {
+      "case": "random-pathways-vs-bisection",
+      "rules": 1,
+      "runtime_ms": 103.797
+    },
+    {
+      "case": "presets",
+      "rules": 18,
+      "runtime_ms": 0.411
+    },
+    {
+      "case": "branch-paths",
+      "rules": 3,
+      "runtime_ms": 0.174
+    }
+  ]
+}

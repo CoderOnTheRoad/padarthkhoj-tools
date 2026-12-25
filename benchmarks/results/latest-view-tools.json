@@ -1,0 +1,724 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Measure & scale tools: distances, angles, dihedrals, scale bar and ruler",
+  "scopeNote": "Measured values against ASE on periodic structures; the scale bar and ruler maths. The on-screen drawing itself is checked in the browser, not here.",
+  "references": [
+    "ASE 3.29.0 get_distance / get_angle / get_dihedral (mic=True)",
+    "NIST CCCBDB (library geometries)",
+    "IUPAC torsion-angle sign convention"
+  ],
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:29.495Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "summary": {
+    "cases": 4,
+    "structures": 24,
+    "values": 960,
+    "maximumDistanceError": 3.552713678800501e-15,
+    "maximumAngleError": 6.252776074688882e-13,
+    "rules": 112,
+    "passed": 112,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Al2O3_corundum: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Al2O3_corundum: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Al2O3_corundum: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 8.53e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Al2O3_corundum: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 8.53e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Au_fcc: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Au_fcc: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 4.44e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Au_fcc: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 6.25e-13°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Au_fcc: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "C_diamond: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 6.66e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "C_diamond: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "C_diamond: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "C_diamond: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "CaF2_fluorite: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "CaF2_fluorite: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "CaF2_fluorite: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 2.84e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "CaF2_fluorite: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "CeO2_fluorite: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "CeO2_fluorite: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "CeO2_fluorite: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 2.84e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "CeO2_fluorite: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 1.21e-13°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Cu2O_cuprite: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Cu2O_cuprite: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Cu2O_cuprite: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 1.94e-13°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Cu2O_cuprite: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Cu_fcc: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Cu_fcc: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 4.44e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Cu_fcc: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 2.84e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Cu_fcc: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 8.53e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Fe_bcc: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 1.33e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Fe_bcc: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Fe_bcc: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 4.83e-13°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Fe_bcc: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "GaAs_zb: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "GaAs_zb: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "GaAs_zb: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "GaAs_zb: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Ge_diamond: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 1.33e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Ge_diamond: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Ge_diamond: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 7.99e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Ge_diamond: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "MgO_rs: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "MgO_rs: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "MgO_rs: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 3.55e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "MgO_rs: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Mg_hcp: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Mg_hcp: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Mg_hcp: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 2.84e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Mg_hcp: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 2.84e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "MoS2_2H: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "MoS2_2H: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "MoS2_2H: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "MoS2_2H: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 4.62e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "NaCl_rs: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "NaCl_rs: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "NaCl_rs: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 3.55e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "NaCl_rs: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Ni_fcc: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Ni_fcc: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Ni_fcc: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 4.26e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Ni_fcc: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 4.26e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Pt_fcc: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Pt_fcc: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Pt_fcc: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Pt_fcc: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Ru_hcp: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 1.33e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Ru_hcp: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Ru_hcp: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 1.42e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Ru_hcp: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 7.11e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Si_diamond: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Si_diamond: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Si_diamond: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 1.42e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "Si_diamond: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "SrTiO3_perov: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "SrTiO3_perov: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "SrTiO3_perov: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 2.13e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "SrTiO3_perov: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 2.84e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "TiO2_anatase: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "TiO2_anatase: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "TiO2_anatase: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 2.84e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "TiO2_anatase: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "TiO2_rutile: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "TiO2_rutile: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "TiO2_rutile: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 9.37e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "TiO2_rutile: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "ZnO_wz: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "ZnO_wz: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "ZnO_wz: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 2.84e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "ZnO_wz: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 8.53e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "graphite: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 1.33e-15 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "graphite: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 4.44e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "graphite: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 2.84e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "graphite: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "hBN: 12 distances to the nearest periodic image",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "hBN: 12 distances without periodicity",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "hBN: 8 angles",
+      "status": "pass",
+      "detail": "max deviation 2.84e-14°"
+    },
+    {
+      "scope": "Measurements vs ASE",
+      "rule": "hBN: 8 dihedrals (value and sign)",
+      "status": "pass",
+      "detail": "max deviation 5.68e-14°"
+    },
+    {
+      "scope": "Known geometry",
+      "rule": "water: O–H 0.958 Å, H–O–H 104.5°",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Known geometry",
+      "rule": "methane: H–C–H 109.47°",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Known geometry",
+      "rule": "carbon dioxide: O–C–O 180°",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Known geometry",
+      "rule": "benzene ring: C–C–C 120°, C–C–C–C dihedral 0° (planar)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Known geometry",
+      "rule": "benzene: H–C–C–H across a bond 0° (cis), C–C–C–H 180° (trans)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Known geometry",
+      "rule": "mirror-image twists give dihedrals of opposite sign, ±60° (the sign itself is checked against ASE above)",
+      "status": "pass",
+      "detail": "60.00°, -60.00°"
+    },
+    {
+      "scope": "Known geometry",
+      "rule": "hexagonal cell: the nearest image is found where rounding the fractional difference misses it",
+      "status": "pass",
+      "detail": "1.5875 Å (rounding gives 2.0785 Å)"
+    },
+    {
+      "scope": "Scale bar",
+      "rule": "600 px view of a 45° lens at 10 Å shows 2·10·tan(22.5°) Å",
+      "status": "pass",
+      "detail": "72.4264"
+    },
+    {
+      "scope": "Scale bar",
+      "rule": "orthographic lens (3°) pulled back by tan(22.5°)/tan(1.5°) gives the same scale as the 45° view",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Scale bar",
+      "rule": "depth error for an atom 10 Å in front of the centre: under 2 % orthographic, 37 % in perspective",
+      "status": "pass",
+      "detail": "1.74 %"
+    },
+    {
+      "scope": "Scale bar",
+      "rule": "orthographic lens (3°) pulled back by tan(20°)/tan(1.5°) gives the same scale as the 40° view",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Scale bar",
+      "rule": "depth error for an atom 10 Å in front of the centre: under 2 % orthographic, 37 % in perspective",
+      "status": "pass",
+      "detail": "1.98 %"
+    },
+    {
+      "scope": "Scale bar",
+      "rule": "at every zoom the bar is a round length (1, 2 or 5 × 10ⁿ Å), at most 120 px and at least 40 px wide",
+      "status": "pass",
+      "detail": "49–118 px"
+    },
+    {
+      "scope": "Scale bar",
+      "rule": "labels: Å below 10 Å, with nm from 10 Å",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Ruler",
+      "rule": "ticks are 7–36 px apart at every zoom, numbered at 0.5, 1, 5, 10, 50, 100 … Å",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Ruler",
+      "rule": "0.1 Å ticks when zoomed in (73 px/Å), 1 Å ticks at 8 px/Å, 5 Å ticks at 1.5 px/Å",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "cases": [
+    {
+      "case": "measurements-vs-ase",
+      "rules": 96,
+      "runtime_ms": 9.542
+    },
+    {
+      "case": "known-geometry",
+      "rules": 7,
+      "runtime_ms": 0.351
+    },
+    {
+      "case": "scale-bar",
+      "rules": 7,
+      "runtime_ms": 0.377
+    },
+    {
+      "case": "ruler",
+      "rules": 2,
+      "runtime_ms": 0.177
+    }
+  ]
+}

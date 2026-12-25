@@ -1,0 +1,2344 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Surface & Molecule Builder: slabs, symmetry, molecules, clusters, heterostructures, editing",
+  "scopeNote": "Checks generated structures against ASE (slabs), spglib (space groups), pymatgen (coincidence cells), NIST CCCBDB values (molecule geometries) and literature clusters. Force-field geometries are starting points and are only checked for sanity.",
+  "references": [
+    "ase.build.surface (ASE 3.29.0)",
+    "spglib 2.8.0",
+    "pymatgen 2026.10.31 ZSLGenerator(max_area_ratio_tol=0.09, max_area=150, max_length_tol=0.03, max_angle_tol=0.01)",
+    "NIST CCCBDB (experimental geometries)",
+    "Zur & McGill, J. Appl. Phys. 55, 378 (1984)",
+    "Tasker, J. Phys. C 12, 4977 (1979)"
+  ],
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:29.414Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "summary": {
+    "cases": 8,
+    "slabs": 77,
+    "crystals": 40,
+    "molecules": 96,
+    "heteroPairs": 8,
+    "maximumGeometryError": 3.6415315207705135e-14,
+    "rules": 378,
+    "passed": 378,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.61500/3.61500, b 3.61500/3.61500, γ 90.0000/90.0000, d 3.61500/3.61500"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (1 0 0): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.00e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (1 0 0): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.11238/5.11238, b 3.61500/3.61500, γ 90.0000/90.0000, d 2.55619/2.55619"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (1 1 0): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.75e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (1 1 0): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.11238/5.11238, b 5.11238/5.11238, γ 60.0000/60.0000, d 2.08712/2.08712"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (1 1 1): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.60e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (1 1 1): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (2 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 8.08339/8.08339, b 5.11238/5.11238, γ 50.7685/50.7685, d 1.47582/1.47582"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (2 1 1): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.55e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (2 1 1): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (3 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 11.43163/11.43163, b 3.61500/3.61500, γ 90.0000/90.0000, d 1.14316/1.14316"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (3 1 0): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 3.89e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (3 1 0): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 5.33e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (3 2 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 11.43163/11.43163, b 8.08339/8.08339, γ 31.9481/31.9481, d 0.96615/0.96615"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (3 2 1): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.65e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (3 2 1): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.22e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (2 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 8.08339/8.08339, b 3.61500/3.61500, γ 90.0000/90.0000, d 1.61668/1.61668"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (2 1 0): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.62e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu_fcc (2 1 0): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.33e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Pt_fcc (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.54937/5.54937, b 5.54937/5.54937, γ 60.0000/60.0000, d 2.26552/2.26552"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Pt_fcc (1 1 1): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.21e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Pt_fcc (1 1 1): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Pt_fcc (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.92400/3.92400, b 3.92400/3.92400, γ 90.0000/90.0000, d 3.92400/3.92400"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Pt_fcc (1 0 0): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.45e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Pt_fcc (1 0 0): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 5.33e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Pt_fcc (5 3 3): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 22.88066/22.88066, b 5.54937/5.54937, γ 52.6747/52.6747, d 0.59840/0.59840"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Pt_fcc (5 3 3): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 4.42e-14 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Pt_fcc (5 3 3): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.64e-14 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Au_fcc (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.76716/5.76716, b 5.76716/5.76716, γ 60.0000/60.0000, d 2.35443/2.35443"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Au_fcc (1 1 1): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.47e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Au_fcc (1 1 1): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Au_fcc (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.76716/5.76716, b 4.07800/4.07800, γ 90.0000/90.0000, d 2.88358/2.88358"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Au_fcc (1 1 0): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 7.84e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Au_fcc (1 1 0): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ni_fcc (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 4.98369/4.98369, b 4.98369/4.98369, γ 60.0000/60.0000, d 2.03458/2.03458"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ni_fcc (1 1 1): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 8.82e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ni_fcc (1 1 1): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ni_fcc (3 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 11.14387/11.14387, b 4.98369/4.98369, γ 47.8696/47.8696, d 1.06253/1.06253"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ni_fcc (3 1 1): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 6.22e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ni_fcc (3 1 1): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 2.86650/2.86650, b 2.86650/2.86650, γ 90.0000/90.0000, d 2.86650/2.86650"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (1 0 0): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.25e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (1 0 0): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 4.05384/4.05384, b 2.86650/2.86650, γ 90.0000/90.0000, d 2.02692/2.02692"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (1 1 0): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 5.90e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (1 1 0): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 4.05384/4.05384, b 4.05384/4.05384, γ 60.0000/60.0000, d 1.65497/1.65497"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (1 1 1): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 7.96e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (1 1 1): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (2 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 6.40969/6.40969, b 4.05384/4.05384, γ 50.7685/50.7685, d 1.17024/1.17024"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (2 1 1): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 5.62e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (2 1 1): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 8.88e-16 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (3 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 9.06467/9.06467, b 2.86650/2.86650, γ 90.0000/90.0000, d 0.90647/0.90647"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (3 1 0): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 7.22e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Fe_bcc (3 1 0): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (0 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.20900/3.20900, b 3.20900/3.20900, γ 120.0000/120.0000, d 5.21100/5.21100"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (0 0 1): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 9.43e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (0 0 1): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.20900/3.20900, b 5.21100/5.21100, γ 90.0000/90.0000, d 2.77908/2.77908"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 0 0): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 9.92e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 0 0): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 6.11982/6.11982, b 3.20900/3.20900, γ 74.8005/74.8005, d 2.45215/2.45215"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 0 1): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.85e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 0 1): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 4.44e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 0 2): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 8.26712/8.26712, b 3.20900/3.20900, γ 67.1597/67.1597, d 1.90077/1.90077"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 0 2): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.31e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 0 2): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.55815/5.55815, b 5.21100/5.21100, γ 90.0000/90.0000, d 1.60450/1.60450"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 1 0): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.07e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 1 0): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.33e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 -1 2): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.20900/3.20900, b 8.26712/8.26712, γ 67.1597/67.1597, d 1.90077/1.90077"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 -1 2): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.23e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Mg_hcp (1 -1 2): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 6.22e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ru_hcp (0 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 2.70600/2.70600, b 2.70600/2.70600, γ 120.0000/120.0000, d 4.28200/4.28200"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ru_hcp (0 0 1): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 6.20e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ru_hcp (0 0 1): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ru_hcp (1 0 -1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.06537/5.06537, b 2.70600/2.70600, γ 74.5078/74.5078, d 2.05574/2.05574"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ru_hcp (1 0 -1): the 2 atoms of one oriented cell (ASE mirror image)",
+      "status": "pass",
+      "detail": "max deviation 1.47e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ru_hcp (1 0 -1): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.22e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ru_hcp (1 1 2): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 4.68693/4.68693, b 6.90111/6.90111, γ 132.7777/132.7777, d 1.14376/1.14376"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ru_hcp (1 1 2): the 2 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.36e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ru_hcp (1 1 2): stacking of three repeats (6 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å over 21 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.43100/5.43100, b 5.43100/5.43100, γ 90.0000/90.0000, d 5.43100/5.43100"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (1 0 0): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.71e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (1 0 0): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 8.88e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 7.68059/7.68059, b 5.43100/5.43100, γ 90.0000/90.0000, d 3.84030/3.84030"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (1 1 0): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 3.46e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (1 1 0): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 5.33e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 7.68059/7.68059, b 7.68059/7.68059, γ 60.0000/60.0000, d 3.13559/3.13559"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (1 1 1): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.63e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (1 1 1): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 5.33e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (3 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 17.17433/17.17433, b 7.68059/7.68059, γ 47.8696/47.8696, d 1.63751/1.63751"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (3 1 1): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 4.51e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (3 1 1): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 5.33e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (2 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 12.14409/12.14409, b 7.68059/7.68059, γ 50.7685/50.7685, d 2.21720/2.21720"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (2 1 1): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.46e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Si_diamond (2 1 1): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 4.44e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ge_diamond (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 8.00162/8.00162, b 8.00162/8.00162, γ 60.0000/60.0000, d 3.26665/3.26665"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ge_diamond (1 1 1): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.08e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Ge_diamond (1 1 1): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 7.11e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "C_diamond (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.04450/5.04450, b 5.04450/5.04450, γ 60.0000/60.0000, d 2.05941/2.05941"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "C_diamond (1 1 1): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 4.04e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "C_diamond (1 1 1): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 5.33e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "C_diamond (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.56700/3.56700, b 3.56700/3.56700, γ 90.0000/90.0000, d 3.56700/3.56700"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "C_diamond (1 0 0): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 3.92e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "C_diamond (1 0 0): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 5.33e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "GaAs_zb (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 7.99455/7.99455, b 5.65300/5.65300, γ 90.0000/90.0000, d 3.99727/3.99727"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "GaAs_zb (1 1 0): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.53e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "GaAs_zb (1 1 0): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "GaAs_zb (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.65300/5.65300, b 5.65300/5.65300, γ 90.0000/90.0000, d 5.65300/5.65300"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "GaAs_zb (1 0 0): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 6.28e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "GaAs_zb (1 0 0): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 5.33e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "GaAs_zb (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 7.99455/7.99455, b 7.99455/7.99455, γ 60.0000/60.0000, d 3.26376/3.26376"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "GaAs_zb (1 1 1): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 5.21e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "GaAs_zb (1 1 1): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 4.44e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "GaAs_zb (-1 -1 -1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 7.99455/7.99455, b 7.99455/7.99455, γ 60.0000/60.0000, d 3.26376/3.26376"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "GaAs_zb (-1 -1 -1): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 4.02e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "GaAs_zb (-1 -1 -1): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 4.44e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "NaCl_rs (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.64000/5.64000, b 5.64000/5.64000, γ 90.0000/90.0000, d 5.64000/5.64000"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "NaCl_rs (1 0 0): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 3.45e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "NaCl_rs (1 0 0): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "NaCl_rs (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 7.97616/7.97616, b 5.64000/5.64000, γ 90.0000/90.0000, d 3.98808/3.98808"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "NaCl_rs (1 1 0): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.26e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "NaCl_rs (1 1 0): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "NaCl_rs (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 7.97616/7.97616, b 7.97616/7.97616, γ 60.0000/60.0000, d 3.25626/3.25626"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "NaCl_rs (1 1 1): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.98e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "NaCl_rs (1 1 1): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "MgO_rs (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 4.21200/4.21200, b 4.21200/4.21200, γ 90.0000/90.0000, d 4.21200/4.21200"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "MgO_rs (1 0 0): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 6.61e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "MgO_rs (1 0 0): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 7.11e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "MgO_rs (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.95667/5.95667, b 5.95667/5.95667, γ 60.0000/60.0000, d 2.43180/2.43180"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "MgO_rs (1 1 1): the 8 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 3.50e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "MgO_rs (1 1 1): stacking of three repeats (24 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å over 300 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "ZnO_wz (0 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.25000/3.25000, b 3.25000/3.25000, γ 120.0000/120.0000, d 5.20700/5.20700"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "ZnO_wz (0 0 1): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.22e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "ZnO_wz (0 0 1): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "ZnO_wz (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.25000/3.25000, b 5.20700/5.20700, γ 90.0000/90.0000, d 2.81458/2.81458"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "ZnO_wz (1 0 0): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.32e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "ZnO_wz (1 0 0): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 4.44e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "ZnO_wz (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.62917/5.62917, b 5.20700/5.20700, γ 90.0000/90.0000, d 1.62500/1.62500"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "ZnO_wz (1 1 0): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.17e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "ZnO_wz (1 1 0): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.78e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "ZnO_wz (1 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 6.13802/6.13802, b 3.25000/3.25000, γ 74.6483/74.6483, d 2.47601/2.47601"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "ZnO_wz (1 0 1): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 9.55e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "ZnO_wz (1 0 1): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.22e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CeO2_fluorite (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 7.65231/7.65231, b 7.65231/7.65231, γ 60.0000/60.0000, d 3.12404/3.12404"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CeO2_fluorite (1 1 1): the 12 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 3.85e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CeO2_fluorite (1 1 1): stacking of three repeats (36 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 7.11e-15 Å over 666 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CeO2_fluorite (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 7.65231/7.65231, b 5.41100/5.41100, γ 90.0000/90.0000, d 3.82615/3.82615"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CeO2_fluorite (1 1 0): the 12 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.55e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CeO2_fluorite (1 1 0): stacking of three repeats (36 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 5.33e-15 Å over 666 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CeO2_fluorite (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.41100/5.41100, b 5.41100/5.41100, γ 90.0000/90.0000, d 5.41100/5.41100"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CeO2_fluorite (1 0 0): the 12 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.62e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CeO2_fluorite (1 0 0): stacking of three repeats (36 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 7.11e-15 Å over 666 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "SrTiO3_perov (0 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.90500/3.90500, b 3.90500/3.90500, γ 90.0000/90.0000, d 3.90500/3.90500"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "SrTiO3_perov (0 0 1): the 5 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 3.40e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "SrTiO3_perov (0 0 1): stacking of three repeats (15 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å over 120 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "SrTiO3_perov (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.52250/5.52250, b 3.90500/3.90500, γ 90.0000/90.0000, d 2.76125/2.76125"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "SrTiO3_perov (1 1 0): the 5 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.44e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "SrTiO3_perov (1 1 0): stacking of three repeats (15 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å over 120 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "SrTiO3_perov (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.52250/5.52250, b 5.52250/5.52250, γ 60.0000/60.0000, d 2.25455/2.25455"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "SrTiO3_perov (1 1 1): the 5 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.48e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "SrTiO3_perov (1 1 1): stacking of three repeats (15 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å over 120 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 6.49690/6.49690, b 2.95900/2.95900, γ 90.0000/90.0000, d 3.24845/3.24845"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (1 1 0): the 6 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.54e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (1 1 0): stacking of three repeats (18 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 171 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 4.59400/4.59400, b 2.95900/2.95900, γ 90.0000/90.0000, d 4.59400/4.59400"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (1 0 0): the 6 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 7.26e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (1 0 0): stacking of three repeats (18 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 8.88e-15 Å over 171 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (0 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 4.59400/4.59400, b 4.59400/4.59400, γ 90.0000/90.0000, d 2.95900/2.95900"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (0 0 1): the 6 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 7.21e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (0 0 1): stacking of three repeats (18 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å over 171 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (1 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 5.46448/5.46448, b 4.59400/4.59400, γ 90.0000/90.0000, d 2.48764/2.48764"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (1 0 1): the 6 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.33e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (1 0 1): stacking of three repeats (18 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å over 171 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (0 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 4.59400/4.59400, b 5.46448/5.46448, γ 90.0000/90.0000, d 2.48764/2.48764"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (0 1 1): the 6 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.62e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_rutile (0 1 1): stacking of three repeats (18 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 4.44e-15 Å over 171 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_anatase (1 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 10.23926/10.23926, b 3.78500/3.78500, γ 90.0000/90.0000, d 3.51690/3.51690"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_anatase (1 0 1): the 12 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 3.04e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_anatase (1 0 1): stacking of three repeats (36 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 7.11e-15 Å over 666 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_anatase (0 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.78500/3.78500, b 3.78500/3.78500, γ 90.0000/90.0000, d 9.51400/9.51400"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_anatase (0 0 1): the 12 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 4.09e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_anatase (0 0 1): stacking of three repeats (36 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.07e-14 Å over 666 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_anatase (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.78500/3.78500, b 9.51400/9.51400, γ 90.0000/90.0000, d 3.78500/3.78500"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_anatase (1 0 0): the 12 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 3.44e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "TiO2_anatase (1 0 0): stacking of three repeats (36 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 5.33e-15 Å over 666 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Al2O3_corundum (0 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 4.75900/4.75900, b 4.75900/4.75900, γ 120.0000/120.0000, d 12.99100/12.99100"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Al2O3_corundum (0 0 1): the 30 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 3.30e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Al2O3_corundum (0 0 1): stacking of three repeats (90 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.07e-14 Å over 4095 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Al2O3_corundum (0 1 2): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 4.75900/4.75900, b 16.10461/16.10461, γ 107.1879/107.1879, d 3.48001/3.48001"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Al2O3_corundum (0 1 2): the 30 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 6.88e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Al2O3_corundum (0 1 2): stacking of three repeats (90 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 7.99e-15 Å over 4095 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Al2O3_corundum (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 8.24283/8.24283, b 12.99100/12.99100, γ 90.0000/90.0000, d 2.37950/2.37950"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Al2O3_corundum (1 1 0): the 30 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 5.91e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Al2O3_corundum (1 1 0): stacking of three repeats (90 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 5.33e-15 Å over 4095 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Al2O3_corundum (1 0 4): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 23.04637/23.04637, b 4.75900/4.75900, γ 114.3930/114.3930, d 2.55091/2.55091"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Al2O3_corundum (1 0 4): the 30 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 9.19e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Al2O3_corundum (1 0 4): stacking of three repeats (90 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 1.95e-14 Å over 4095 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "graphite (0 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 2.46400/2.46400, b 2.46400/2.46400, γ 120.0000/120.0000, d 6.71100/6.71100"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "graphite (0 0 1): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 7.11e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "graphite (0 0 1): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 5.33e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "graphite (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 2.46400/2.46400, b 6.71100/6.71100, γ 90.0000/90.0000, d 2.13389/2.13389"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "graphite (1 0 0): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 8.51e-16 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "graphite (1 0 0): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.66e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "MoS2_2H (0 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.16000/3.16000, b 3.16000/3.16000, γ 120.0000/120.0000, d 12.29400/12.29400"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "MoS2_2H (0 0 1): the 6 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.87e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "MoS2_2H (0 0 1): stacking of three repeats (18 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 2.49e-14 Å over 171 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "MoS2_2H (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 3.16000/3.16000, b 12.29400/12.29400, γ 90.0000/90.0000, d 2.73664/2.73664"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "MoS2_2H (1 0 0): the 6 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 4.15e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "MoS2_2H (1 0 0): stacking of three repeats (18 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 171 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "hBN (0 0 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 2.50400/2.50400, b 2.50400/2.50400, γ 120.0000/120.0000, d 6.66100/6.66100"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "hBN (0 0 1): the 4 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.37e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "hBN (0 0 1): stacking of three repeats (12 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 7.11e-15 Å over 78 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu2O_cuprite (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 6.03869/6.03869, b 6.03869/6.03869, γ 60.0000/60.0000, d 2.46529/2.46529"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu2O_cuprite (1 1 1): the 6 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.50e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu2O_cuprite (1 1 1): stacking of three repeats (18 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 171 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu2O_cuprite (1 0 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 4.27000/4.27000, b 4.27000/4.27000, γ 90.0000/90.0000, d 4.27000/4.27000"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu2O_cuprite (1 0 0): the 6 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.42e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu2O_cuprite (1 0 0): stacking of three repeats (18 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 7.11e-15 Å over 171 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu2O_cuprite (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 6.03869/6.03869, b 4.27000/4.27000, γ 90.0000/90.0000, d 3.01935/3.01935"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu2O_cuprite (1 1 0): the 6 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.50e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "Cu2O_cuprite (1 1 0): stacking of three repeats (18 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 171 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CaF2_fluorite (1 1 1): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 7.72585/7.72585, b 7.72585/7.72585, γ 60.0000/60.0000, d 3.15406/3.15406"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CaF2_fluorite (1 1 1): the 12 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 1.82e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CaF2_fluorite (1 1 1): stacking of three repeats (36 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 666 pairs"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CaF2_fluorite (1 1 0): surface cell a, b, γ and spacing d",
+      "status": "pass",
+      "detail": "a 7.72585/7.72585, b 5.46300/5.46300, γ 90.0000/90.0000, d 3.86292/3.86292"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CaF2_fluorite (1 1 0): the 12 atoms of one oriented cell",
+      "status": "pass",
+      "detail": "max deviation 2.21e-15 Å"
+    },
+    {
+      "scope": "Slabs vs ASE",
+      "rule": "CaF2_fluorite (1 1 0): stacking of three repeats (36 atoms), all interatomic distances",
+      "status": "pass",
+      "detail": "max deviation 3.55e-15 Å over 666 pairs"
+    },
+    {
+      "scope": "Terminations",
+      "rule": "SrTiO3(001): two terminations, SrO and TiO2, both non-polar (Tasker I)",
+      "status": "pass",
+      "detail": "O2Ti top / OSr bottom, OSr top / O2Ti bottom"
+    },
+    {
+      "scope": "Terminations",
+      "rule": "NaCl(111): Na- or Cl-terminated, polar (Tasker III)",
+      "status": "pass",
+      "detail": "Cl4 top / Na4 bottom III; Na4 top / Cl4 bottom III"
+    },
+    {
+      "scope": "Terminations",
+      "rule": "CaF2(111): the fewest-broken-bonds cut is F-terminated and non-polar (Tasker II)",
+      "status": "pass",
+      "detail": "F4-terminated, Tasker II"
+    },
+    {
+      "scope": "Terminations",
+      "rule": "CaF2(111) F–Ca–F unit has no dipole (Tasker II)",
+      "status": "pass",
+      "detail": "II"
+    },
+    {
+      "scope": "Terminations",
+      "rule": "MgO(001): one termination, neutral MgO planes (Tasker I)",
+      "status": "pass",
+      "detail": "Mg2O2-terminated"
+    },
+    {
+      "scope": "Terminations",
+      "rule": "Cu(111): a single termination, d = a/√3",
+      "status": "pass",
+      "detail": "1, d 2.08712"
+    },
+    {
+      "scope": "Terminations",
+      "rule": "symmetric slab option leaves the same plane on top and bottom (SrTiO3(001), 6 → 5 planes)",
+      "status": "pass",
+      "detail": "5 planes. Removed 1 top plane(s) so both surfaces are OSr."
+    },
+    {
+      "scope": "Terminations",
+      "rule": "fixing the bottom 2 of 4 Pt(111) planes fixes half of the atoms",
+      "status": "pass",
+      "detail": "8/16"
+    },
+    {
+      "scope": "Terminations",
+      "rule": "requested 12 Å vacuum is the perpendicular gap",
+      "status": "pass",
+      "detail": "12.000000"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "band-paths/centred/Bi_R3m_hex.cif: space group 166 (R-3m)",
+      "status": "pass",
+      "detail": "moyo 166 R -3 m, 36 ops; spglib 166, 36 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "band-paths/centred/C2m_example.cif: space group 12 (C2/m)",
+      "status": "pass",
+      "detail": "moyo 12 C 2/m, 8 ops; spglib 12, 8 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "band-paths/centred/Fe_bcc.cif: space group 229 (Im-3m)",
+      "status": "pass",
+      "detail": "moyo 229 I m -3 m, 96 ops; spglib 229, 96 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "band-paths/centred/Immm_example.cif: space group 71 (Immm)",
+      "status": "pass",
+      "detail": "moyo 71 I m m m, 16 ops; spglib 71, 16 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "band-paths/centred/In_bct.cif: space group 139 (I4/mmm)",
+      "status": "pass",
+      "detail": "moyo 139 I 4/m m m, 32 ops; spglib 139, 32 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "band-paths/centred/NaCl.cif: space group 225 (Fm-3m)",
+      "status": "pass",
+      "detail": "moyo 225 F m -3 m, 192 ops; spglib 225, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "band-paths/centred/Si_diamond.cif: space group 227 (Fd-3m)",
+      "status": "pass",
+      "detail": "moyo 227 F d -3 m, 192 ops; spglib 227, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "band-paths/centred/TiO2_anatase.cif: space group 141 (I4_1/amd)",
+      "status": "pass",
+      "detail": "moyo 141 I 4_1/a m d, 32 ops; spglib 141, 32 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "band-paths/centred/TiSi2_Fddd.cif: space group 70 (Fddd)",
+      "status": "pass",
+      "detail": "moyo 70 F d d d, 32 ops; spglib 70, 32 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "band-paths/centred/alpha_U.cif: space group 63 (Cmcm)",
+      "status": "pass",
+      "detail": "moyo 63 C m c m, 16 ops; spglib 63, 16 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/Al2O3_corundum.cif: space group 167 (R-3c)",
+      "status": "pass",
+      "detail": "moyo 167 R -3 c, 36 ops; spglib 167, 36 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/Au_fcc.cif: space group 225 (Fm-3m)",
+      "status": "pass",
+      "detail": "moyo 225 F m -3 m, 192 ops; spglib 225, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/C_diamond.cif: space group 227 (Fd-3m)",
+      "status": "pass",
+      "detail": "moyo 227 F d -3 m, 192 ops; spglib 227, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/CaF2_fluorite.cif: space group 225 (Fm-3m)",
+      "status": "pass",
+      "detail": "moyo 225 F m -3 m, 192 ops; spglib 225, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/CeO2_fluorite.cif: space group 225 (Fm-3m)",
+      "status": "pass",
+      "detail": "moyo 225 F m -3 m, 192 ops; spglib 225, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/Cu2O_cuprite.cif: space group 224 (Pn-3m)",
+      "status": "pass",
+      "detail": "moyo 224 P n -3 m, 48 ops; spglib 224, 48 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/Cu_fcc.cif: space group 225 (Fm-3m)",
+      "status": "pass",
+      "detail": "moyo 225 F m -3 m, 192 ops; spglib 225, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/Fe_bcc.cif: space group 229 (Im-3m)",
+      "status": "pass",
+      "detail": "moyo 229 I m -3 m, 96 ops; spglib 229, 96 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/GaAs_zb.cif: space group 216 (F-43m)",
+      "status": "pass",
+      "detail": "moyo 216 F -4 3 m, 96 ops; spglib 216, 96 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/Ge_diamond.cif: space group 227 (Fd-3m)",
+      "status": "pass",
+      "detail": "moyo 227 F d -3 m, 192 ops; spglib 227, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/MgO_rs.cif: space group 225 (Fm-3m)",
+      "status": "pass",
+      "detail": "moyo 225 F m -3 m, 192 ops; spglib 225, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/Mg_hcp.cif: space group 194 (P6_3/mmc)",
+      "status": "pass",
+      "detail": "moyo 194 P 6_3/m m c, 24 ops; spglib 194, 24 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/MoS2_2H.cif: space group 194 (P6_3/mmc)",
+      "status": "pass",
+      "detail": "moyo 194 P 6_3/m m c, 24 ops; spglib 194, 24 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/NaCl_rs.cif: space group 225 (Fm-3m)",
+      "status": "pass",
+      "detail": "moyo 225 F m -3 m, 192 ops; spglib 225, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/Ni_fcc.cif: space group 225 (Fm-3m)",
+      "status": "pass",
+      "detail": "moyo 225 F m -3 m, 192 ops; spglib 225, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/Pt_fcc.cif: space group 225 (Fm-3m)",
+      "status": "pass",
+      "detail": "moyo 225 F m -3 m, 192 ops; spglib 225, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/Ru_hcp.cif: space group 194 (P6_3/mmc)",
+      "status": "pass",
+      "detail": "moyo 194 P 6_3/m m c, 24 ops; spglib 194, 24 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/Si_diamond.cif: space group 227 (Fd-3m)",
+      "status": "pass",
+      "detail": "moyo 227 F d -3 m, 192 ops; spglib 227, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/SrTiO3_perov.cif: space group 221 (Pm-3m)",
+      "status": "pass",
+      "detail": "moyo 221 P m -3 m, 48 ops; spglib 221, 48 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/TiO2_anatase.cif: space group 141 (I4_1/amd)",
+      "status": "pass",
+      "detail": "moyo 141 I 4_1/a m d, 32 ops; spglib 141, 32 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/TiO2_rutile.cif: space group 136 (P4_2/mnm)",
+      "status": "pass",
+      "detail": "moyo 136 P 4_2/m n m, 16 ops; spglib 136, 16 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/ZnO_wz.cif: space group 186 (P6_3mc)",
+      "status": "pass",
+      "detail": "moyo 186 P 6_3 m c, 12 ops; spglib 186, 12 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/graphite.cif: space group 194 (P6_3/mmc)",
+      "status": "pass",
+      "detail": "moyo 194 P 6_3/m m c, 24 ops; spglib 194, 24 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "builder/bulk/hBN.cif: space group 194 (P6_3/mmc)",
+      "status": "pass",
+      "detail": "moyo 194 P 6_3/m m c, 24 ops; spglib 194, 24 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "xrd/CeO2.cif: space group 225 (Fm-3m)",
+      "status": "pass",
+      "detail": "moyo 225 F m -3 m, 192 ops; spglib 225, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "xrd/CuAu_disordered.cif: space group 225 (Fm-3m)",
+      "status": "pass",
+      "detail": "moyo 225 F m -3 m, 192 ops; spglib 225, 192 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "xrd/ZnO.cif: space group 186 (P6_3mc)",
+      "status": "pass",
+      "detail": "moyo 186 P 6_3 m c, 12 ops; spglib 186, 12 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "xrd/ZrO2_mono.cif: space group 14 (P2_1/c)",
+      "status": "pass",
+      "detail": "moyo 14 P 2_1/c, 4 ops; spglib 14, 4 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "xrd/corundum.cif: space group 167 (R-3c)",
+      "status": "pass",
+      "detail": "moyo 167 R -3 c, 36 ops; spglib 167, 36 ops"
+    },
+    {
+      "scope": "Space groups vs spglib",
+      "rule": "xrd/rutile.cif: space group 136 (P4_2/mnm)",
+      "status": "pass",
+      "detail": "moyo 136 P 4_2/m n m, 16 ops; spglib 136, 16 ops"
+    },
+    {
+      "scope": "Impose symmetry",
+      "rule": "Si_diamond: noise (±2 mÅ) lowers the symmetry at 1e-5 Å; found at 0.02 Å; after imposing it holds at 1e-5 Å",
+      "status": "pass",
+      "detail": "227 → noisy 1 → loose 227 → imposed 227, shift 0.0026 Å"
+    },
+    {
+      "scope": "Impose symmetry",
+      "rule": "TiO2_rutile: noise (±2 mÅ) lowers the symmetry at 1e-5 Å; found at 0.02 Å; after imposing it holds at 1e-5 Å",
+      "status": "pass",
+      "detail": "136 → noisy 1 → loose 136 → imposed 136, shift 0.0025 Å"
+    },
+    {
+      "scope": "Impose symmetry",
+      "rule": "TiO2_anatase: noise (±2 mÅ) lowers the symmetry at 1e-5 Å; found at 0.02 Å; after imposing it holds at 1e-5 Å",
+      "status": "pass",
+      "detail": "141 → noisy 1 → loose 141 → imposed 141, shift 0.0024 Å"
+    },
+    {
+      "scope": "Impose symmetry",
+      "rule": "ZnO_wz: noise (±2 mÅ) lowers the symmetry at 1e-5 Å; found at 0.02 Å; after imposing it holds at 1e-5 Å",
+      "status": "pass",
+      "detail": "186 → noisy 1 → loose 186 → imposed 186, shift 0.0029 Å"
+    },
+    {
+      "scope": "Impose symmetry",
+      "rule": "Al2O3_corundum: noise (±2 mÅ) lowers the symmetry at 1e-5 Å; found at 0.02 Å; after imposing it holds at 1e-5 Å",
+      "status": "pass",
+      "detail": "167 → noisy 1 → loose 167 → imposed 167, shift 0.0032 Å"
+    },
+    {
+      "scope": "Impose symmetry",
+      "rule": "SrTiO3_perov: noise (±2 mÅ) lowers the symmetry at 1e-5 Å; found at 0.02 Å; after imposing it holds at 1e-5 Å",
+      "status": "pass",
+      "detail": "221 → noisy 1 → loose 221 → imposed 221, shift 0.0018 Å"
+    },
+    {
+      "scope": "Impose symmetry",
+      "rule": "MoS2_2H: noise (±2 mÅ) lowers the symmetry at 1e-5 Å; found at 0.02 Å; after imposing it holds at 1e-5 Å",
+      "status": "pass",
+      "detail": "194 → noisy 1 → loose 194 → imposed 194, shift 0.0029 Å"
+    },
+    {
+      "scope": "Impose symmetry",
+      "rule": "CeO2_fluorite: noise (±2 mÅ) lowers the symmetry at 1e-5 Å; found at 0.02 Å; after imposing it holds at 1e-5 Å",
+      "status": "pass",
+      "detail": "225 → noisy 1 → loose 225 → imposed 225, shift 0.0030 Å"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Hydrogen: D∞h",
+      "status": "pass",
+      "detail": "found D∞h (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Nitrogen: D∞h",
+      "status": "pass",
+      "detail": "found D∞h (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Carbon monoxide: C∞v",
+      "status": "pass",
+      "detail": "found C∞v (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Hydrogen chloride: C∞v",
+      "status": "pass",
+      "detail": "found C∞v (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Water: C2v",
+      "status": "pass",
+      "detail": "found C2v (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Hydrogen sulfide: C2v",
+      "status": "pass",
+      "detail": "found C2v (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Sulfur dioxide: C2v",
+      "status": "pass",
+      "detail": "found C2v (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Ammonia: C3v",
+      "status": "pass",
+      "detail": "found C3v (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Phosphine: C3v",
+      "status": "pass",
+      "detail": "found C3v (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Methane: Td",
+      "status": "pass",
+      "detail": "found Td (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Silane: Td",
+      "status": "pass",
+      "detail": "found Td (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Carbon dioxide: D∞h",
+      "status": "pass",
+      "detail": "found D∞h (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Nitrous oxide: C∞v",
+      "status": "pass",
+      "detail": "found C∞v (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Hydrogen cyanide: C∞v",
+      "status": "pass",
+      "detail": "found C∞v (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Acetylene: D∞h",
+      "status": "pass",
+      "detail": "found D∞h (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Ethylene: D2h",
+      "status": "pass",
+      "detail": "found D2h (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Benzene: D6h",
+      "status": "pass",
+      "detail": "found D6h (experimental)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Formaldehyde: C2v",
+      "status": "pass",
+      "detail": "found C2v (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Acetone: C2v",
+      "status": "pass",
+      "detail": "found C2v (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Ethane: D3d",
+      "status": "pass",
+      "detail": "found D3d (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Cyclohexane: D3d",
+      "status": "pass",
+      "detail": "found D3d (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Adamantane: Td",
+      "status": "pass",
+      "detail": "found Td (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Cubane: Oh",
+      "status": "pass",
+      "detail": "found Oh (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Naphthalene: D2h",
+      "status": "pass",
+      "detail": "found D2h (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Anthracene: D2h",
+      "status": "pass",
+      "detail": "found D2h (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Coronene: D6h",
+      "status": "pass",
+      "detail": "found D6h (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Pyridine: C2v",
+      "status": "pass",
+      "detail": "found C2v (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Pyrazine: D2h",
+      "status": "pass",
+      "detail": "found D2h (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Furan: C2v",
+      "status": "pass",
+      "detail": "found C2v (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Thiophene: C2v",
+      "status": "pass",
+      "detail": "found C2v (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Carbon tetrachloride: Td",
+      "status": "pass",
+      "detail": "found Td (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Chloroform: C3v",
+      "status": "pass",
+      "detail": "found C3v (force field)"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "Dichloromethane: C2v",
+      "status": "pass",
+      "detail": "found C2v (force field)"
+    },
+    {
+      "scope": "Experimental geometries (CCCBDB)",
+      "rule": "Water: O–H 0.958 Å, H–O–H 104.5°",
+      "status": "pass",
+      "detail": "NIST CCCBDB experimental geometry: r = 0.958 Å, angle 104.5°"
+    },
+    {
+      "scope": "Experimental geometries (CCCBDB)",
+      "rule": "Ammonia: N–H 1.012 Å, H–N–H 106.7°",
+      "status": "pass",
+      "detail": "NIST CCCBDB experimental geometry: r = 1.012 Å, angle 106.7°"
+    },
+    {
+      "scope": "Experimental geometries (CCCBDB)",
+      "rule": "Methane: C–H 1.087 Å, 109.47°",
+      "status": "pass",
+      "detail": "NIST CCCBDB experimental geometry: r = 1.087 Å, tetrahedral"
+    },
+    {
+      "scope": "Experimental geometries (CCCBDB)",
+      "rule": "Carbon dioxide: C=O 1.160 Å, linear",
+      "status": "pass",
+      "detail": "NIST CCCBDB experimental geometry: O–C 1.16 Å, C–O 1.16 Å"
+    },
+    {
+      "scope": "Experimental geometries (CCCBDB)",
+      "rule": "Benzene: C–C 1.397, C–H 1.084 Å",
+      "status": "pass",
+      "detail": "NIST CCCBDB experimental geometry: C–C 1.397 Å, C–H 1.084 Å, D6h"
+    },
+    {
+      "scope": "Experimental geometries (CCCBDB)",
+      "rule": "Ethylene: C=C 1.339, C–H 1.087 Å, H–C–C 121.3°",
+      "status": "pass",
+      "detail": "NIST CCCBDB experimental geometry: C=C 1.339 Å, C–H 1.087 Å, H–C–C 121.3°"
+    },
+    {
+      "scope": "Force-field geometries",
+      "rule": "all 71 MMFF94s molecules have bond lengths within −15 % (single) / −30 % (multiple) and +15 % of the covalent-radius sums",
+      "status": "pass",
+      "detail": "all fine"
+    },
+    {
+      "scope": "Point groups",
+      "rule": "a distorted water molecule is restored to exact C2v",
+      "status": "pass",
+      "detail": "C2v, shift 0.0385 Å"
+    },
+    {
+      "scope": "Clusters",
+      "rule": "atom-centred Si sphere R = 4.6 Å gives Si36H36Si29",
+      "status": "pass",
+      "detail": "H36Si29, Si–H 1.480 Å, closest H–H 1.42 Å"
+    },
+    {
+      "scope": "Clusters",
+      "rule": "atom-centred Si sphere R = 5.6 Å gives Si36H36Si35",
+      "status": "pass",
+      "detail": "H36Si35, Si–H 1.480 Å, closest H–H 2.42 Å"
+    },
+    {
+      "scope": "Clusters",
+      "rule": "atom-centred Si sphere R = 7.2 Å gives Si76H76Si87",
+      "status": "pass",
+      "detail": "H76Si87, Si–H 1.480 Å, closest H–H 2.42 Å"
+    },
+    {
+      "scope": "Clusters",
+      "rule": "graphene flake around a hexagon centre (R = 3.9 Å) passivated → coronene C24H12, C–H 1.09 Å in-plane",
+      "status": "pass",
+      "detail": "C24H12"
+    },
+    {
+      "scope": "Passivation",
+      "rule": "Si(100) bottom: dihydride, 2 H per surface atom (Si–H 1.48 Å along the bulk bonds)",
+      "status": "pass",
+      "detail": "{\"SiH2\":2}"
+    },
+    {
+      "scope": "Passivation",
+      "rule": "Si(111) bottom (fewest broken bonds): monohydride, 1 H per surface atom",
+      "status": "pass",
+      "detail": "{\"SiH\":4}"
+    },
+    {
+      "scope": "Passivation",
+      "rule": "Si(111) H points straight down the missing bulk bond (along the surface normal)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Passivation",
+      "rule": "GaAs(001) pseudo-hydrogens: 1.25 e on Ga, 0.75 e on As (2 − Zv/4)",
+      "status": "pass",
+      "detail": "{\"H1p25\":1.25,\"H0p75\":0.75}"
+    },
+    {
+      "scope": "Passivation",
+      "rule": "rutile TiO2(110) top with H/OH: OH on under-coordinated Ti, H on under-coordinated O",
+      "status": "pass",
+      "detail": "5 OH, 1 H"
+    },
+    {
+      "scope": "Heterostructures vs pymatgen",
+      "rule": "graphene/hBN: smallest coincidence cell = 1 substrate cell(s), as pymatgen",
+      "status": "pass",
+      "detail": "ours 1 (max strain 1.60 %), pymatgen 1"
+    },
+    {
+      "scope": "Heterostructures vs pymatgen",
+      "rule": "Ni(111)/graphene: smallest coincidence cell = 1 substrate cell(s), as pymatgen",
+      "status": "pass",
+      "detail": "ours 1 (max strain 1.13 %), pymatgen 1"
+    },
+    {
+      "scope": "Heterostructures vs pymatgen",
+      "rule": "Cu(111)/graphene: smallest coincidence cell = 12 substrate cell(s), as pymatgen",
+      "status": "pass",
+      "detail": "ours 12 (max strain 0.33 %), pymatgen 12"
+    },
+    {
+      "scope": "Heterostructures vs pymatgen",
+      "rule": "MoS2/graphene: smallest coincidence cell = 7 substrate cell(s), as pymatgen",
+      "status": "pass",
+      "detail": "ours 7 (max strain 2.05 %), pymatgen 7"
+    },
+    {
+      "scope": "Heterostructures vs pymatgen",
+      "rule": "Pt(111)/MoS2: smallest coincidence cell = 4 substrate cell(s), as pymatgen",
+      "status": "pass",
+      "detail": "ours 4 (max strain 1.39 %), pymatgen 4"
+    },
+    {
+      "scope": "Heterostructures vs pymatgen",
+      "rule": "Au(111)/MoS2: smallest coincidence cell = 16 substrate cell(s), as pymatgen",
+      "status": "pass",
+      "detail": "ours 16 (max strain 1.24 %), pymatgen 16"
+    },
+    {
+      "scope": "Heterostructures vs pymatgen",
+      "rule": "SrTiO3(001)/Si(001): smallest coincidence cell = 1 substrate cell(s), as pymatgen",
+      "status": "pass",
+      "detail": "ours 1 (max strain 1.68 %), pymatgen 1"
+    },
+    {
+      "scope": "Heterostructures vs pymatgen",
+      "rule": "TiO2(110)/SrTiO3(001): no coincidence cell below 150 Å² with these tolerances (as pymatgen)",
+      "status": "pass",
+      "detail": "0 matches"
+    },
+    {
+      "scope": "Heterostructures",
+      "rule": "graphene on h-BN: 1×1 cell, 1.62 % tensile mismatch, no twist",
+      "status": "pass",
+      "detail": "1.623 %"
+    },
+    {
+      "scope": "Heterostructures",
+      "rule": "twisted bilayer graphene: commensurate angles 21.79° (7 atoms/layer) and 13.17° (19) found strain-free",
+      "status": "pass",
+      "detail": "21.79, 27.8, 13.17"
+    },
+    {
+      "scope": "Editing",
+      "rule": "supercell [[2,1,0],[−1,1,0],[0,0,2]]: 6× the atoms and the volume, no atom closer than in the bulk",
+      "status": "pass",
+      "detail": "48 atoms, volume ×6.000000"
+    },
+    {
+      "scope": "Editing",
+      "rule": "set vacuum to 20 Å: gap 20 Å, slab thickness unchanged",
+      "status": "pass",
+      "detail": "20.000000 Å"
+    },
+    {
+      "scope": "Editing",
+      "rule": "copy the top Pt layer and paste it one layer higher: 4 more atoms, no clash, cell edge handled",
+      "status": "pass",
+      "detail": "4 pasted, 0 clashes"
+    },
+    {
+      "scope": "Editing",
+      "rule": "pasting onto the copied atoms merges them (no duplicates)",
+      "status": "pass",
+      "detail": "4 merged"
+    },
+    {
+      "scope": "Editing",
+      "rule": "delete removes exactly the selected atoms",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Editing",
+      "rule": "breaking an O–H bond of water by 1.5 Å moves only that H, and the bond is gone",
+      "status": "pass",
+      "detail": "O–H 2.4580 Å"
+    },
+    {
+      "scope": "Adsorption sites",
+      "rule": "Pt(111) (4 atoms/layer): 4 top, 12 bridge, 4 fcc and 4 hcp hollows",
+      "status": "pass",
+      "detail": "4/12/4/4"
+    },
+    {
+      "scope": "Adsorption sites",
+      "rule": "Cu(100) (2 atoms/layer): 2 top, 4 bridge, 2 four-fold hollows",
+      "status": "pass",
+      "detail": "top,top,bridge,bridge,bridge,bridge,hollow-4,hollow-4"
+    },
+    {
+      "scope": "Adsorption sites",
+      "rule": "Ru(0001): one fcc and one hcp hollow per surface atom",
+      "status": "pass",
+      "detail": "top,bridge,bridge,bridge,hollow-fcc,hollow-hcp"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "CuAu_fcc.cif 1×1×1: 6 arrangements, 1 different crystals",
+      "status": "pass",
+      "detail": "6 → 1; group sizes 6"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "CuAu_fcc.cif 2×1×1: 70 arrangements, 7 different crystals",
+      "status": "pass",
+      "detail": "70 → 7; group sizes 4, 4, 6, 8, 8, 8, 32"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "CuAu_fcc.cif 3×1×1: 924 arrangements, 33 different crystals",
+      "status": "pass",
+      "detail": "924 → 33; group sizes 6, 6, 12, 12, 12, 12, 12, 12…"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "CuAu_fcc.cif 1×2×1: 70 arrangements, 7 different crystals",
+      "status": "pass",
+      "detail": "70 → 7; group sizes 4, 4, 6, 8, 8, 8, 32"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "Cu3Au_fcc.cif 1×1×1: 4 arrangements, 1 different crystals",
+      "status": "pass",
+      "detail": "4 → 1; group sizes 4"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "Cu3Au_fcc.cif 2×1×1: 28 arrangements, 4 different crystals",
+      "status": "pass",
+      "detail": "28 → 4; group sizes 4, 4, 4, 16"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "Cu3Au_fcc.cif 3×1×1: 220 arrangements, 9 different crystals",
+      "status": "pass",
+      "detail": "220 → 9; group sizes 4, 12, 12, 24, 24, 24, 24, 48…"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "FeCr_bcc.cif 1×1×1: 2 arrangements, 1 different crystals",
+      "status": "pass",
+      "detail": "2 → 1; group sizes 2"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "FeCr_bcc.cif 2×1×1: 6 arrangements, 2 different crystals",
+      "status": "pass",
+      "detail": "6 → 2; group sizes 2, 4"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "FeCr_bcc.cif 2×2×1: 70 arrangements, 6 different crystals",
+      "status": "pass",
+      "detail": "70 → 6; group sizes 2, 4, 8, 8, 16, 32"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "FeCr_bcc.cif 3×1×1: 20 arrangements, 3 different crystals",
+      "status": "pass",
+      "detail": "20 → 3; group sizes 2, 6, 12"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "NaCl_vacancy.cif 1×1×1: 4 arrangements, 1 different crystals",
+      "status": "pass",
+      "detail": "4 → 1; group sizes 4"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "NaCl_vacancy.cif 2×1×1: 28 arrangements, 4 different crystals",
+      "status": "pass",
+      "detail": "28 → 4; group sizes 4, 4, 4, 16"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "TiO2_rutile_vacancy.cif 1×1×1: 4 arrangements, 1 different crystals",
+      "status": "pass",
+      "detail": "4 → 1; group sizes 4"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "TiO2_rutile_vacancy.cif 1×1×2: 28 arrangements, 4 different crystals",
+      "status": "pass",
+      "detail": "28 → 4; group sizes 4, 4, 4, 16"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "TiO2_rutile_vacancy.cif 2×1×1: 28 arrangements, 6 different crystals",
+      "status": "pass",
+      "detail": "28 → 6; group sizes 4, 4, 4, 4, 4, 8"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "ZnMgO_wurtzite.cif 1×1×1: 2 arrangements, 1 different crystals",
+      "status": "pass",
+      "detail": "2 → 1; group sizes 2"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "ZnMgO_wurtzite.cif 2×1×1: 6 arrangements, 3 different crystals",
+      "status": "pass",
+      "detail": "6 → 3; group sizes 2, 2, 2"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "ZnMgO_wurtzite.cif 2×2×1: 70 arrangements, 6 different crystals",
+      "status": "pass",
+      "detail": "70 → 6; group sizes 2, 6, 6, 8, 24, 24"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "ternary_fcc.cif 1×1×1: 12 arrangements, 1 different crystals",
+      "status": "pass",
+      "detail": "12 → 1; group sizes 12"
+    },
+    {
+      "scope": "Ordered structures vs pymatgen",
+      "rule": "ternary_fcc.cif 2×1×1: 420 arrangements, 23 different crystals",
+      "status": "pass",
+      "detail": "420 → 23; group sizes 4, 4, 8, 8, 8, 8, 8, 8…"
+    }
+  ],
+  "cases": [
+    {
+      "case": "slabs-vs-ase",
+      "rules": 231,
+      "runtime_ms": 217.768
+    },
+    {
+      "case": "terminations",
+      "rules": 9,
+      "runtime_ms": 3.711
+    },
+    {
+      "case": "symmetry",
+      "rules": 48,
+      "runtime_ms": 257.485
+    },
+    {
+      "case": "molecules",
+      "rules": 41,
+      "runtime_ms": 570.416
+    },
+    {
+      "case": "clusters-passivation",
+      "rules": 9,
+      "runtime_ms": 34.406
+    },
+    {
+      "case": "heterostructures",
+      "rules": 10,
+      "runtime_ms": 4941.305
+    },
+    {
+      "case": "editing",
+      "rules": 9,
+      "runtime_ms": 15.753
+    },
+    {
+      "case": "ordered-structures",
+      "rules": 21,
+      "runtime_ms": 136.85
+    }
+  ]
+}

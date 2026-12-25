@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "✦ Assistant — plan checking, navigation and applying",
+  "scopeNote": "No language model runs here: the checks cover everything between the model’s text and the tool (parsing, checking, navigation, applying). Real models are tried by hand with Ollama / WebLLM.",
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:39.933Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "summary": {
+    "cases": 9,
+    "sentences": 534,
+    "quickRead": 469,
+    "fuzzPlans": 3000,
+    "fuzzActions": 8782,
+    "acceptedChanges": 4236,
+    "tools": 19,
+    "rules": 42,
+    "passed": 42,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "Plan checking",
+      "rule": "3000 random plans (8782 actions, 4236 accepted): every accepted change is a listed action with arguments of the right type, range and options",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Plan checking",
+      "rule": "prototype names (__proto__, constructor, toString) are never actions, pages, colours or yes/no values",
+      "status": "pass",
+      "detail": "No tool called \"constructor\". | \"__proto__\" is not something this tool can do — left out. | \"constructor\" is not something this tool can do — left out. | \"toString\" is not something this tool can do — left out. | Grid — on: \"constructor\" is not yes/no | Energy line — colour: \"constructor\" is not a colour"
+    },
+    {
+      "scope": "Plan checking",
+      "rule": "a reversed range is refused; a too large number is lowered to the maximum with a note",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Model answers",
+      "rule": "all 8 answer shapes small models give are read (plain JSON, ```json fence, text around JSON, set-shorthand, bare list, \"do\" instead of \"actions\", arguments under \"args\", single action object)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Model answers",
+      "rule": "an answer in plain words is shown as text and changes nothing",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Navigation",
+      "rule": "\"open the <tool name>\" finds each of the 19 tools without a model",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Navigation",
+      "rule": "6 everyday requests go to the right tool",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Navigation",
+      "rule": "a request that is not about going somewhere opens nothing",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "DOS Plotter apply",
+      "rule": "show only dxy↑ and dxy↓: exactly those two curves stay visible, the other dataset is untouched",
+      "status": "pass",
+      "detail": "dxy_down,dxy_up"
+    },
+    {
+      "scope": "DOS Plotter apply",
+      "rule": "energy range, colour, integration window, legend and 8.3 × 6 cm size are set as asked",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "DOS Plotter apply",
+      "rule": "one apply = one undo step and one redraw",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "DOS Plotter apply",
+      "rule": "in the overlay the range goes to the overlay’s own style, not to the datasets",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "PDOS centres",
+      "rule": "centre by element (Cu, S, O, F, N, C, H; any letter case) = every atom of that element",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "PDOS centres",
+      "rule": "centre by numbers and ranges; numbers outside the structure are ignored",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Suggestions",
+      "rule": "DOS Plotter: each of the 27 actions has a group and an example, and its example finds it in the top 3 suggestions",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Suggestions",
+      "rule": "12 everyday words (axes, zoom, legend, thicker lines, colour …) show the right setting in the top 3",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Suggestions",
+      "rule": "PDOS Analyzer: each of the 11 actions has a group and an example that finds it",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Suggestions",
+      "rule": "one- or two-word requests are treated as “which setting?” (forms offered), full sentences go to the model",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Suggestions",
+      "rule": "forms start from the figure’s current values (legend, Fermi line, smoothing, window, size, fonts)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Other tools",
+      "rule": "6 more tools (Data Plotter, Free Energy, XRD, Image Studio, Figure Maker, Bader): all 82 actions have a group and an example that finds them",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Other tools",
+      "rule": "Data Plotter: x range, colour of the series named “Co”, all series scatter, ACS style — one undo step",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Other tools",
+      "rule": "Free Energy: energy axis, U = 1.23 V vs RHE, ΔG on every step, 8.3 × 6 cm — redrawn once (the redraw records the undo step)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Other tools",
+      "rule": "XRD: the page’s own controls are set and fire input + change (the tool reacts as to a click)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Other tools",
+      "rule": "XRD: “undo this” puts every touched control back (no undo history in this tool)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Other tools",
+      "rule": "Image Studio: space-filling, transparent background, 2×2×1, view along c, element key — one undo step",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Other tools",
+      "rule": "Figure Maker: 2 × 2 panels, letters (a), a red arrow and a text — one undo step",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Other tools",
+      "rule": "Bader: labels and an atom range set through the page’s controls; “undo this” restores them",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Request set",
+      "rule": "534 everyday requests over 8 tools: whenever the no-model quick reader answers (469), it is the expected change",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Request set",
+      "rule": "the quick reader handles ≥ 85 % of them at once (88 %), and ≥ 70 % in every tool",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Request set",
+      "rule": "the shortened prompt keeps the needed action for every request (534/534) with 5.8 actions on average instead of all",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Request set",
+      "rule": "the answer schema lists exactly the tool’s action ids (the model cannot name another)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Request set",
+      "rule": "several requests in one sentence (“;”, “and”, “then”) become several changes",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Licences",
+      "rule": "13 licence texts: only Apache-2.0, MIT and BSD count as free; Llama, Gemma, Qwen Research/Qwen, OpenRAIL, non-commercial, DeepSeek, mixed, missing and unknown do not",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Licences",
+      "rule": "all 5 in-browser models have a free licence (Apache-2.0 or MIT)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Licences",
+      "rule": "Ollama list: Apache/MIT models shown, Llama, Gemma, Qwen-3B and unlicensed models hidden (with the reason)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Licences",
+      "rule": "a model with a restricted licence is never asked, even if it was chosen before; a free one is",
+      "status": "pass",
+      "detail": "refused 4, chat calls 1"
+    },
+    {
+      "scope": "Helpers",
+      "rule": "pw.x input check: the 4 real inputs in the repo give no errors",
+      "status": "pass",
+      "detail": "0, 0, 0, 0"
+    },
+    {
+      "scope": "Helpers",
+      "rule": "pw.x input check: 10 planted mistakes in a real vc-relax input are each reported",
+      "status": "pass",
+      "detail": "10/10"
+    },
+    {
+      "scope": "Helpers",
+      "rule": "pw.x parameter help: every one of the 45 parameters is found by its own name",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Helpers",
+      "rule": "QE error explainer: each of the 16 known messages is recognised first in a sample line",
+      "status": "pass",
+      "detail": "16/16"
+    },
+    {
+      "scope": "Helpers",
+      "rule": "none of the 534 settings requests is taken as an error log or a caption request",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Helpers",
+      "rule": "caption + methods text written for all 8 tools from their settings, numbers only from the page",
+      "status": "pass",
+      "detail": "Projected density of states of Fe and Co | Projected density of states of the whole | y versus x for Fe, Co and Ni. | Free-energy diagram of the OER pathway a | Simulated powder X-ray diffraction patte | Structure of x (Fe and N); the unit cell | Settings used: Page preset: double; Page | Bader charges of C and N: red rings / co"
+    }
+  ],
+  "cases": [
+    {
+      "case": "plan-fuzz",
+      "rules": 3,
+      "runtime_ms": 83.662
+    },
+    {
+      "case": "model-answers",
+      "rules": 2,
+      "runtime_ms": 0.758
+    },
+    {
+      "case": "navigation",
+      "rules": 3,
+      "runtime_ms": 15.655
+    },
+    {
+      "case": "dos-apply",
+      "rules": 4,
+      "runtime_ms": 5.719
+    },
+    {
+      "case": "pdos-centres",
+      "rules": 2,
+      "runtime_ms": 5.355
+    },
+    {
+      "case": "suggestions",
+      "rules": 5,
+      "runtime_ms": 17.279
+    },
+    {
+      "case": "other-tools",
+      "rules": 8,
+      "runtime_ms": 20.271
+    },
+    {
+      "case": "request-set",
+      "rules": 5,
+      "runtime_ms": 516.911
+    },
+    {
+      "case": "licences",
+      "rules": 4,
+      "runtime_ms": 2.338
+    }
+  ]
+}

@@ -1,4 +1,11 @@
+import { addTestButton } from '../lib/uiKit.js';
+import { downloadProject, parseProject, projectButtons } from '../lib/undoProject.js';
+import { STRUCTURE_ACCEPT, structureAsCIF } from '../lib/structureLoader.js';
 import { VisSelectViewer }   from '../components/VisSelectViewer.js';
+import { takePendingStructure } from '../lib/structureHandoff.js';
+import { refuseUnordered } from '../components/OrderedStructureDialog.js';
+import { requireOrdered } from '../lib/cifOrdering.js';
+import { showMessage } from '../lib/notify.js';
 import {
   parseCIF,
   generateCombinations,
@@ -8,6 +15,9 @@ import {
   exportZIP,
   COMMON_ELEMENTS,
 } from '../lib/cifGenerator.js';
+import { autoControlsTool } from '../lib/assistant/tools/autoControls.js';
+
+const ASSIST = autoControlsTool();   // ✦ Assistant: this page's own controls as actions
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // Helpers
@@ -43,12 +53,14 @@ function getBadgeStyle(order) {
 }
 
 const COMBO_WARN = 500;
-const EXAMPLE_CIF = 'Co_2NCB_8a2_P_unrelaxed.cif';
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // VisMultiCifGeneratorPage
 // ═══════════════════════════════════════════════════════════════════════════════
 export class VisMultiCifGeneratorPage {
+  /** ✦ Assistant: the page's visible settings and buttons (read from the page), applied like clicks. */
+  assistantSpec() { return ASSIST.spec(this); }
+  assistantApply(changes) { return ASSIST.apply(this, changes); }
   constructor(container, appState) {
     this.container = container;
     this.appState  = appState;
@@ -83,11 +95,12 @@ export class VisMultiCifGeneratorPage {
           <!-- Upload overlay (shown when no structure loaded) -->
           <div class="vg-upload-overlay" id="vg-upload-overlay">
             <div class="vg-dz" id="vg-dz">
-              <input type="file" id="vg-file-input" accept=".cif">
+              <input type="file" id="vg-file-input" accept="${STRUCTURE_ACCEPT}">
               <span class="vg-dz-ico">⬡</span>
-              <div class="vg-dz-title">Drop a CIF file to begin</div>
-              <div class="vg-dz-sub">or click to browse — .cif format</div>
+              <div class="vg-dz-title">Drop a structure file to begin</div>
+              <div class="vg-dz-sub">or click to browse — CIF, POSCAR, QE input/output, XSF, XYZ, MOL</div>
             </div>
+            <div class="pk-undo-bar vg-proj-start" data-project-start></div>
           </div>
 
           <!-- Canvas (hidden until file loaded) -->
@@ -100,7 +113,7 @@ export class VisMultiCifGeneratorPage {
           </div>
 
           <!-- Controls hint -->
-          <div class="vg-hint" id="vg-hint" style="display:none">
+          <div class="vg-hint pk-hint" id="vg-hint" style="display:none" tabindex="0" aria-label="Mouse controls">
             <b>Controls</b><br>
             <span class="vg-hint-line">Left drag — Rotate</span>
             <span class="vg-hint-line">Right drag — Pan</span>
@@ -113,6 +126,7 @@ export class VisMultiCifGeneratorPage {
             <button class="vg-tb-btn" id="vg-sel-all">Select All</button>
             <button class="vg-tb-btn" id="vg-sel-none">Clear</button>
             <button class="vg-tb-btn vg-tb-new" id="vg-load-new">↑ Load New CIF</button>
+            <span class="pk-undo-bar" data-project-slot></span>
           </div>
 
         </div>
@@ -125,18 +139,6 @@ export class VisMultiCifGeneratorPage {
         <!-- ══ RIGHT COLUMN ══ -->
         <div class="vg-right-col" id="vg-right-col">
 
-          <div class="vg-panel vg-example">
-            <button type="button" class="vg-tb-btn" id="vg-load-example">Try an example</button>
-            <div id="vg-example-steps" hidden>
-              <ol>
-                <li>Select the cobalt atom (<strong>Co1</strong>) in the 3D view.</li>
-                <li>Add <strong>Fe</strong> and <strong>Ni</strong> under Substitutions.</li>
-                <li>Generate variants and download the ZIP.</li>
-              </ol>
-              <p>Expect two CIFs with 58 atoms each. One has Fe in place of Co, and the other has Ni.</p>
-            </div>
-          </div>
-
           <!-- Selection List -->
           <div class="vg-panel" id="vg-sel-panel">
             <div class="vg-panel-head">
@@ -145,12 +147,12 @@ export class VisMultiCifGeneratorPage {
               <span class="vg-panel-meta" id="vg-sel-count">0 selected</span>
             </div>
             <div class="vg-sel-list" id="vg-sel-list">
-              <div class="vg-empty">Select atoms by clicking them in the 3D view</div>
+              <div class="vg-empty">Load a CIF, then click atoms in the 3D view to select them</div>
             </div>
           </div>
 
           <!-- Substitution Panel -->
-          <div class="vg-panel" id="vg-sub-panel">
+          <div class="vg-panel" id="vg-sub-panel" hidden>
             <div class="vg-panel-head">
               <span class="vg-panel-icon">⚗</span>
               <span class="vg-panel-title">Substitutions</span>
@@ -162,7 +164,7 @@ export class VisMultiCifGeneratorPage {
           </div>
 
           <!-- Generation Control -->
-          <div class="vg-panel" id="vg-ctrl-panel">
+          <div class="vg-panel" id="vg-ctrl-panel" hidden>
             <div class="vg-panel-head">
               <span class="vg-panel-icon">⚙</span>
               <span class="vg-panel-title">Generate</span>
@@ -178,6 +180,14 @@ export class VisMultiCifGeneratorPage {
 
     this._bindStaticEvents();
     this._setupSplitter();
+    const projectOptions = { className: 'vg-tb-btn', onSave: () => this._saveProject(), onOpen: (text, file) => this._openProject(text, file) };
+    this.container.querySelector('[data-project-slot]').append(projectButtons(projectOptions));
+    const start = projectButtons(projectOptions); start.querySelector('[data-proj-save]').remove();
+    this.container.querySelector('[data-project-start]').append(start);
+    addTestButton(this.container.querySelector('#vg-dz'), { files: ['halfc1.cif'], input: this.container.querySelector('#vg-file-input') });
+    // A structure handed over from another tool (e.g. Structure Gallery).
+    const handed = takePendingStructure(this.appState, 'vis-multi-cif-generator');
+    if (handed) setTimeout(() => this._loadFile(handed), 0);
   }
 
   // ─── Static events (upload, toolbar) ────────────────────────────────────────
@@ -185,20 +195,6 @@ export class VisMultiCifGeneratorPage {
     const dz    = this.container.querySelector('#vg-dz');
     const inp   = this.container.querySelector('#vg-file-input');
 
-    const exampleButton = this.container.querySelector('#vg-load-example');
-    exampleButton.addEventListener('click', async () => {
-      exampleButton.disabled = true;
-      try {
-        const response = await fetch(`./examples/${EXAMPLE_CIF}`);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const text = await response.text();
-        if (exampleButton.isConnected) this._loadCif(EXAMPLE_CIF, text, true);
-      } catch (error) {
-        if (exampleButton.isConnected) alert('Could not load example: ' + error.message);
-      } finally {
-        exampleButton.disabled = false;
-      }
-    });
     inp.addEventListener('change', e => { if (e.target.files[0]) this._loadFile(e.target.files[0]); });
     dz.addEventListener('dragover',  e => { e.preventDefault(); dz.classList.add('vg-drag-over'); });
     dz.addEventListener('dragleave', () => dz.classList.remove('vg-drag-over'));
@@ -229,22 +225,44 @@ export class VisMultiCifGeneratorPage {
     });
   }
 
-  // ─── File load ──────────────────────────────────────────────────────────────
-  async _loadFile(file) {
-    if (!file.name.toLowerCase().endsWith('.cif')) { alert('Please upload a .cif file'); return; }
+  // ─── Project files: the structure, the chosen sites (in order) and their substitutions ──
+  _saveProject() {
+    const st = this._state;
+    if (!st.parsed) { showMessage('Load a structure first: there is nothing to save yet.', 'warning'); return; }
+    const name = downloadProject('variants', { filename: st.filename, cif: st.rawText, selectedOrder: st.selectedOrder, substitutions: [...st.substitutions] }, `${(st.filename || 'structure').replace(/\.[^.]+$/, '')}_variants`);
+    showMessage(`Saved ${name}.`, 'success');
+  }
+  _openProject(text, file) {
     try {
-      this._loadCif(file.name, await readFileText(file));
-    } catch (e) {
-      alert('Read error: ' + e.message);
-    }
+      const { data } = parseProject(text, 'variants');
+      if (typeof data.cif !== 'string') throw new Error('This project has no structure.');
+      const parsed = parseCIF(data.cif);
+      if (!parsed.atoms.length) throw new Error('The structure in this project has no atoms.');
+      requireOrdered(parsed);
+      const st = this._state;
+      Object.assign(st, { filename: data.filename || 'structure.cif', rawText: data.cif, parsed, generated: [] });
+      const valid = i => Number.isInteger(i) && i >= 0 && i < parsed.atoms.length;
+      st.selectedOrder = (data.selectedOrder || []).filter(valid);
+      st.substitutions = new Map((data.substitutions || []).filter(([id, list]) => valid(id) && Array.isArray(list)).map(([id, list]) => [id, list.map(String)]));
+      this._initViewer(parsed);
+      const v = this._viewer;
+      v.selected.clear(); v._selOrder = [...st.selectedOrder]; st.selectedOrder.forEach((idx, k) => v.selected.set(idx, k)); v._refreshVisuals();
+      this._updateHUD(); this._refreshRight();
+      showMessage(`Opened ${file?.name || 'the project'}: ${st.selectedOrder.length} chosen site${st.selectedOrder.length === 1 ? '' : 's'}.`, 'success');
+    } catch (e) { showMessage(e.message); }
   }
 
-  _loadCif(filename, text, isExample = false) {
+  // ─── File load ──────────────────────────────────────────────────────────────
+  async _loadFile(file) {
+    let text = '';
     try {
+      const converted = structureAsCIF(file.name, await readFileText(file));
+      text = converted.text;
       const parsed = parseCIF(text);
-      if (!parsed.atoms.length) { alert('No atom_site loop found in this CIF file'); return; }
+      if (!parsed.atoms.length) { showMessage('No atom_site loop found in this CIF file'); return; }
+      requireOrdered(parsed);
 
-      this._state.filename      = filename;
+      this._state.filename      = converted.name;
       this._state.rawText       = text;
       this._state.parsed        = parsed;
       this._state.selectedOrder = [];
@@ -253,9 +271,9 @@ export class VisMultiCifGeneratorPage {
 
       this._initViewer(parsed);
       this._refreshRight();
-      this.container.querySelector('#vg-example-steps').hidden = !isExample;
     } catch (e) {
-      alert('Parse error: ' + e.message);
+      if (e.code === 'ORDERING_REQUIRED') refuseUnordered(e, { name: file.name, text, onUse: (name, cif) => this._loadFile(new File([cif], name)) });
+      else showMessage('Parse error: ' + e.message);
     }
   }
 
@@ -303,7 +321,7 @@ export class VisMultiCifGeneratorPage {
         const a = parsed.atoms[idx];
         return `<span class="vg-hud-badge" style="${getBadgeStyle(ord)}">${esc(a.element)}<sub>${idx+1}</sub></span>`;
       }).join('');
-      hud.innerHTML = `<span style="color:var(--text-dim);font-size:0.65rem">Selected:</span> ${badges}`;
+      hud.innerHTML = `<span style="color:var(--text-dim);font-size:max(11px, 0.65rem)">Selected:</span> ${badges}`;
     }
   }
 
@@ -312,6 +330,12 @@ export class VisMultiCifGeneratorPage {
     this._renderSelList();
     this._renderSubPanel();
     this._renderControls();
+    // Show each step only once it can be used: substitutions after a selection, Generate after a substitution
+    const { selectedOrder, substitutions, generated } = this._state;
+    const hasSubs = [...substitutions.values()].some(list => list.length > 0);
+    const subPanel = this.container.querySelector('#vg-sub-panel'), ctrlPanel = this.container.querySelector('#vg-ctrl-panel');
+    if (subPanel) subPanel.hidden = !selectedOrder.length && !hasSubs;
+    if (ctrlPanel) ctrlPanel.hidden = !hasSubs && !(generated?.length);
   }
 
   _renderSelList() {
@@ -369,7 +393,7 @@ export class VisMultiCifGeneratorPage {
     }
 
     const withSubs = [...substitutions.values()].filter(s => s.length > 0).length;
-    if (meta) meta.textContent = `${withSubs} configured · Selected sites only · P1 export`;
+    if (meta) meta.textContent = `${withSubs} configured`;
 
     body.innerHTML = selectedOrder.map((idx, ord) => {
       const a    = parsed.atoms[idx];
@@ -556,7 +580,7 @@ export class VisMultiCifGeneratorPage {
         `qe_vis_gen_${(s.filename || 'output').replace(/\.cif$/i, '')}.zip`
       );
     } catch (e) {
-      alert('ZIP error: ' + e.message);
+      showMessage('ZIP error: ' + e.message);
     }
   }
 

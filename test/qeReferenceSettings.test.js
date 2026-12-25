@@ -33,7 +33,7 @@ test('editor setting changes regenerate the coordinated input and retain calcula
   const controls = ['calculation', 'conv_thr', 'mixing_beta', 'scf_must_converge'].map(key => ({ dataset: {param: key}, value: '', addEventListener(event, handler) { this.change = handler; } }));
   const sidebar = {querySelectorAll: selector => selector.includes('input[data-param]') ? controls : [], querySelector: () => null};
   const container = {querySelector: selector => selector === '.editor-sidebar' ? sidebar : null};
-  const page = new InputEditorPage(container, {});
+  const page = Object.assign(Object.create(InputEditorPage.prototype), { container, activeIdx: 0, undo: { record() {} }, render() {} });
   const workflow = generatePWWorkflow('relax', cif);
   page.files = workflow.files.map(f => ({name: f.filename, content: f.text, protocolId: f.protocolId, params: workflow.params, cifData: cif, workflowId: 'pw-relax'}));
   page._refreshLineNumbers = () => {};
@@ -46,4 +46,33 @@ test('editor setting changes regenerate the coordinated input and retain calcula
   assert.match(page.files[0].content, /mixing_beta\s*= 0.4/);
   assert.match(page.files[0].content, /scf_must_converge\s*= .false./);
   assert.doesNotMatch(page.files[0].content, /&CELL/);
+});
+
+// ── v2.0.0: calculation names are checked, and a variable cell with vacuum gives a warning ──
+const { generateQEInput, generateDOSWorkflow, vacuumDirections } = await import('../src/lib/qeGenerator.js');
+const { InputEditorPage: Page } = await import('../src/pages/InputEditor.js');
+const nacl = parseCIF(await readFile(new URL('./fixtures/nacl-fm3m.cif', import.meta.url), 'utf8'));
+const boxed = (cell, atoms) => parseCIF(['data_x', ...['a', 'b', 'c'].map((n, i) => `_cell_length_${n} ${cell[i]}`), ...['alpha', 'beta', 'gamma'].map((n, i) => `_cell_angle_${n} ${cell[i + 3]}`), "_symmetry_space_group_name_H-M 'P 1'", 'loop_', '_atom_site_label', '_atom_site_type_symbol', '_atom_site_fract_x', '_atom_site_fract_y', '_atom_site_fract_z', ...atoms.map((a, i) => `${a[0]}${i + 1} ${a.join(' ')}`)].join('\n'));
+const panel = (cifData, params, protocolId = 'relax') => { const page = Object.create(Page.prototype); page.activeIdx = 0; page.files = [{ protocolId, workflowId: `pw-${protocolId}`, cifData, params }]; return page._renderSidebar(); };
+test('unknown calculation names are refused; empty settings mean the defaults', () => {
+  assert.throws(() => generateQEInput('relax', nacl, { calculation: 'abc' }), /Invalid calculation/);
+  assert.equal(generateQEInput('relax', nacl, { conv_thr: '', mixing_beta: '', scf_must_converge: '', calculation: '' }), generateQEInput('relax', nacl));
+  for (const f of generateDOSWorkflow(nacl, { conv_thr: '1.0D-9' }).files.filter(f => /&ELECTRONS/.test(f.text))) assert.match(f.text, /conv_thr\s*= 1\.0D-9/);
+});
+test('vacuum is found along the right directions, also across the cell edge and in a tilted cell', () => {
+  const found = (cell, atoms) => vacuumDirections(boxed(cell, atoms)).map(v => `${v.axis}${v.gap.toFixed(1)}`).join(' ');
+  assert.deepEqual(vacuumDirections(nacl), []);
+  assert.equal(found([3, 3, 20, 90, 90, 90], [['Cu', 0, 0, 0.45], ['Cu', 0.5, 0.5, 0.55]]), 'c18.0');
+  assert.equal(found([3, 3, 20, 90, 90, 90], [['Cu', 0, 0, 0.95], ['Cu', 0.5, 0.5, 0.05]]), 'c18.0');
+  assert.equal(found([3, 3, 20, 90, 60, 90], [['Cu', 0, 0, 0.5]]), 'c17.3');
+  assert.equal(found([12, 12, 12, 90, 90, 90], [['O', 0.5, 0.5, 0.5], ['H', 0.55, 0.5, 0.5]]), 'a11.4 b12.0 c12.0');
+  assert.equal(found([2.46, 2.46, 6.7, 90, 90, 120], [['C', 0, 0, 0.25], ['C', 0, 0, 0.75]]), '');
+});
+test('the vacuum warning shows only for a variable cell; "unconverged ionic steps" only for relaxation', () => {
+  const slab = boxed([3, 3, 20, 90, 90, 90], [['Cu', 0, 0, 0.45], ['Cu', 0.5, 0.5, 0.55]]);
+  assert.match(panel(slab, {}), /data-vacuum-warning[^]*looks like a slab/);
+  assert.doesNotMatch(panel(slab, { calculation: 'relax' }), /data-vacuum-warning/);
+  assert.doesNotMatch(panel(nacl, {}), /data-vacuum-warning/);
+  assert.doesNotMatch(panel(slab, {}, 'scf'), /data-vacuum-warning|Relaxation mode|Allow unconverged/);
+  assert.match(panel(slab, {}), /Allow unconverged ionic steps/);
 });

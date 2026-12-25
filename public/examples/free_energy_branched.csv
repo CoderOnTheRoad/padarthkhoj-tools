@@ -1,0 +1,7 @@
+branch	sub-branch	energy
+1	main	0
+2	main	0.25
+2	path-B	0.42
+3	main	-0.15
+3	path-B	-0.38
+4	main	-0.64

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "Move tools: rotate, flip, mirror, move along and align",
+  "scopeNote": "The geometry behind Move · Translate / Rotate / Axis. Mouse handling in the browser (picking atoms, the drag itself) is checked by hand, not here.",
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:30.179Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "reference": "ASE 3.29.0, NumPy 2.2.6",
+  "summary": {
+    "cases": 3,
+    "operations": 24,
+    "structures": 2,
+    "maximumPositionError": 4.351167857633658e-15,
+    "maximumDistanceChange": 5.329070518200751e-15,
+    "rules": 21,
+    "passed": 21,
+    "failed": 0
+  },
+  "rules": [
+    {
+      "scope": "Against ASE",
+      "rule": "rotate about an axis through a point (ASE Atoms.rotate): 4 cases on two real structures (≤ 1e-9 Å)",
+      "status": "pass",
+      "detail": "largest difference 3.97e-15 Å"
+    },
+    {
+      "scope": "Invariants",
+      "rule": "rotate: distances inside the group kept, other atoms untouched, handedness kept",
+      "status": "pass",
+      "detail": "largest distance change 5.33e-15 Å"
+    },
+    {
+      "scope": "Against ASE",
+      "rule": "180° turn (ASE Atoms.rotate): 4 cases on two real structures (≤ 1e-9 Å)",
+      "status": "pass",
+      "detail": "largest difference 3.68e-15 Å"
+    },
+    {
+      "scope": "Invariants",
+      "rule": "turn: distances inside the group kept, other atoms untouched, handedness kept",
+      "status": "pass",
+      "detail": "largest distance change 3.55e-15 Å"
+    },
+    {
+      "scope": "Against ASE",
+      "rule": "mirror in a plane holding the axis (NumPy): 4 cases on two real structures (≤ 1e-9 Å)",
+      "status": "pass",
+      "detail": "largest difference 2.52e-15 Å"
+    },
+    {
+      "scope": "Invariants",
+      "rule": "mirror: distances inside the group kept, other atoms untouched, handedness reversed",
+      "status": "pass",
+      "detail": "largest distance change 2.66e-15 Å"
+    },
+    {
+      "scope": "Against ASE",
+      "rule": "mirror in the plane ⟂ the axis (NumPy): 4 cases on two real structures (≤ 1e-9 Å)",
+      "status": "pass",
+      "detail": "largest difference 3.55e-15 Å"
+    },
+    {
+      "scope": "Invariants",
+      "rule": "perp: distances inside the group kept, other atoms untouched, handedness reversed",
+      "status": "pass",
+      "detail": "largest distance change 3.55e-15 Å"
+    },
+    {
+      "scope": "Against ASE",
+      "rule": "move along the axis (NumPy): 4 cases on two real structures (≤ 1e-9 Å)",
+      "status": "pass",
+      "detail": "largest difference 8.88e-16 Å"
+    },
+    {
+      "scope": "Invariants",
+      "rule": "along: distances inside the group kept, other atoms untouched, handedness kept",
+      "status": "pass",
+      "detail": "largest distance change 1.78e-15 Å"
+    },
+    {
+      "scope": "Against ASE",
+      "rule": "align a bond with the axis (ASE Atoms.rotate(a, v)): 4 cases on two real structures (≤ 1e-9 Å)",
+      "status": "pass",
+      "detail": "largest difference 4.35e-15 Å"
+    },
+    {
+      "scope": "Invariants",
+      "rule": "align: distances inside the group kept, other atoms untouched, handedness kept",
+      "status": "pass",
+      "detail": "largest distance change 5.33e-15 Å"
+    },
+    {
+      "scope": "Identities",
+      "rule": "a turn followed by its inverse gives the start back",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Identities",
+      "rule": "180° turn twice is the identity",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Identities",
+      "rule": "mirror ∥ twice is the identity",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Identities",
+      "rule": "mirror ⟂ twice is the identity",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Axes",
+      "rule": "an axis from two atoms runs from the first through the second",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Axes",
+      "rule": "a plane-normal axis is ⟂ to the three atoms and passes through their centre",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Mouse",
+      "rule": "trackball: dragging right turns the side facing you to the right (0.5° per pixel)",
+      "status": "pass",
+      "detail": "[1,0,0]"
+    },
+    {
+      "scope": "Mouse",
+      "rule": "trackball: dragging up turns it up",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Mouse",
+      "rule": "axis drag: left/right only, Shift snaps to the step (18.5° → 15°)",
+      "status": "pass",
+      "detail": "15°"
+    }
+  ],
+  "cases": [
+    {
+      "case": "against-ase",
+      "rules": 12,
+      "runtime_ms": 3.587
+    },
+    {
+      "case": "identities",
+      "rules": 6,
+      "runtime_ms": 0.436
+    },
+    {
+      "case": "dragging",
+      "rules": 3,
+      "runtime_ms": 0.24
+    }
+  ]
+}

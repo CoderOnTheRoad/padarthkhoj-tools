@@ -53,30 +53,58 @@ export const INT_TABLES = [
 ];
 
 // ─── Tolerances ───────────────────────────────────────────────────────────────
-const THR = 1e-4;
 const BOHR2ANG = 0.52917720859;
 
 function abs(x) { return x < 0 ? -x : x; }
 
+// ─── Tolerances for recognising a lattice from (slightly noisy) cell data ──────
+// Angles within 0.01° and lengths within 0.01 % (relative) count as equal. This
+// absorbs rounding from CIF writers, unit conversions and relaxed cells, but is
+// far smaller than any real distortion. When a cell is recognised this way the
+// QE input uses the ideal values; describeIdealisation() reports what changes.
+export const ANGLE_TOL = 0.01;     // degrees
+export const LENGTH_REL_TOL = 1e-4; // relative
+
+export const sameAngle  = (x, target) => abs(x - target) <= ANGLE_TOL;
+export const sameLength = (x, y) => abs(x - y) <= LENGTH_REL_TOL * Math.max(abs(x), abs(y));
+
 // ─── Find Bravais lattice system from cell parameters (mirrors Find_Lattice) ──
 export function findLattice(a, b, c, alpha, beta, gamma) {
-  const ea = abs(alpha - 90.0) < THR;
-  const eb = abs(beta  - 90.0) < THR;
-  const eg = abs(gamma - 90.0) < THR;
-  const eg120 = abs(gamma - 120.0) < THR;
+  const ea = sameAngle(alpha, 90);
+  const eb = sameAngle(beta, 90);
+  const eg = sameAngle(gamma, 90);
+  const eg120 = sameAngle(gamma, 120);
 
   if (ea && eg) {
     if (eb) {
-      if (abs(a - b) < THR && abs(a - c) < THR) return 'cubic';
-      if (abs(a - b) < THR)                      return 'tetragonal';
+      if (sameLength(a, b) && sameLength(a, c)) return 'cubic';
+      if (sameLength(a, b))                     return 'tetragonal';
       return 'orthorhombic';
     }
     return 'monoclinic';
   }
-  if (ea && eb && eg120) return 'hexagonal';
-  if (abs(alpha - beta) < THR && abs(alpha - gamma) < THR &&
-      abs(a - b) < THR && abs(a - c) < THR)       return 'rhombohedral';
+  if (ea && eb && eg120 && sameLength(a, b)) return 'hexagonal';
+  if (abs(alpha - beta) <= ANGLE_TOL && abs(alpha - gamma) <= ANGLE_TOL &&
+      sameLength(a, b) && sameLength(a, c))     return 'rhombohedral';
   return 'triclinic';
+}
+
+/** a = b, α = β = 90°, γ = 60°: a hexagonal cell written with the 60° setting. */
+export function isHexagonal60(a, b, c, alpha, beta, gamma) {
+  return sameLength(a, b) && sameAngle(alpha, 90) && sameAngle(beta, 90) && sameAngle(gamma, 60);
+}
+
+/** Human-readable list of the small changes QE's ideal lattice makes, if any. */
+export function describeIdealisation(lattice, { a, b, c, alpha, beta, gamma }) {
+  const notes = [], deg = v => `${Number(v.toFixed(4))}°`;
+  const angle = (name, value, target) => { if (abs(value - target) > 1e-6) notes.push(`${name} = ${deg(value)} → ${target}°`); };
+  const length = (name, x, y) => { if (abs(x - y) > 1e-9) notes.push(`${name} differ by ${(abs(x - y) / Math.max(x, y) * 100).toPrecision(2)} %`); };
+  if (['cubic', 'tetragonal', 'orthorhombic'].includes(lattice)) { angle('α', alpha, 90); angle('β', beta, 90); angle('γ', gamma, 90); }
+  if (lattice === 'monoclinic') { angle('α', alpha, 90); angle('γ', gamma, 90); }
+  if (lattice === 'hexagonal') { angle('α', alpha, 90); angle('β', beta, 90); angle('γ', gamma, 120); length('a and b', a, b); }
+  if (lattice === 'cubic') { length('a and b', a, b); length('a and c', a, c); }
+  if (lattice === 'tetragonal') length('a and b', a, b);
+  return notes;
 }
 
 // ─── Find ibrav from spacegroup + lattice (mirrors Find_ibrav) ────────────────
@@ -106,8 +134,9 @@ export function findIbrav(spaceGroup, lattice) {
       if (body) return 11;
       return 8;
     case 'monoclinic':
+      // CIFs use the unique axis b (β ≠ 90°): ibrav = -12 and, for C-centring, ibrav = -13 (pw.x ≥ 6.4.1)
       if (prim) return -12;
-      if (base) return 13;
+      if (base) return -13;
       return -12;
     case 'triclinic':
       return 14;
@@ -127,6 +156,7 @@ export function getIbravLabel(ibrav) {
     1:   'ibrav=1 — Simple Cubic (sc)',
     2:   'ibrav=2 — FCC',
     3:   'ibrav=3 — BCC',
+    '-3':'ibrav=-3 — BCC (symmetric vectors)',
     4:   'ibrav=4 — Hexagonal / Trigonal',
     5:   'ibrav=5 — Trigonal (Rhombohedral, hex axes)',
     '-5':'ibrav=-5 — Trigonal (Rhombohedral, rhomb axes)',
@@ -138,7 +168,8 @@ export function getIbravLabel(ibrav) {
     11:  'ibrav=11 — Body-centred Orthorhombic',
     12:  'ibrav=12 — Simple Monoclinic (unique axis c)',
     '-12':'ibrav=-12 — Simple Monoclinic (unique axis b)',
-    13:  'ibrav=13 — Base-centred Monoclinic',
+    13:  'ibrav=13 — Base-centred Monoclinic (unique axis c)',
+    '-13':'ibrav=-13 — Base-centred Monoclinic (unique axis b)',
     14:  'ibrav=14 — Triclinic',
   };
   return MAP[ibrav] || MAP[String(ibrav)] || `ibrav=${ibrav}`;
@@ -159,6 +190,9 @@ export function buildCelldm(ibrav, a, b, c, alphaRad, betaRad, gammaRad) {
     res[4] = cosa; res[5] = cosb; res[6] = cosg;
   }
   else if (ibrav === -12) {
+    res[2] = bA; res[3] = cA; res[5] = cosb;
+  }
+  else if (ibrav === -13) {
     res[2] = bA; res[3] = cA; res[5] = cosb;
   }
   else if (i === 13) {
@@ -200,7 +234,7 @@ function getCIFValue(text, key) {
   const re = new RegExp(`^\\s*${key}\\s+([^\\n]+)`, 'im');
   const m  = text.match(re);
   if (!m) return null;
-  let v = m[1].trim().replace(/[()]/g, '').replace(/^['"]|['"]$/g, '');
+  let v = m[1].trim().replace(/\(\d+\)/g, '').replace(/[()]/g, '').replace(/^['"]|['"]$/g, '');
   return v || null;
 }
 
@@ -220,10 +254,6 @@ export function parseCIFSymmetry(cifText) {
   const beta  = stripUncert(getCIFValue(text, '_cell_angle_beta'))  || 90;
   const gamma = stripUncert(getCIFValue(text, '_cell_angle_gamma')) || 90;
 
-  const alphaRad = alpha * Math.PI / 180;
-  const betaRad  = beta  * Math.PI / 180;
-  const gammaRad = gamma * Math.PI / 180;
-
   // Space group
   let sgName = getCIFValue(text, '_symmetry_space_group_name_H-M')
             || getCIFValue(text, '_space_group_name_H-M_alt')
@@ -240,6 +270,15 @@ export function parseCIFSymmetry(cifText) {
   if (itNumber && itNumber >= 1 && itNumber <= 230 && INT_TABLES[itNumber]) {
     sgName = INT_TABLES[itNumber];
   }
+
+  return symmetryFromCell(a, b, c, alpha, beta, gamma, sgName, itNumber);
+}
+
+/** Lattice system, ibrav, celldm, k-mesh and cell vectors for a cell (degrees). */
+export function symmetryFromCell(a, b, c, alpha, beta, gamma, sgName = '', itNumber = null) {
+  const alphaRad = alpha * Math.PI / 180;
+  const betaRad  = beta  * Math.PI / 180;
+  const gammaRad = gamma * Math.PI / 180;
 
   // Derive lattice system and ibrav
   const lattice = (!isNaN(a) && !isNaN(b) && !isNaN(c))
@@ -272,5 +311,15 @@ export function parseCIFSymmetry(cifText) {
     cellVecsAng,
     cellVecsBohr,
     cell: { a, b, c, alpha, beta, gamma, alphaRad, betaRad, gammaRad },
+    idealised: describeIdealisation(lattice, { a, b, c, alpha, beta, gamma }),
   };
+}
+
+/** Short notes explaining how the detected lattice differs from the file. */
+export function symmetryNotes(sym) {
+  if (!sym) return [];
+  const notes = [];
+  if (sym.converted) notes.push(sym.converted);
+  if (sym.idealised?.length && sym.ibrav) notes.push(`Within tolerance of ${sym.lattice}: QE input uses the ideal cell (${sym.idealised.join('; ')}). Choose ibrav = 0 to keep the exact cell.`);
+  return notes;
 }

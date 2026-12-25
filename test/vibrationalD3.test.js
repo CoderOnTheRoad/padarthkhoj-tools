@@ -30,3 +30,17 @@ test('the restriction preserves non-vibrational D3 and non-D3 workflows',()=>{
   assert.doesNotMatch(plain.files[2].text,/dftd3_hess/);
   assert.doesNotMatch(plain.files[4].text,/^d3hess\.x/m);
 });
+
+// ── v2.0.0: the same choice for relaxation and SCF, so the geometry can match the vibrational run ──
+const {generatePWWorkflow,PROTOCOLS}=await import('../src/lib/qeGenerator.js');
+test('relaxation and SCF: QE default writes nothing, Off writes .false., other values are refused',()=>{
+  for(const protocol of ['relax','scf']){
+    for(const setting of [undefined,null,'']) assert.doesNotMatch(generatePWWorkflow(protocol,data,{dftd3_threebody:setting}).files[0].text,/dftd3_threebody/);
+    assert.match(generatePWWorkflow(protocol,data,{dftd3_threebody:'.false.'}).files[0].text,/^ {2}dftd3_threebody = \.false\.,/m);
+    assert.throws(()=>generatePWWorkflow(protocol,data,{dftd3_threebody:'abc'}),/must be \.true\. or \.false\./);
+    assert.doesNotMatch(generatePWWorkflow(protocol,data,{vdw_corr:'"grimme-d2"',dftd3_threebody:'.false.'}).files[0].text,/dftd3_threebody/);
+  }
+});
+test('the vibrational card says single-q and does not promise a phonon dispersion',()=>{
+  const {desc}=PROTOCOLS.find(p=>p.id==='phonon');assert.match(desc,/single-q/);assert.doesNotMatch(desc,/dispersion/i);
+});

@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "benchmarkType": "PDOS Analyzer — structure files, picking, neighbours, symmetry, band analysis and exports",
+  "scopeNote": "Library behind the PDOS Analyzer's structure view (src/lib/pdosStructure.js) and the DOS Plotter's reading of the exports. Clicking atoms in the browser is checked by hand / Playwright, not here.",
+  "environment": {
+    "timestampUtc": "2026-12-25T19:39:38.130Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "reference": "ASE 3.30.0, spglib 2.8.0, SciPy 1.18.1, NumPy 2.5.3",
+  "summary": {
+    "rules": 51,
+    "passed": 51,
+    "failed": 0,
+    "neighbourCells": 6,
+    "neighbourQueries": 96,
+    "neighbourPairs": 581,
+    "symmetryCells": 4,
+    "momentCases": 32,
+    "doscarIons": 18,
+    "maximumDistanceError": 2.6645352591003757e-15,
+    "maximumMomentError": 2.842170943040401e-14,
+    "maximumPositionError": 4.570515977963743e-15
+  },
+  "rules": [
+    {
+      "scope": "Structure files",
+      "rule": "rutile.vasp: 6 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 0.00e+0 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "rutile.pwi: 6 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 0.00e+0 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "rutile.cif: 6 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 2.55e-16 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "corundum.vasp: 30 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 5.28e-16 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "corundum.pwi: 30 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 0.00e+0 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "corundum.cif: 30 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 4.57e-15 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "ZrO2_mono.vasp: 12 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 0.00e+0 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "ZrO2_mono.pwi: 12 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 7.15e-17 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "ZrO2_mono.cif: 12 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 1.76e-15 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "triclinic.vasp: 4 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 8.07e-16 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "triclinic.pwi: 4 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 2.83e-16 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "triclinic.cif: 4 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 1.74e-15 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "Pt111_slab.vasp: 16 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 6.15e-16 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "Pt111_slab.pwi: 16 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 0.00e+0 Å"
+    },
+    {
+      "scope": "Structure files",
+      "rule": "Pt111_slab.cif: 16 atoms at ASE's positions, up to lattice vectors (≤ 1e-6 Å), same elements",
+      "status": "pass",
+      "detail": "largest difference 3.45e-15 Å"
+    },
+    {
+      "scope": "Matching",
+      "rule": "VASP nonspin-001: POSCAR (18 atoms) matches its DOSCAR and gives every ion its element",
+      "status": "pass",
+      "detail": "ok"
+    },
+    {
+      "scope": "Matching",
+      "rule": "VASP spin-001: CONTCAR (152 atoms) matches its DOSCAR and gives every ion its element",
+      "status": "pass",
+      "detail": "ok"
+    },
+    {
+      "scope": "Matching",
+      "rule": "a POSCAR of another calculation (18 atoms) is refused for a 152-ion DOSCAR",
+      "status": "pass",
+      "detail": "The PDOS data refer to atoms 19, 20, 21, 22, 23, 24 … (134 in total), but POSCAR has only 18 atoms."
+    },
+    {
+      "scope": "Matching",
+      "rule": "QE: full_scf.in (336 atoms) matches atm#2(C), and says the other atoms have no PDOS file",
+      "status": "pass",
+      "detail": "C200N16H120 · 336 atoms · matches the PDOS atom numbering. PDOS files cover 1 of 336 atoms; the others cannot be selected."
+    },
+    {
+      "scope": "Matching",
+      "rule": "QE: an input whose atom 30 is C is refused for a PDOS file of Ag atom 30",
+      "status": "pass",
+      "detail": "Atom 30 is Ag in the PDOS files but C in 2NCB_Ag_vcrelax.in. Use the structure of this calculation, with its atom order unchanged."
+    },
+    {
+      "scope": "Matching",
+      "rule": "a CIF expanded by symmetry carries the atom-order warning",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Neighbours (ASE)",
+      "rule": "rutile (ASE .vasp): 16 queries, 50 neighbours — same atoms as ASE and the same distances (≤ 1e-9 Å)",
+      "status": "pass",
+      "detail": "largest difference 4.44e-16 Å"
+    },
+    {
+      "scope": "Neighbours (ASE)",
+      "rule": "corundum (ASE .vasp): 16 queries, 132 neighbours — same atoms as ASE and the same distances (≤ 1e-9 Å)",
+      "status": "pass",
+      "detail": "largest difference 1.78e-15 Å"
+    },
+    {
+      "scope": "Neighbours (ASE)",
+      "rule": "ZrO2 monoclinic (ASE .vasp): 16 queries, 82 neighbours — same atoms as ASE and the same distances (≤ 1e-9 Å)",
+      "status": "pass",
+      "detail": "largest difference 8.88e-16 Å"
+    },
+    {
+      "scope": "Neighbours (ASE)",
+      "rule": "Pt(111) slab (ASE .vasp): 16 queries, 59 neighbours — same atoms as ASE and the same distances (≤ 1e-9 Å)",
+      "status": "pass",
+      "detail": "largest difference 8.88e-16 Å"
+    },
+    {
+      "scope": "Neighbours (ASE)",
+      "rule": "VASP-real-spin-001 CONTCAR (152 atoms): 16 queries, 142 neighbours — same atoms as ASE and the same distances (≤ 1e-9 Å)",
+      "status": "pass",
+      "detail": "largest difference 2.66e-15 Å"
+    },
+    {
+      "scope": "Neighbours (ASE)",
+      "rule": "skewed triclinic, γ = 20° (synthetic): 16 queries, 116 neighbours — same atoms as ASE and the same distances (≤ 1e-9 Å)",
+      "status": "pass",
+      "detail": "largest difference 1.78e-15 Å"
+    },
+    {
+      "scope": "Symmetry (spglib)",
+      "rule": "rutile (ASE .vasp): space group 136 and the same equivalent sites for every atom (2 orbits)",
+      "status": "pass",
+      "detail": "moyo No. 136"
+    },
+    {
+      "scope": "Symmetry (spglib)",
+      "rule": "corundum (ASE .vasp): space group 167 and the same equivalent sites for every atom (2 orbits)",
+      "status": "pass",
+      "detail": "moyo No. 167"
+    },
+    {
+      "scope": "Symmetry (spglib)",
+      "rule": "ZrO2_mono (ASE .vasp): space group 14 and the same equivalent sites for every atom (3 orbits)",
+      "status": "pass",
+      "detail": "moyo No. 14"
+    },
+    {
+      "scope": "Symmetry (spglib)",
+      "rule": "Pt111_slab (ASE .vasp): space group 164 and the same equivalent sites for every atom (2 orbits)",
+      "status": "pass",
+      "detail": "moyo No. 164"
+    },
+    {
+      "scope": "Band moments (NumPy)",
+      "rule": "32 curve × window cases (uneven grids, mirrored spin-down): area, centre, width and the part below 0 (≤ 1e-9)",
+      "status": "pass",
+      "detail": "largest difference 2.84e-14"
+    },
+    {
+      "scope": "Band moments (NumPy)",
+      "rule": "real DOSCAR: d-band centre, width, area and occupied part of all 18 ions, three windows (≤ 1e-9)",
+      "status": "pass",
+      "detail": "largest difference 6.22e-15"
+    },
+    {
+      "scope": "Identities",
+      "rule": "nonspin-001: the indexed sum of 6 ions equals the original sum exactly",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Identities",
+      "rule": "nonspin-001: s + p + d curves add up to the total curve",
+      "status": "pass",
+      "detail": "0.00e+0"
+    },
+    {
+      "scope": "Identities",
+      "rule": "nonspin-001: 6 per-atom files reload in the DOS Plotter and add up to the cumulative total",
+      "status": "pass",
+      "detail": "7.11e-15"
+    },
+    {
+      "scope": "Identities",
+      "rule": "nonspin-001: the cumulative CSV reloads with its title, 12 columns and legend labels",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Identities",
+      "rule": "spin-001: the indexed sum of 51 ions equals the original sum exactly",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Identities",
+      "rule": "spin-001: s + p + d curves add up to the total curve",
+      "status": "pass",
+      "detail": "0.00e+0"
+    },
+    {
+      "scope": "Identities",
+      "rule": "spin-001: 51 per-atom files reload in the DOS Plotter and add up to the cumulative total",
+      "status": "pass",
+      "detail": "1.42e-14"
+    },
+    {
+      "scope": "Identities",
+      "rule": "spin-001: the cumulative CSV reloads with its title, 24 columns and legend labels",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Identities",
+      "rule": "selection.json reloads the atoms, orbitals, groups, spin view and E_ref",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Identities",
+      "rule": "supercell picking (2×2×1 of 152 atoms): every image maps back to its atom, 20 random selections",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "nonspin-001: a .pkpdos project reopens with the same settings, byte-identical data files and identical summed curves",
+      "status": "pass",
+      "detail": "532 KB for 4293 KB of text"
+    },
+    {
+      "scope": "Project files",
+      "rule": "spin-001: a .pkpdos project reopens with the same settings, byte-identical data files and identical summed curves",
+      "status": "pass",
+      "detail": "6765 KB for 67866 KB of text"
+    },
+    {
+      "scope": "Project files",
+      "rule": "a settings-only project keeps every setting and names its data files",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Project files",
+      "rule": "projects of other tools, other JSON and ZIPs without project.json are refused with a message",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Ease of use",
+      "rule": "E_F read from 3 real pw.x outputs = the last \"the Fermi energy is\" value in each",
+      "status": "pass",
+      "detail": "full_scf.out -2.2177 (scf); full_relax.out -3.1618 (relax); 2NCB_Ag_vcrelax.out -1.8553 (relax)"
+    },
+    {
+      "scope": "Ease of use",
+      "rule": "of an scf and a relax output dropped together, the scf E_F is used (closest to what projwfc read)",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "scope": "Ease of use",
+      "rule": "\"Ag + neighbours\" on the real 2NCB-Ag cell: shell = brute-force periodic distances ≤ 2.6 Å",
+      "status": "pass",
+      "detail": "1 Ag, 7 neighbours (C, N, B)"
+    },
+    {
+      "scope": "Ease of use",
+      "rule": "group library: a saved set fits its own structure and is refused when a grouped atom is another element",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "cases": [
+    {
+      "case": "structure-files",
+      "rules": 21,
+      "runtime_ms": 1844.181
+    },
+    {
+      "case": "neighbours-vs-ase",
+      "rules": 6,
+      "runtime_ms": 29.761
+    },
+    {
+      "case": "symmetry-vs-spglib",
+      "rules": 4,
+      "runtime_ms": 16.092
+    },
+    {
+      "case": "band-moments-vs-numpy",
+      "rules": 2,
+      "runtime_ms": 237.333
+    },
+    {
+      "case": "pipeline-identities",
+      "rules": 10,
+      "runtime_ms": 1351.042
+    },
+    {
+      "case": "project-files",
+      "rules": 4,
+      "runtime_ms": 3582.713
+    }
+  ]
+}

@@ -1,6 +1,6 @@
+// ─── Constants ────────────────────────────────────────────────────────────────
 import { parseQEOutput } from './qeParser.js';
 
-// ─── Constants ────────────────────────────────────────────────────────────────
 const BOHR2ANG = 0.529177210903;
 
 // ─── Geometry helpers ─────────────────────────────────────────────────────────
@@ -113,8 +113,7 @@ export function parseQEOut(text) {
     }
   }
 
-  // Share completeness checks with QE Output Studio so restart generation
-  // cannot silently select a truncated coordinate block.
+  // The geometry comes from the same reader as QE Output Studio, so a cut list of atoms never reaches a restart input
   const geometry = parseQEOutput(text);
   P.initVecs = geometry.initial?.vecs ?? null;
   P.initAtoms = geometry.initial?.atoms ?? [];
@@ -128,7 +127,6 @@ export function parseQEOut(text) {
   P.jobDone = geometry.jobDone;
   P.finalCoordinatesComplete = geometry.finalCoordinatesComplete;
   P.structureSource = geometry.final?.source ?? null;
-
   return P;
 }
 

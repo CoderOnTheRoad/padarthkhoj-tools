@@ -3,6 +3,7 @@ import { ELEMENTS } from '../data/elements.js';
 import { disposeBonding, setBondStructure, setupBonding } from '../lib/bonding.js';
 import { setupUnitCellVisibility } from '../lib/unitCellVisibility.js';
 import { clearPeriodicEdgeAtoms, disposePeriodicEdgeAtoms, periodicAtomTargets, setupPeriodicEdgeAtoms, syncPeriodicEdgeAtoms } from '../lib/periodicEdgeAtoms.js';
+import { afterBuildStructure, applyVestaTheme, createAtomMesh, disposeVestaStyle, setupVestaStyle } from '../lib/vestaStyle.js';
 import { isPointerDrag } from '../lib/pointerGesture.js';
 
 // ─── Color palette for multi-selected atoms ───────────────────────────────────
@@ -54,6 +55,7 @@ export class VisSelectViewer {
     setupBonding(this);
     setupUnitCellVisibility(this);
     setupPeriodicEdgeAtoms(this);
+    setupVestaStyle(this);
     this.resizeRenderer();
     this._animate();
   }
@@ -120,7 +122,8 @@ export class VisSelectViewer {
     });
     this.canvas.addEventListener('wheel', e => {
       if (!this.interactionEnabled) return;
-      this.spherical.r = Math.max(3, Math.min(200, this.spherical.r + e.deltaY * 0.04));
+      const k = this.vesta?.distanceScale || 1;
+      this.spherical.r = Math.max(3 * k, Math.min(200 * k, this.spherical.r + e.deltaY * 0.04 * k));
       this._updateCamera();
     }, { passive: true });
 
@@ -182,7 +185,7 @@ export class VisSelectViewer {
       mesh.material.specular?.setHex(this.isLight ? 0x777777 : 0x444444);
       mesh.material.needsUpdate = true;
     });
-    if (this.chemicalBondObject?.material) {
+    if (this.chemicalBondObject?.material && !this.chemicalBondObject.userData.vestaBonds) {
       this.chemicalBondObject.material.color.setHex(this.isLight ? 0x64748b : 0x9ca3af);
       this.chemicalBondObject.material.opacity = this.isLight ? 0.8 : 0.7;
     }
@@ -190,6 +193,7 @@ export class VisSelectViewer {
     this.bondLines.forEach(line => {
       line.material.color.setHex(boxColor);
     });
+    applyVestaTheme(this);
   }
 
   setInteractionEnabled(enabled) {
@@ -212,6 +216,7 @@ export class VisSelectViewer {
     this._selOrder = [];
 
     const atoms = parsed.atoms;
+    this.studioSource = atoms.length ? { mat: parsed.lattMat || null, atoms: atoms.map(a => ({ el: a.element, x: a.cx, y: a.cy, z: a.cz })), name: parsed.name } : null;
     if (!atoms.length) return;
 
     // Centroid in Cartesian space
@@ -224,15 +229,9 @@ export class VisSelectViewer {
     atoms.forEach((atom, idx) => {
       const el     = ELEMENTS[atom.element] || { r: 1.0, color: '#aaaaaa' };
       const radius = Math.min(el.r * 0.58, 0.82);
-      const geo    = new THREE.SphereGeometry(radius, 18, 14);
-      const mat    = new THREE.MeshPhongMaterial({
-        color:     new THREE.Color(el.color),
-        shininess: this.isLight ? 105 : 80,
-        specular:  new THREE.Color(this.isLight ? 0x777777 : 0x444444),
-      });
-      const mesh = new THREE.Mesh(geo, mat);
+      const mesh   = createAtomMesh(this, atom.element, radius);
       mesh.position.set(atom.cx - ocx, atom.cy - ocy, atom.cz - ocz);
-      mesh.userData = { atomIdx: idx, element: atom.element, origColor: new THREE.Color(el.color) };
+      Object.assign(mesh.userData, { atomIdx: idx, element: atom.element, origColor: new THREE.Color(el.color) });
       this.scene.add(mesh);
       this.atomMeshes.push(mesh);
     });
@@ -263,6 +262,7 @@ export class VisSelectViewer {
     this.spherical.phi   = 0.65;
     this.spherical.theta = 0.4;
     this._updateCamera();
+    afterBuildStructure(this);
   }
 
   // Draw unit-cell outline from lattice matrix rows
@@ -360,6 +360,7 @@ export class VisSelectViewer {
     if (this.animId) cancelAnimationFrame(this.animId);
     disposePeriodicEdgeAtoms(this);
     disposeBonding(this);
+    disposeVestaStyle(this);
     if (this._ro) this._ro.disconnect();
     this.renderer.dispose();
   }

@@ -3,19 +3,19 @@
   "benchmarkType": "Free Energy Diagram Studio parsing, connectivity, styling, and PNG export configuration",
   "scopeNote": "Canvas exports are exercised through the production renderer in both themes; browser download triggering itself is outside this headless benchmark.",
   "environment": {
-    "timestampUtc": "2026-08-14T10:10:58.791Z",
-    "node": "v24.15.0",
-    "platform": "darwin",
-    "architecture": "arm64",
-    "osRelease": "25.5.0",
-    "cpu": "Apple M2"
+    "timestampUtc": "2026-12-25T19:39:10.145Z",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "osRelease": "6.18.44-fc-v5705",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
   },
   "summary": {
     "cases": 4,
     "totalRows": 21,
     "totalConnections": 17,
-    "rules": 63,
-    "passed": 63,
+    "rules": 89,
+    "passed": 89,
     "failed": 0
   },
   "rules": [
@@ -89,13 +89,13 @@
       "scope": "single-comma",
       "rule": "light render",
       "status": "pass",
-      "detail": "313 drawing operations"
+      "detail": "326 drawing operations"
     },
     {
       "scope": "single-comma",
       "rule": "dark render",
       "status": "pass",
-      "detail": "313 drawing operations"
+      "detail": "326 drawing operations"
     },
     {
       "scope": "branched-tab",
@@ -167,13 +167,13 @@
       "scope": "branched-tab",
       "rule": "light render",
       "status": "pass",
-      "detail": "380 drawing operations"
+      "detail": "404 drawing operations"
     },
     {
       "scope": "branched-tab",
       "rule": "dark render",
       "status": "pass",
-      "detail": "380 drawing operations"
+      "detail": "404 drawing operations"
     },
     {
       "scope": "split-merge-semicolon",
@@ -245,13 +245,13 @@
       "scope": "split-merge-semicolon",
       "rule": "light render",
       "status": "pass",
-      "detail": "344 drawing operations"
+      "detail": "379 drawing operations"
     },
     {
       "scope": "split-merge-semicolon",
       "rule": "dark render",
       "status": "pass",
-      "detail": "344 drawing operations"
+      "detail": "379 drawing operations"
     },
     {
       "scope": "unordered-whitespace",
@@ -323,13 +323,13 @@
       "scope": "unordered-whitespace",
       "rule": "light render",
       "status": "pass",
-      "detail": "266 drawing operations"
+      "detail": "304 drawing operations"
     },
     {
       "scope": "unordered-whitespace",
       "rule": "dark render",
       "status": "pass",
-      "detail": "266 drawing operations"
+      "detail": "304 drawing operations"
     },
     {
       "scope": "connection utilities",
@@ -375,6 +375,12 @@
     },
     {
       "scope": "style template",
+      "rule": "energy-stick switch copied",
+      "status": "pass",
+      "detail": "sticks hidden in the target too"
+    },
+    {
+      "scope": "style template",
       "rule": "matching branch colors copied",
       "status": "pass",
       "detail": "main and path-B"
@@ -396,6 +402,156 @@
       "rule": "annotation copied independently",
       "status": "pass",
       "detail": "deep copy"
+    },
+    {
+      "scope": "energy sticks",
+      "rule": "shown by default: one stick per state, 2 × bar half-width long",
+      "status": "pass",
+      "detail": "6/6 sticks, half-width 47.299 px"
+    },
+    {
+      "scope": "energy sticks",
+      "rule": "older settings without the switch still show sticks",
+      "status": "pass",
+      "detail": "sticks drawn"
+    },
+    {
+      "scope": "energy sticks",
+      "rule": "hidden: no sticks are drawn (not even zero-length)",
+      "status": "pass",
+      "detail": "no horizontal stick at any level"
+    },
+    {
+      "scope": "energy sticks",
+      "rule": "hidden: connecting lines meet at the points",
+      "status": "pass",
+      "detail": "12 line ends at point centres"
+    },
+    {
+      "scope": "rounded bar",
+      "rule": "one rounded bar per state, 3.6 × 0.84 point sizes, centred on the level",
+      "status": "pass",
+      "detail": "6/6; 42.00 × 9.80 px"
+    },
+    {
+      "scope": "rounded bar",
+      "rule": "without sticks the lines end at the rounded ends",
+      "status": "pass",
+      "detail": "line ends 21.00 px from the centre"
+    },
+    {
+      "scope": "rounded bar",
+      "rule": "with sticks hidden, no stick is drawn under the rounded bars",
+      "status": "pass",
+      "detail": "rounded bars only"
+    },
+    {
+      "scope": "rounded bar",
+      "rule": "with sticks on, both the sticks and the rounded bars are drawn",
+      "status": "pass",
+      "detail": "6 sticks"
+    },
+    {
+      "scope": "levels picker",
+      "rule": "stick: picture button gives 6 sticks, 0 symbols, 0 rounded bars",
+      "status": "pass",
+      "detail": "6 sticks, 0 symbols, 0 bars; reads back as stick"
+    },
+    {
+      "scope": "levels picker",
+      "rule": "stick-dot: picture button gives 6 sticks, 6 symbols, 0 rounded bars",
+      "status": "pass",
+      "detail": "6 sticks, 6 symbols, 0 bars; reads back as stick-dot"
+    },
+    {
+      "scope": "levels picker",
+      "rule": "dot: picture button gives 0 sticks, 6 symbols, 0 rounded bars",
+      "status": "pass",
+      "detail": "0 sticks, 6 symbols, 0 bars; reads back as dot"
+    },
+    {
+      "scope": "levels picker",
+      "rule": "pill: picture button gives 0 sticks, 0 symbols, 6 rounded bars",
+      "status": "pass",
+      "detail": "0 sticks, 0 symbols, 6 bars; reads back as pill"
+    },
+    {
+      "scope": "levels picker",
+      "rule": "the chosen symbol is kept when switching through other styles",
+      "status": "pass",
+      "detail": "diamond → rounded bars → sticks → symbols only: diamond"
+    },
+    {
+      "scope": "levels picker",
+      "rule": "saved diagrams open on the matching picture button",
+      "status": "pass",
+      "detail": "{}→stick-dot; {\"pointShape\":\"none\"}→stick; {\"showSticks\":false,\"pointShape\":\"square\"}→dot; {\"showSticks\":false,\"pointShape\":\"pill\"}→pill; {\"pointShape\":\"triangle\"}→stick-dot"
+    },
+    {
+      "scope": "background",
+      "rule": "colour A and B alternate, one band per step, 60 % of the step wide, full plot height",
+      "status": "pass",
+      "detail": "2 A + 2 B bands, width 162.17 px"
+    },
+    {
+      "scope": "background",
+      "rule": "gradient fades in a straight line from full colour to nothing at the chosen height (up and down; 30, 60, 100 %)",
+      "status": "pass",
+      "detail": "largest difference from the straight fade 0.0104 (one layer = 0.0208)"
+    },
+    {
+      "scope": "single bands",
+      "rule": "a hidden band is not drawn",
+      "status": "pass",
+      "detail": "step 1 empty"
+    },
+    {
+      "scope": "single bands",
+      "rule": "own colour, also on a step that has no band by default",
+      "status": "pass",
+      "detail": "step 2 drawn in its own colour"
+    },
+    {
+      "scope": "single bands",
+      "rule": "own gradient direction and height (fade ↓, gone at 30 %)",
+      "status": "pass",
+      "detail": "48 layers from the top, gone at 210.0 px"
+    },
+    {
+      "scope": "single bands",
+      "rule": "unchanged bands keep the general settings",
+      "status": "pass",
+      "detail": "steps without B stay empty; step 3 replaced by its own band"
+    },
+    {
+      "scope": "background",
+      "rule": "custom figure colour fills the whole figure",
+      "status": "pass",
+      "detail": "figure 1200 × 800 filled"
+    },
+    {
+      "scope": "background",
+      "rule": "plot-area colour fills exactly the plot box",
+      "status": "pass",
+      "detail": "inside the axes"
+    },
+    {
+      "scope": "background",
+      "rule": "dark custom colours get light text, light ones dark text",
+      "status": "pass",
+      "detail": "by relative luminance"
+    },
+    {
+      "scope": "picture resize",
+      "rule": "all four corners: the opposite corner stays put, the width follows the drag, the shape is kept",
+      "status": "pass",
+      "detail": "largest shift of the fixed corner 0.236 px (stored to 0.01 mm)"
+    },
+    {
+      "scope": "picture resize",
+      "rule": "width stays between 3 and 80 mm",
+      "status": "pass",
+      "detail": "3 mm and 80 mm"
     }
   ],
   "cases": [
@@ -411,7 +567,7 @@
       "energy_max_eV": 0.18,
       "y_min_eV": -0.901,
       "y_max_eV": 0.32099999999999995,
-      "parse_and_analyse_ms": 2.123417
+      "parse_and_analyse_ms": 8.455404999999999
     },
     {
       "case": "branched-tab",
@@ -425,7 +581,7 @@
       "energy_max_eV": 0.42,
       "y_min_eV": -0.799,
       "y_max_eV": 0.579,
-      "parse_and_analyse_ms": 0.9234170000000006
+      "parse_and_analyse_ms": 1.7709609999999998
     },
     {
       "case": "split-merge-semicolon",
@@ -439,7 +595,7 @@
       "energy_max_eV": 0.5,
       "y_min_eV": -0.8799999999999999,
       "y_max_eV": 0.6799999999999999,
-      "parse_and_analyse_ms": 0.2711669999999984
+      "parse_and_analyse_ms": 2.2525300000000072
     },
     {
       "case": "unordered-whitespace",
@@ -453,7 +609,7 @@
       "energy_max_eV": 0.8,
       "y_min_eV": -1.5,
       "y_max_eV": 1.1,
-      "parse_and_analyse_ms": 0.16070900000000066
+      "parse_and_analyse_ms": 0.8225419999999986
     }
   ]
 }

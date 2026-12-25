@@ -1,0 +1,163 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Scientific instrument look for form controls and data across every tool.
+   Everything lives in this one file, loaded last; remove its <link> in
+   index.html to go back to the previous look.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --radius: 6px;
+  --radius-sm: 4px;
+  --sci-r: 3px;
+  --sci-field-bg: #0b0d11;
+  --sci-field-border: #333b49;
+  --sci-field-border-hover: #4a5568;
+  --sci-field-text: var(--text);
+  --sci-field-h: 30px;
+  --sci-ring: 0 0 0 2px var(--accent-dim);
+  --sci-label: var(--text-dim);
+  --sci-num-font: var(--font-mono);
+  --sci-table-head: #11141a;
+  --sci-table-rule: #262c37;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .25);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, .28);
+}
+:root.light-mode {
+  --sci-field-bg: #ffffff;
+  --sci-field-border: #c3ccd8;
+  --sci-field-border-hover: #94a3b8;
+  --sci-table-head: #f1f4f8;
+  --sci-table-rule: #e3e8ef;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06);
+  --shadow-md: 0 2px 8px rgba(15, 23, 42, .08);
+}
+
+/* Numbers everywhere line up in columns */
+body { font-variant-numeric: tabular-nums; }
+
+/* ── Text, number and search fields ─────────────────────────────────────── */
+:is(#page-content, .comfort-panel, .pk-help-pop, .pk-menu-pop)
+  :is(input:is([type=text], [type=number], [type=search], [type=email], [type=url], :not([type])), textarea):not(#editor-textarea):not(.sci-skip) {
+  border: 1px solid var(--sci-field-border) !important;
+  border-radius: var(--sci-r) !important;
+  background-color: var(--sci-field-bg) !important;
+  color: var(--sci-field-text) !important;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, .12) !important;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+:is(#page-content, .comfort-panel) input[type=number]:not(.sci-skip) {
+  font-family: var(--sci-num-font) !important;
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.01em;
+}
+:is(#page-content, .comfort-panel) input::placeholder,
+:is(#page-content, .comfort-panel) textarea::placeholder { color: var(--text-dim); opacity: .55; font-style: normal; }
+
+/* ── Drop-downs: flat field with a drawn caret ───────────────────────────── */
+:is(#page-content, .comfort-panel) select:not([multiple]):not(.sci-skip) {
+  -webkit-appearance: none; appearance: none;
+  border: 1px solid var(--sci-field-border) !important;
+  border-radius: var(--sci-r) !important;
+  background-color: var(--sci-field-bg) !important;
+  color: var(--sci-field-text) !important;
+  padding-right: 24px !important;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-dim) 50%),
+    linear-gradient(135deg, var(--text-dim) 50%, transparent 50%),
+    linear-gradient(to right, var(--sci-field-border), var(--sci-field-border)) !important;
+  background-position: calc(100% - 12px) 52%, calc(100% - 8px) 52%, calc(100% - 20px) 50% !important;
+  background-size: 4px 4px, 4px 4px, 1px 55% !important;
+  background-repeat: no-repeat !important;
+  font: 500 12px/1.3 var(--font-ui) !important;
+  min-height: 28px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+:is(#page-content, .comfort-panel) select option { background: var(--bg-panel); color: var(--text); }
+
+/* Hover, focus and disabled states shared by fields and drop-downs */
+:is(#page-content, .comfort-panel) :is(input:is([type=text], [type=number], [type=search], :not([type])), textarea, select):not(#editor-textarea):not(.sci-skip):hover:not(:disabled):not(:focus) {
+  border-color: var(--sci-field-border-hover) !important;
+}
+:is(#page-content, .comfort-panel, .pk-help-pop) :is(input:is([type=text], [type=number], [type=search], :not([type])), textarea, select):not(#editor-textarea):not(.sci-skip):focus {
+  outline: none !important;
+  border-color: var(--accent) !important;
+  box-shadow: var(--sci-ring) !important;
+}
+:is(#page-content, .comfort-panel) :is(input:is([type=text], [type=number], [type=search], :not([type])), textarea, select):not(.sci-skip):disabled {
+  border-style: dashed !important;
+  opacity: .55;
+  cursor: not-allowed;
+}
+/* Invalid entries are marked the way a lab form would mark them */
+:is(#page-content, .comfort-panel) input[type=number]:not(.sci-skip):invalid { border-color: var(--danger) !important; }
+
+/* ── Check boxes and radio buttons ──────────────────────────────────────── */
+:is(#page-content, .comfort-panel) input:is([type=checkbox], [type=radio]):not(.sci-skip) {
+  accent-color: var(--accent);
+  width: 14px; height: 14px;
+  cursor: pointer;
+  vertical-align: -2px;
+}
+
+/* ── Sliders: hairline track with a small square thumb ──────────────────── */
+:is(#page-content, .comfort-panel) input[type=range]:not(.sci-skip) {
+  -webkit-appearance: none; appearance: none;
+  height: 16px; background: transparent; cursor: pointer;
+  accent-color: var(--accent);
+}
+:is(#page-content, .comfort-panel) input[type=range]:not(.sci-skip)::-webkit-slider-runnable-track {
+  height: 2px; border-radius: 1px;
+  background: linear-gradient(to right, var(--sci-field-border), var(--sci-field-border));
+}
+:is(#page-content, .comfort-panel) input[type=range]:not(.sci-skip)::-moz-range-track { height: 2px; border-radius: 1px; background: var(--sci-field-border); }
+:is(#page-content, .comfort-panel) input[type=range]:not(.sci-skip)::-moz-range-progress { height: 2px; background: var(--accent); }
+:is(#page-content, .comfort-panel) input[type=range]:not(.sci-skip)::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 10px; height: 14px; margin-top: -6px;
+  border: 1px solid var(--accent); border-radius: 2px;
+  background: var(--sci-field-bg);
+  box-shadow: 0 0 0 2px var(--bg-panel);
+}
+:is(#page-content, .comfort-panel) input[type=range]:not(.sci-skip)::-moz-range-thumb {
+  width: 10px; height: 14px; border: 1px solid var(--accent); border-radius: 2px; background: var(--sci-field-bg);
+}
+:is(#page-content, .comfort-panel) input[type=range]:not(.sci-skip):focus-visible { outline: none; }
+:is(#page-content, .comfort-panel) input[type=range]:not(.sci-skip):focus-visible::-webkit-slider-thumb { box-shadow: var(--sci-ring); }
+
+/* ── Colour wells: square swatch with a fine rule ───────────────────────── */
+:is(#page-content, .comfort-panel) input[type=color]:not(.sci-skip) {
+  border: 1px solid var(--sci-field-border) !important;
+  border-radius: var(--sci-r) !important;
+  padding: 2px !important;
+  background: var(--sci-field-bg) !important;
+  cursor: pointer;
+}
+:is(#page-content, .comfort-panel) input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+:is(#page-content, .comfort-panel) input[type=color]::-webkit-color-swatch { border: 0; border-radius: 1px; }
+
+/* ── Value read-outs next to sliders ────────────────────────────────────── */
+#page-content output { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ── Data tables: hairline rules, ruled header, monospaced numbers ──────── */
+#page-content table { border-collapse: collapse; font-variant-numeric: tabular-nums slashed-zero; }
+#page-content table th {
+  background: var(--sci-table-head);
+  font-weight: 600; letter-spacing: .04em;
+  border-bottom: 1px solid var(--border-hi) !important;
+}
+#page-content table td { border-color: var(--sci-table-rule); }
+#page-content table tbody tr:hover > td { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+
+/* ── Buttons: squarer corners, crisp edges ──────────────────────────────── */
+:is(#page-content, .comfort-panel) :is(button, .btn, label.btn):not(.sci-skip):not(.pk-help-btn):not([class*="swatch"]):not([class*="theme-toggle"]):not(.ist-thumb-x) {
+  border-radius: min(var(--sci-r), 4px);
+}
+.pk-menu .pk-menu-btn, .pk-menu-pop { border-radius: 4px; }
+.pk-menu-pop > .pk-menu-item { border-radius: 3px; }
+
+/* ── Keyboard focus is always visible ───────────────────────────────────── */
+:is(#page-content, .sidebar, .topbar, .comfort-panel) :is(button, a, [tabindex]):focus-visible {
+  outline: 1.5px solid var(--accent) !important;
+  outline-offset: 1px;
+}

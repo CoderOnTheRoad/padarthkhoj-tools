@@ -1,0 +1,20 @@
+{
+  "source": "NIST/ITL Statistical Reference Datasets (StRD), Nonlinear Regression, https://www.itl.nist.gov/div898/strd/nls/nls_main.shtml",
+  "note": "Certified values are given to 11 significant figures. Both NIST starting points are fitted.",
+  "datasets": [
+    {
+      "name": "Misra1a", "difficulty": "lower", "model": "b1*(1-exp(-b2*x))",
+      "starts": [[500, 0.0001], [250, 0.0005]],
+      "certified": { "params": [238.94212918, 0.00055015643181], "sd": [2.7070075241, 7.2668688436e-06], "rss": 0.12455138894 },
+      "x": [77.6, 114.9, 141.1, 190.8, 239.9, 289.0, 332.8, 378.4, 434.8, 477.3, 536.8, 593.1, 689.1, 760.0],
+      "y": [10.07, 14.73, 17.94, 23.93, 29.61, 35.18, 40.02, 44.82, 50.76, 55.05, 61.01, 66.40, 75.47, 81.78]
+    },
+    {
+      "name": "DanWood", "difficulty": "lower", "model": "b1*x^b2",
+      "starts": [[1, 5], [0.7, 4]],
+      "certified": { "params": [0.76886226176, 3.8604055871], "sd": [0.01828197386, 0.051726610913], "rss": 0.0043173084083 },
+      "x": [1.309, 1.471, 1.490, 1.565, 1.611, 1.680],
+      "y": [2.138, 3.421, 3.597, 4.340, 4.882, 5.660]
+    }
+  ]
+}

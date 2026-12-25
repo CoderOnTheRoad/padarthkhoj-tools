@@ -1,33 +1,96 @@
+import { paletteColours } from './figurePalettes.js';
 // ═══════════════════════════════════════════════════════════════════════════════
 // Free Energy Plotter — Data Parser & Processor
 // ═══════════════════════════════════════════════════════════════════════════════
 
+/** Column names understood in a header row (case and spaces ignored). */
+const COLUMN_NAMES = {
+  branch:    /^(step|branch|x|index|n|no|position|pos|stepno|stepnumber|reactioncoordinate|rc)$/,
+  subBranch: /^(path|subbranch|sb|route|pathway|series|name|catalyst|system)$/,
+  energy:    /^(energy|g|dg|deltag|δg|Δg|e|ev|freeenergy|ge|gev|energyev|freeenergyev|dgev)$/,
+  label:     /^(label|state|species|intermediate|adsorbate|text|statelabel|statename)$/,
+  electrons: /^(electrons?|ne|nelectrons|electroncount|pairs|he|h\+\/e|h\+e)$/,
+};
+const norm = h => String(h).toLowerCase().replace(/[\s_\-()[\]]/g, '').replace(/^Δg/i, 'dg');
+
+function splitLine(line) {
+  // Commas, semicolons or tabs: split only on those, so labels may contain spaces ("CO2 + *").
+  if (/[,;\t]/.test(line)) {
+    const out = []; let cur = '', q = false;
+    for (const ch of line) {
+      if (ch === '"') { q = !q; continue; }
+      if (!q && /[,;\t]/.test(ch)) { out.push(cur.trim()); cur = ''; continue; }
+      cur += ch;
+    }
+    out.push(cur.trim());
+    return { parts: out, delimited: true };
+  }
+  return { parts: line.split(/\s+/).filter(Boolean), delimited: false };
+}
+
 /**
- * Parse a 3-column text/CSV into rows [{branch, subBranch, energy}].
- * Accepts comma, tab, semicolon, or whitespace delimiters.
- * Strips comment lines (#) and auto-detects header rows.
+ * Parse free-energy data into rows [{branch, subBranch, energy, label?, electrons?}].
+ *
+ *   step, path, energy [, label [, electrons]]      (comma, tab, semicolon or spaces)
+ *
+ * • A header row with names (step/path/energy/label/electrons, in any order) is recognised;
+ *   without a header the columns are step, path, energy, label, electrons.
+ * • With spaces as the separator, everything after the energy is the label.
+ * • Lines starting with # are comments.
  */
 export function parseCSV(text) {
   const rows = [];
-  for (const raw of text.split('\n')) {
+  let cols = null;            // column index for each field, from a header row
+  for (const raw of String(text).split(/\r?\n/)) {
     const line = raw.trim();
     if (!line || line.startsWith('#')) continue;
+    const { parts, delimited } = splitLine(line);
+    if (parts.length < 3 && !cols) continue;
 
-    // Split on comma / tab / semicolon / multiple spaces
-    const parts = line.split(/[,;\t]+|\s{2,}|\s+/).map(p => p.trim()).filter(Boolean);
-    if (parts.length < 3) continue;
-
-    // Skip header rows
-    if (isNaN(Number(parts[0]))) continue;
-
-    const branch    = parseInt(parts[0]);
-    const subBranch = String(parts[1]).trim();
-    const energy    = parseFloat(parts[2]);
-
+    // Header row: the first field is not a number
+    if (isNaN(Number(parts[0])) && !cols) {
+      const found = {};
+      parts.forEach((h, i) => {
+        const k = norm(h);
+        for (const [field, re] of Object.entries(COLUMN_NAMES)) if (found[field] === undefined && re.test(k)) { found[field] = i; break; }
+      });
+      if (found.branch !== undefined && found.energy !== undefined) {
+        // An unrecognised name in the second column is still the path, as in three-column files
+        if (found.subBranch === undefined && parts.length >= 3 && !Object.values(found).includes(1)) found.subBranch = 1;
+        cols = found;
+      }
+      continue;
+    }
+    const c = cols || { branch: 0, subBranch: 1, energy: 2, label: 3, electrons: 4 };
+    if (isNaN(Number(parts[c.branch]))) continue;
+    const branch = parseInt(parts[c.branch]);
+    const subBranch = c.subBranch !== undefined ? String(parts[c.subBranch] ?? '').trim() : 'main';
+    const energy = parseFloat(parts[c.energy]);
     if (isNaN(branch) || !subBranch || isNaN(energy)) continue;
-    rows.push({ branch, subBranch, energy });
+    const row = { branch, subBranch, energy };
+
+    let label = c.label !== undefined ? parts[c.label] : undefined;
+    let electrons = c.electrons !== undefined ? parts[c.electrons] : undefined;
+    if (!cols && !delimited && parts.length > 3) {
+      // Spaces as separator: a trailing whole number after a label is the electron count
+      const rest = parts.slice(3);
+      if (rest.length > 1 && /^\d+$/.test(rest[rest.length - 1])) { electrons = rest.pop(); }
+      else electrons = undefined;
+      label = rest.join(' ');
+    }
+    if (label !== undefined && String(label).trim() !== '') row.label = String(label).trim();
+    if (electrons !== undefined && String(electrons).trim() !== '' && !isNaN(Number(electrons))) row.electrons = Number(electrons);
+    rows.push(row);
   }
   return rows;
+}
+
+/** Rows back to text that parseCSV reads (tab-separated, header included when labels are present). */
+export function rowsToText(rows) {
+  const withLabels = rows.some(r => r.label), withE = rows.some(r => r.electrons != null);
+  const head = ['step', 'path', 'energy', ...(withLabels || withE ? ['label'] : []), ...(withE ? ['electrons'] : [])];
+  const body = rows.map(r => [r.branch, r.subBranch, r.energy, ...(withLabels || withE ? [r.label ?? ''] : []), ...(withE ? [r.electrons ?? ''] : [])].join('\t'));
+  return [head.join('\t'), ...body].join('\n');
 }
 
 /**
@@ -91,8 +154,4 @@ export function niceInterval(range, targetCount = 5) {
 /**
  * Default auto-color palette (publication-friendly).
  */
-export const PALETTE = [
-  '#4f87ff', '#ff6b6b', '#51cf66', '#ffd43b',
-  '#cc5de8', '#ff922b', '#20c997', '#f06595',
-  '#74c0fc', '#a9e34b', '#e599f7', '#ffa94d',
-];
+export const PALETTE = paletteColours('scientific');

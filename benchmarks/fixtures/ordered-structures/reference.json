@@ -1,0 +1,381 @@
+{
+ "generator": "pymatgen 2026.10.24 StructureMatcher",
+ "cases": [
+  {
+   "file": "CuAu_fcc.cif",
+   "supercell": [
+    1,
+    1,
+    1
+   ],
+   "ways": 6,
+   "distinct": 1,
+   "multiplicities": [
+    6
+   ]
+  },
+  {
+   "file": "CuAu_fcc.cif",
+   "supercell": [
+    2,
+    1,
+    1
+   ],
+   "ways": 70,
+   "distinct": 7,
+   "multiplicities": [
+    4,
+    4,
+    6,
+    8,
+    8,
+    8,
+    32
+   ]
+  },
+  {
+   "file": "CuAu_fcc.cif",
+   "supercell": [
+    3,
+    1,
+    1
+   ],
+   "ways": 924,
+   "distinct": 33,
+   "multiplicities": [
+    6,
+    6,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48
+   ]
+  },
+  {
+   "file": "CuAu_fcc.cif",
+   "supercell": [
+    1,
+    2,
+    1
+   ],
+   "ways": 70,
+   "distinct": 7,
+   "multiplicities": [
+    4,
+    4,
+    6,
+    8,
+    8,
+    8,
+    32
+   ]
+  },
+  {
+   "file": "Cu3Au_fcc.cif",
+   "supercell": [
+    1,
+    1,
+    1
+   ],
+   "ways": 4,
+   "distinct": 1,
+   "multiplicities": [
+    4
+   ]
+  },
+  {
+   "file": "Cu3Au_fcc.cif",
+   "supercell": [
+    2,
+    1,
+    1
+   ],
+   "ways": 28,
+   "distinct": 4,
+   "multiplicities": [
+    4,
+    4,
+    4,
+    16
+   ]
+  },
+  {
+   "file": "Cu3Au_fcc.cif",
+   "supercell": [
+    3,
+    1,
+    1
+   ],
+   "ways": 220,
+   "distinct": 9,
+   "multiplicities": [
+    4,
+    12,
+    12,
+    24,
+    24,
+    24,
+    24,
+    48,
+    48
+   ]
+  },
+  {
+   "file": "FeCr_bcc.cif",
+   "supercell": [
+    1,
+    1,
+    1
+   ],
+   "ways": 2,
+   "distinct": 1,
+   "multiplicities": [
+    2
+   ]
+  },
+  {
+   "file": "FeCr_bcc.cif",
+   "supercell": [
+    2,
+    1,
+    1
+   ],
+   "ways": 6,
+   "distinct": 2,
+   "multiplicities": [
+    2,
+    4
+   ]
+  },
+  {
+   "file": "FeCr_bcc.cif",
+   "supercell": [
+    2,
+    2,
+    1
+   ],
+   "ways": 70,
+   "distinct": 6,
+   "multiplicities": [
+    2,
+    4,
+    8,
+    8,
+    16,
+    32
+   ]
+  },
+  {
+   "file": "FeCr_bcc.cif",
+   "supercell": [
+    3,
+    1,
+    1
+   ],
+   "ways": 20,
+   "distinct": 3,
+   "multiplicities": [
+    2,
+    6,
+    12
+   ]
+  },
+  {
+   "file": "NaCl_vacancy.cif",
+   "supercell": [
+    1,
+    1,
+    1
+   ],
+   "ways": 4,
+   "distinct": 1,
+   "multiplicities": [
+    4
+   ]
+  },
+  {
+   "file": "NaCl_vacancy.cif",
+   "supercell": [
+    2,
+    1,
+    1
+   ],
+   "ways": 28,
+   "distinct": 4,
+   "multiplicities": [
+    4,
+    4,
+    4,
+    16
+   ]
+  },
+  {
+   "file": "TiO2_rutile_vacancy.cif",
+   "supercell": [
+    1,
+    1,
+    1
+   ],
+   "ways": 4,
+   "distinct": 1,
+   "multiplicities": [
+    4
+   ]
+  },
+  {
+   "file": "TiO2_rutile_vacancy.cif",
+   "supercell": [
+    1,
+    1,
+    2
+   ],
+   "ways": 28,
+   "distinct": 4,
+   "multiplicities": [
+    4,
+    4,
+    4,
+    16
+   ]
+  },
+  {
+   "file": "TiO2_rutile_vacancy.cif",
+   "supercell": [
+    2,
+    1,
+    1
+   ],
+   "ways": 28,
+   "distinct": 6,
+   "multiplicities": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    8
+   ]
+  },
+  {
+   "file": "ZnMgO_wurtzite.cif",
+   "supercell": [
+    1,
+    1,
+    1
+   ],
+   "ways": 2,
+   "distinct": 1,
+   "multiplicities": [
+    2
+   ]
+  },
+  {
+   "file": "ZnMgO_wurtzite.cif",
+   "supercell": [
+    2,
+    1,
+    1
+   ],
+   "ways": 6,
+   "distinct": 3,
+   "multiplicities": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "file": "ZnMgO_wurtzite.cif",
+   "supercell": [
+    2,
+    2,
+    1
+   ],
+   "ways": 70,
+   "distinct": 6,
+   "multiplicities": [
+    2,
+    6,
+    6,
+    8,
+    24,
+    24
+   ]
+  },
+  {
+   "file": "ternary_fcc.cif",
+   "supercell": [
+    1,
+    1,
+    1
+   ],
+   "ways": 12,
+   "distinct": 1,
+   "multiplicities": [
+    12
+   ]
+  },
+  {
+   "file": "ternary_fcc.cif",
+   "supercell": [
+    2,
+    1,
+    1
+   ],
+   "ways": 420,
+   "distinct": 23,
+   "multiplicities": [
+    4,
+    4,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    12,
+    16,
+    16,
+    16,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+   ]
+  }
+ ]
+}
