@@ -581,3 +581,20 @@ table td { font-variant-numeric: tabular-nums; }
 .sticky-actions .pdos-actions,.sticky-actions .sdp-toolbar,.sticky-actions .omc-toolbar,.sticky-actions .im-actions,.sticky-actions .ec-actions,.sticky-actions .fep-toolbar{position:sticky;z-index:15;background:var(--bg-panel)}.sticky-actions .pdos-actions,.sticky-actions .im-actions,.sticky-actions .ec-actions{bottom:0}.sticky-actions .sdp-toolbar,.sticky-actions .omc-toolbar,.sticky-actions .fep-toolbar{top:0}
 
 @media(max-width:640px){.comfort-body{grid-template-columns:1fr}.comfort-body .comfort-check{grid-column:1}.typography-settings{grid-column:1}.typography-grid{grid-template-columns:1fr 1fr}.typography-settings>.comfort-check{align-items:flex-start;flex-wrap:wrap}.typography-settings>.comfort-check small{width:100%;margin-left:24px}.comfort-panel>footer{flex-wrap:wrap}.appearance-controls{gap:3px}.theme-toggle{width:30px}}
+
+/* Frame the artwork inside the supplied image's white margins. */
+.padarthkhoj-logo-window {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1150 / 550;
+  overflow: hidden;
+}
+.padarthkhoj-logo-window .lab-logo-image {
+  position: absolute;
+  width: 173.826087%;
+  max-width: none;
+  height: auto;
+  left: -29.565217%;
+  top: -81.818182%;
+}
