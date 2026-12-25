@@ -1,3 +1,4 @@
+import { paperCardHTML, bindPaperButtons } from '../lib/paper.js';
 import { escapeHTML } from '../lib/html.js';
 import '../styles/home.css';
 
@@ -30,6 +31,7 @@ export class HomePage {
         <p>Prepare structures and calculation files, analyse supported outputs, and create figures. Each guide shows what to supply and what you can export.</p>
         <p class="home-scope">Files are processed in your browser. Run DFT and density partitioning externally, verify scientific settings, and download your work before refreshing or closing the page.</p>
       </header>
+      ${paperCardHTML()}
       ${groups.map(group=>`<section class="home-group" aria-label="${escapeHTML(group)}"><h2>${escapeHTML(group)}</h2><div class="home-tool-grid">
         ${TOOL_GUIDES.filter(tool=>tool.group===group).map(tool=>`<article class="home-tool-card">
           <h3>${escapeHTML(tool.title)}</h3>
@@ -39,6 +41,7 @@ export class HomePage {
         </article>`).join('')}
       </div></section>`).join('')}
     </div>`;
+    bindPaperButtons(this.container);
     this.container.querySelectorAll('[data-open-tool]').forEach(button=>{
       button.addEventListener('click',()=>this.navigate(button.dataset.openTool));
     });

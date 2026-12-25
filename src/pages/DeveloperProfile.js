@@ -1,3 +1,6 @@
+import { paperCardHTML, bindPaperButtons } from '../lib/paper.js';
+import '../styles/home.css';
+
 export class DeveloperProfilePage {
   constructor(container) {
     this.container = container;
@@ -66,6 +69,11 @@ export class DeveloperProfilePage {
             <div class="developer-skill-cloud" aria-label="Research and technical interests">
               <span>Machine Learning</span><span>Python</span><span>Artificial Intelligence</span><span>AI-driven materials discovery</span><span>Materials informatics</span><span>Scientific data pipelines</span><span>Density functional theory</span><span>Quantum ESPRESSO</span><span>Computational electrocatalysis</span><span>Electronic structure</span>
             </div>
+          </article>
+          <article class="developer-card">
+            <span class="developer-card-index">04</span>
+            <h2>Article on Padarthkhoj Tools</h2>
+            ${paperCardHTML()}
           </article>
         </section>
 
@@ -162,6 +170,7 @@ export class DeveloperProfilePage {
         </div>
        </div>
       </div>`;
+    bindPaperButtons(this.container);
   }
 
   destroy() {

@@ -1,5 +1,7 @@
 # Padarthkhoj Tools
 
+Article accepted in ACS Applied Energy Materials. DOI: 10.1021/acsaem.6c03654. See [Citation](#citation).
+
 Padarthkhoj Tools is a browser-based computational materials-science workbench from EMat-AI Lab. It combines crystal editing and visualization, preset and custom reaction-pathway construction, Quantum ESPRESSO input/output workflows, QE and VASP Bader-charge analysis, QE and VASP projected density-of-states analysis, DOS plotting, orbital metrics, vibrational thermochemistry, and free-energy diagrams.
 
 The application is a static, client-side SPA built with vanilla JavaScript, Vite, Three.js, and JSZip. Uploaded scientific files remain in the browser; no backend is required.
@@ -37,7 +39,19 @@ Uploaded structures and result files are processed locally in the browser. The s
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](./CITATION.cff). Until a software DOI or associated article is available, cite the repository and the exact release or commit used in the calculation workflow.
+Please cite the article below and give the software version or commit used. Citation metadata is provided in [`CITATION.cff`](./CITATION.cff).
+
+Ghosh, S.; Jadhav, O.; Thapa, R. Padarthkhoj Tools: Platform-Independent Web-Based, Plugin for AI/ML-Assisted Pipeline in Material Discovery. ACS Appl. Energy Mater., in press. DOI: 10.1021/acsaem.6c03654
+
+```bibtex
+@article{ghosh_padarthkhoj_tools,
+  author  = {Ghosh, Sourav and Jadhav, Om and Thapa, Ranjit},
+  title   = {Padarthkhoj Tools: Platform-Independent Web-Based, Plugin for {AI/ML}-Assisted Pipeline in Material Discovery},
+  journal = {ACS Applied Energy Materials},
+  note    = {in press},
+  doi     = {10.1021/acsaem.6c03654}
+}
+```
 
 ## Verification
 

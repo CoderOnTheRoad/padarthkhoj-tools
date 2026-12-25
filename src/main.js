@@ -1,3 +1,5 @@
+import { paperCardHTML, bindPaperButtons, citationText } from './lib/paper.js';
+import { escapeHTML } from './lib/html.js';
 import { HomePage } from './pages/Home.js';
 import { CifEditorPage } from './pages/CifEditor.js';
 import { InputEditorPage } from './pages/InputEditor.js';
@@ -184,6 +186,22 @@ function setupStatusbar() {
     </span>
     <span class="status-item" id="global-status">Quantum ESPRESSO Workflow Tool — v1.0.0</span>
   `;
+  const citeButton = document.createElement('button');
+  citeButton.type = 'button';
+  citeButton.className = 'paper-cite-button';
+  citeButton.textContent = 'Cite';
+  citeButton.setAttribute('aria-haspopup', 'dialog');
+  bar.appendChild(citeButton);
+  const dialog = document.createElement('dialog');
+  dialog.className = 'paper-dialog';
+  dialog.setAttribute('aria-label', 'Cite Padarthkhoj Tools');
+  dialog.innerHTML = `<form method="dialog"><button class="btn paper-close" aria-label="Close citation window">Close</button></form>
+    ${paperCardHTML()}
+    <p class="paper-full-citation">${escapeHTML(citationText())}</p>
+    <p>Please also give the version you used (v1.0.0).</p>`;
+  document.body.appendChild(dialog);
+  bindPaperButtons(dialog);
+  citeButton.addEventListener('click', () => dialog.showModal());
   document.querySelector('.main-area').appendChild(bar);
 }
 

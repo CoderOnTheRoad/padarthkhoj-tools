@@ -13,3 +13,20 @@
 .home-tool-card strong { display:block; color:var(--text); font-size:.8rem; margin-bottom:3px; }
 .home-tool-card button { align-self:flex-start; margin-top:auto; }
 .home-tool-card button:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+
+.paper-card { padding:clamp(16px,3vw,24px); margin-bottom:30px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-panel); color:var(--text); min-width:0; overflow-wrap:anywhere; }
+.paper-card h2 { font-size:1.1rem; line-height:1.5; margin:10px 0; }
+.paper-card p { color:var(--text-mid); line-height:1.6; margin:8px 0; }
+.paper-card .paper-status { color:var(--accent); }
+.paper-card a { color:var(--accent); }
+.paper-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.paper-copy-status:empty { display:none; }
+.paper-card .paper-copy-status { color:var(--text-dim); }
+.paper-card button:focus-visible, .paper-cite-button:focus-visible, .paper-dialog button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.paper-cite-button { color:var(--text); background:var(--bg-panel); border:1px solid var(--border); border-radius:var(--radius); padding:2px 10px; cursor:pointer; flex-shrink:0; }
+.paper-dialog { box-sizing:border-box; width:min(680px,calc(100vw - 24px)); max-height:calc(100dvh - 32px); overflow:auto; margin:auto; padding:20px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg-panel); color:var(--text); }
+.paper-dialog::backdrop { background:rgb(0 0 0 / .6); }
+.paper-dialog form { display:flex; justify-content:flex-end; margin-bottom:12px; }
+.paper-dialog .paper-card { margin-bottom:16px; }
+.paper-dialog > p { line-height:1.6; overflow-wrap:anywhere; margin-top:12px; }
+.developer-card .paper-card { margin:16px 0 0; }
