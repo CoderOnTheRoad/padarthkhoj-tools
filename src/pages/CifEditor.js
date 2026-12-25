@@ -1,5 +1,5 @@
 import { ThreeViewer } from '../components/ThreeViewer.js';
-import { parseCIF, exportCIF } from '../lib/cifParser.js';
+import { parseCIF, exportCIF, markCIFAsP1 } from '../lib/cifParser.js';
 import { ELEMENTS, ELEM_KEYS } from '../data/elements.js';
 import { escapeHTML } from '../lib/html.js';
 
@@ -252,7 +252,9 @@ export class CifEditorPage {
   _loadFile(file) {
     const reader = new FileReader();
     reader.onload = ev => {
-      const parsed = parseCIF(ev.target.result);
+      let parsed;
+      try { parsed = parseCIF(ev.target.result); }
+      catch (error) { alert(error.message); return; }
       if (!parsed) { alert('Could not parse CIF. Please check the file.'); return; }
       this.appState.cifData = parsed;
       this.appState.cifText = ev.target.result;
@@ -348,6 +350,7 @@ export class CifEditorPage {
       this.appState.cifData.atoms.splice(idx, 1);
     });
     
+    markCIFAsP1(this.appState.cifData);
     this.appState.selectedAtoms = [];
     this.viewer.buildStructure(this.appState.cifData);
     this._updateCellInfo();
@@ -384,6 +387,7 @@ export class CifEditorPage {
           atom.sym = this.pendingElem;
           atom.label = this.pendingElem;
         });
+        markCIFAsP1(this.appState.cifData);
         
         this.viewer.buildStructure(this.appState.cifData);
         this._buildAtomList();

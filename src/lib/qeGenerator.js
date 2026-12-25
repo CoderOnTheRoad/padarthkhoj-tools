@@ -3,6 +3,7 @@ export { BAND_PATH_PRESETS, getSuggestedBandPath } from './bandPaths.js';
 import { getAtomicMass } from '../data/elements.js';
 import { getPseudosForElement } from '../data/pseudos.js';
 import { buildCellVectors, getIbravLabel } from './cifSymmetry.js';
+import { assertOrderedAtoms } from './cifValidation.js';
 
 export const PROTOCOLS = [
   {
@@ -127,6 +128,7 @@ function isMetal(sym) {
  */
 export function generateQEInput(protocol, cifData, params = {}) {
   const { cell, atoms } = cifData;
+  assertOrderedAtoms(atoms);
   const sym = cifData.symmetry || null;
 
   const uniqueElems = [...new Set(atoms.map(a => a.sym))];

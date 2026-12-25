@@ -369,7 +369,7 @@ export class VisMultiCifGeneratorPage {
     }
 
     const withSubs = [...substitutions.values()].filter(s => s.length > 0).length;
-    if (meta) meta.textContent = `${withSubs} configured`;
+    if (meta) meta.textContent = `${withSubs} configured · Selected sites only · P1 export`;
 
     body.innerHTML = selectedOrder.map((idx, ord) => {
       const a    = parsed.atoms[idx];
