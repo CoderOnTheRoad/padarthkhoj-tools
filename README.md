@@ -2,7 +2,7 @@
 
 Article accepted in ACS Applied Energy Materials. DOI: 10.1021/acsaem.6c03654. See [Citation](#citation).
 
-Padarthkhoj Tools is a browser-based computational materials-science workbench from EMat-AI Lab. It combines crystal editing and visualization, preset and custom reaction-pathway construction, Quantum ESPRESSO input/output workflows, QE and VASP Bader-charge analysis, QE and VASP projected density-of-states analysis, DOS plotting, orbital metrics, vibrational thermochemistry, and free-energy diagrams.
+Padarthkhoj Tools is a browser-based computational materials-science workbench from Padarthkhoj Lab. It combines crystal editing and visualization, preset and custom reaction-pathway construction, Quantum ESPRESSO input/output workflows, QE and VASP Bader-charge analysis, QE and VASP projected density-of-states analysis, DOS plotting, orbital metrics, vibrational thermochemistry, and free-energy diagrams.
 
 The application is a static, client-side SPA built with vanilla JavaScript, Vite, Three.js, and JSZip. Uploaded scientific files remain in the browser; no backend is required.
 
