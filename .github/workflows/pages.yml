@@ -1,5 +1,7 @@
 name: Deploy GitHub Pages
 
+# Publishes both versions together: v1 from the branch "main", v2 from the branch "v2".
+# Runs on every push to main. After a push to v2: Actions > Deploy GitHub Pages > Run workflow (branch main).
 on:
   push:
     branches: [main]
@@ -16,19 +18,36 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: v1
+      - uses: actions/checkout@v4
+        with:
+          ref: v2
+          path: v2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            v1/package-lock.json
+            v2/package-lock.json
       - uses: actions/configure-pages@v5
-      - run: npm ci
-      - run: npm run check
+      - name: Test and build version 1
+        working-directory: v1
+        run: npm ci && npm run check
+      - name: Test and build version 2
+        working-directory: v2
+        run: npm ci && npm run check
+      - name: Put the website together
+        run: node v1/site/build-site.mjs v1 v2 _site
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
   deploy:
     needs: build

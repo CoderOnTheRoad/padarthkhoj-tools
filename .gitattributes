@@ -1,0 +1,4 @@
+# The start file for Windows needs Windows line endings.
+site/offline/*.bat text eol=crlf
+site/offline/*.command text eol=lf
+site/offline/*.sh text eol=lf

@@ -16,6 +16,8 @@ import { OrbitalMetricsCalculatorPage } from './pages/OrbitalMetricsCalculator.j
 import { ZpeTsCalculatorPage } from './pages/ZpeTsCalculator.js';
 import { DeveloperProfilePage } from './pages/DeveloperProfile.js';
 import { bindReviewerExample } from './lib/reviewerExamples.js';
+import { bindVersionMenu, versionMenuHTML } from './lib/versionMenu.js';
+import './styles/versionMenu.css';
 
 // ─── Global App State ─────────────────────────────────────────────────────────
 const appState = {
@@ -192,6 +194,8 @@ function setupStatusbar() {
   citeButton.textContent = 'Cite';
   citeButton.setAttribute('aria-haspopup', 'dialog');
   bar.appendChild(citeButton);
+  bar.insertAdjacentHTML('beforeend', versionMenuHTML());
+  bindVersionMenu(bar);
   const dialog = document.createElement('dialog');
   dialog.className = 'paper-dialog';
   dialog.setAttribute('aria-label', 'Cite Padarthkhoj Tools');

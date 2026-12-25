@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../v2/padarthkhoj-symbol.png" type="image/png">
+  <title>Versions and downloads — Padarthkhoj Tools</title>
+  <meta name="description" content="Open or download each version of Padarthkhoj Tools.">
+  <style>
+    :root { color-scheme: light dark; --bg:#eef3f6; --panel:#fbfcfd; --line:#cfdae2; --text:#17222d; --dim:#4d5f6f; --accent:#315b7d; --on-accent:#fff; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0b1118; --panel:#111923; --line:#2a3947; --text:#eef3f7; --dim:#a5b4c1; --accent:#63a1c6; --on-accent:#0b1118; } .logo { padding: 16px 18px; border-radius: 12px; background: #fff; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 1000px; margin: 0 auto; padding: 48px 20px 40px; }
+    .logo { display: block; width: min(100%, 420px); height: auto; margin-bottom: 28px; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; }
+    h2 { margin: 0; font-size: 1.4rem; line-height: 1.3; }
+    p { margin: 0; } a { color: var(--accent); }
+    .lead { margin-top: 10px; max-width: 42em; color: var(--dim); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; margin: 32px 0 44px; }
+    .card { display: flex; flex-direction: column; gap: 12px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+    .meta { font-size: .9rem; color: var(--dim); }
+    ul { margin: 0; padding-left: 1.2em; } li { margin: 4px 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 8px; }
+    .btn { display: inline-block; padding: 9px 16px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-weight: 600; font-size: .95rem; text-decoration: none; }
+    .btn.main { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+    .btn:hover { filter: brightness(1.08); border-color: var(--accent); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    section + section { margin-top: 36px; } section > p, section > ol { margin-top: 10px; max-width: 46em; }
+    ol { padding-left: 1.3em; } code { font: .92em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+    footer { margin-top: 44px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--dim); font-size: .9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <img class="logo" src="../v2/padarthkhoj-logo.webp" width="1128" height="524" alt="Padarthkhoj: AI-DFT Platform for Materials Discovery">
+  <h1>Versions and downloads</h1>
+  <p class="lead">Padarthkhoj Tools runs in your browser. Choose a version to open it here, or download it for your computer.</p>
+
+  <div class="cards">
+    <article class="card">
+      <div><h2>Version {{v2.number}}</h2><p class="meta">Newest version. {{v2.date}}</p></div>
+      <ul>
+        <li>New tools: Surface &amp; Molecule Builder, Structure Gallery, Structure Image Studio, Powder XRD Simulator, Data Plotter and Figure Maker</li>
+        <li>QE inputs with the full cell, more relaxation and SCF settings, and typed band paths</li>
+        <li>Ordered structures from partly occupied crystals</li>
+        <li>Undo and redo, project files and themes</li>
+      </ul>
+      <div class="actions"><a class="btn main" href="../v2/">Open version 2</a><a class="btn" href="../downloads/padarthkhoj-tools-v{{v2.number}}.zip" download>Download app ({{v2.size}})</a><a class="btn" href="https://github.com/CoderOnTheRoad/padarthkhoj-tools/archive/refs/tags/v{{v2.number}}.zip">Source code</a></div>
+    </article>
+    <article class="card">
+      <div><h2>Version {{v1.number}}</h2><p class="meta">The version described in the article. {{v1.date}}</p></div>
+      <ul>
+        <li>QE inputs from CIF files, and QE output reading</li>
+        <li>Crystal variants and reaction pathways</li>
+        <li>Bader charges, PDOS, DOS figures and orbital metrics</li>
+        <li>ZPE and TS, and free-energy diagrams</li>
+      </ul>
+      <div class="actions"><a class="btn main" href="../v1/">Open version 1</a><a class="btn" href="../downloads/padarthkhoj-tools-v{{v1.number}}.zip" download>Download app ({{v1.size}})</a><a class="btn" href="https://github.com/CoderOnTheRoad/padarthkhoj-tools/archive/refs/tags/v{{v1.number}}.zip">Source code</a></div>
+    </article>
+  </div>
+
+  <section>
+    <h2>Use the downloaded app</h2>
+    <ol>
+      <li>Unzip the file. You need Python 3 or Node.js on your computer.</li>
+      <li>On a Mac, open <code>start-mac.command</code>. On Windows, open <code>start-windows.bat</code>. On Linux, run <code>sh start-linux.sh</code>.</li>
+      <li>Your browser opens the app. Keep the small window open while you work.</li>
+    </ol>
+    <p>If your computer blocks the start file, <code>README.txt</code> in the zip gives the one command to type instead.</p>
+  </section>
+  <section>
+    <h2>Using both versions</h2>
+    <p>The versions work side by side, and each keeps its own settings. Open files are not carried over. When you report results, give the version you used.</p>
+  </section>
+  <section>
+    <h2>Cite this work</h2>
+    <p><strong>{{paperStatus}}</strong></p>
+    <p>{{citation}}</p>
+  </section>
+  <footer><a href="https://github.com/CoderOnTheRoad/padarthkhoj-tools">GitHub</a> · <a href="https://sites.google.com/view/ematailab/home">Padarthkhoj Lab</a> · Free software under the GNU GPL, version 3</footer>
+</main>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 Article accepted in ACS Applied Energy Materials. DOI: 10.1021/acsaem.6c03654. See [Citation](#citation).
 
+**This branch holds version 1.0.0.** Version 2.0.0 is on the branch [`v2`](https://github.com/CoderOnTheRoad/padarthkhoj-tools/tree/v2). Open or download either one: [Versions and downloads](https://coderontheroad.github.io/padarthkhoj-tools/versions/).
+
 Padarthkhoj Tools is a browser-based computational materials-science workbench from Padarthkhoj Lab. It combines crystal editing and visualization, preset and custom reaction-pathway construction, Quantum ESPRESSO input/output workflows, QE and VASP Bader-charge analysis, QE and VASP projected density-of-states analysis, DOS plotting, orbital metrics, vibrational thermochemistry, and free-energy diagrams.
 
 The application is a static, client-side SPA built with vanilla JavaScript, Vite, Three.js, and JSZip. Uploaded scientific files remain in the browser; no backend is required.
@@ -90,9 +92,16 @@ The deployable static application is written to `dist/`.
 
 ## GitHub Pages
 
-Once GitHub Pages is enabled and the deployment succeeds, the tools will be available at https://coderontheroad.github.io/padarthkhoj-tools/.
+The website holds both versions, each as its own app with its own saved settings:
 
-The `Deploy GitHub Pages` workflow checks, builds, and publishes the application on every push to `main`. In repository Settings → Pages, the deployment source must be **GitHub Actions**. The workflow can also be started manually from the Actions tab.
+| Address | What it opens |
+|---|---|
+| https://coderontheroad.github.io/padarthkhoj-tools/ | The default version (2.0.0) |
+| https://coderontheroad.github.io/padarthkhoj-tools/v1/ | Version 1.0.0 (branch `main`) |
+| https://coderontheroad.github.io/padarthkhoj-tools/v2/ | Version 2.0.0 (branch `v2`) |
+| https://coderontheroad.github.io/padarthkhoj-tools/versions/ | All versions and downloads |
+
+The `Deploy GitHub Pages` workflow on `main` tests and builds both branches and publishes them together with `site/build-site.mjs`; when a check fails, the published website stays as it is. It runs on every push to `main`. After a push to `v2`, start it by hand: Actions → Deploy GitHub Pages → Run workflow (branch `main`). In repository Settings → Pages, the deployment source must be **GitHub Actions**. The default version is one line in `site/index.html`.
 
 ## License
 
