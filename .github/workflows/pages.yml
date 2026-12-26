@@ -56,14 +56,10 @@ jobs:
         with:
           path: _site
 
-  # Unzips the downloads on a real Mac and a real Windows computer and opens the app with the start files.
-  start-files:
+  # Unzips the downloads on a real Windows computer and a real Mac and opens the app with the start files.
+  start-windows:
     needs: build
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -75,8 +71,29 @@ jobs:
           path: zips
       - run: node site/check-start-files.mjs zips
 
+  # GitHub sometimes has no free Mac and cancels this job after 15 minutes. Only a check that ran and failed stops publishing.
+  start-mac:
+    needs: build
+    runs-on: macos-15-intel
+    outputs:
+      broken: ${{ steps.broken.outputs.broken }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-zips
+          path: zips
+      - run: node site/check-start-files.mjs zips
+      - id: broken
+        if: failure()
+        run: echo "broken=true" >> "$GITHUB_OUTPUT"
+
   deploy:
-    needs: [build, start-files]
+    needs: [build, start-windows, start-mac]
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.start-windows.result == 'success' && needs.start-mac.outputs.broken != 'true' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
