@@ -511,9 +511,10 @@ body[data-group="qe"]     { --grp: var(--grp-qe, var(--accent)); }
 .pk-paper-row a { color: var(--accent); }
 .pk-paper-row button { height: 26px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--border-hi, var(--border)); background: transparent; color: var(--text); font-size: var(--fs-xs); cursor: pointer; }
 .pk-paper-row button:hover { background: var(--bg-hover); }
-.pk-paper-row button:focus-visible, .status-cite:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.status-cite { margin-right: 10px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
-.status-cite:hover { text-decoration: underline; }
+.pk-paper-row button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pk-cite-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 37px; }
+.pk-cite-btn span:first-child { color: var(--accent); font-size: 1.7em; line-height: 0; transform: translateY(.2em); }
+@media (max-width: 900px) { .pk-cite-label { display: none; } }
 .pk-cite { width: min(560px, calc(100vw - 32px)); margin: auto; padding: 18px 20px; border: 1px solid var(--border-hi, var(--border)); border-radius: 12px; background: var(--bg-panel); color: var(--text); }
 .pk-cite::backdrop { background: rgba(0, 0, 0, .5); }
 .pk-cite header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }

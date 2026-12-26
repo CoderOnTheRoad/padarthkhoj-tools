@@ -20,3 +20,9 @@ test('README.md and CITATION.cff hold the same details as the app', () => {
   for (const text of [PAPER.title, PAPER.journal, PAPER.doi, ...PAPER.authors.flat()]) assert.ok(article.includes(`"${text}"`), text);
   assert.equal(/status: in-press/.test(article), !PAPER.year); if (PAPER.year) assert.match(article, new RegExp(`year: ${PAPER.year}`));
 });
+test('the Cite button is first in the top bar, before the Assistant and Developer', () => {
+  const html = read('index.html'), bar = html.slice(html.indexOf('class="topbar-right"'), html.indexOf('</header>'));
+  assert.ok(bar.indexOf('id="cite-btn"') > 0 && bar.indexOf('id="cite-btn"') < bar.indexOf('id="developer-top-button"'));
+  assert.match(read('src/main.js'), /getElementById\('cite-btn'\)\?\.addEventListener\('click', openCite\)/);
+  assert.match(read('src/lib/assistant/assistantPanel.js'), /getElementById\('developer-top-button'\)\?\.before\(button\)/);
+});

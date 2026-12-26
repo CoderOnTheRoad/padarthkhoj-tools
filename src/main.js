@@ -293,9 +293,8 @@ function setupStatusbar() {
     </span>
     <span class="status-item" id="global-status">Padarthkhoj Tools</span>
     <span class="status-item status-extra" id="global-status-extra"></span>
-    <span class="status-item status-version"><button type="button" class="status-cite" title="How to cite Padarthkhoj Tools">Cite</button>${versionMenu('2.0.0')}</span>
+    <span class="status-item status-version">${versionMenu('2.0.0')}</span>
   `;
-  bar.querySelector('.status-cite').addEventListener('click', openCite);
   bindVersionMenu(bar);
   document.querySelector('.main-area').appendChild(bar);
   // Any tool can report its open file or selection: dispatch 'pk-status' with { text }
@@ -314,6 +313,7 @@ function setupSidebar() {
     el.addEventListener('focus', () => prefetchPage(el.dataset.page));
   });
   document.getElementById('developer-top-button')?.addEventListener('click', () => navigate('developer-profile'));
+  document.getElementById('cite-btn')?.addEventListener('click', openCite);
   // The logo and the name lead Home (the lab's website is linked on Home and in Settings).
   document.querySelectorAll('.app-logo, .sb-brand-name').forEach(el => el.addEventListener('click', e => { e.preventDefault(); navigate('home'); setDrawer(false); }));
 

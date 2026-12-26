@@ -57,7 +57,7 @@ export function setupAssistant({ pageConfig, navigate, pageId, page }) {
   button.className = 'topbar-btn pk-assist-btn'; button.id = 'assistant-btn'; button.type = 'button';
   button.title = 'Assistant: change settings and find tools (Ctrl+/)'; button.setAttribute('aria-label', 'Open the assistant');
   button.innerHTML = '<span aria-hidden="true">✦</span><span class="pk-assist-label">Assistant</span>';
-  document.querySelector('.topbar-right')?.prepend(button);
+  document.getElementById('developer-top-button')?.before(button);   // Cite · Assistant · Developer
 
   const panel = document.createElement('aside');
   panel.className = 'pk-assist'; panel.id = 'pk-assist'; panel.hidden = true; panel.setAttribute('aria-label', 'Assistant');

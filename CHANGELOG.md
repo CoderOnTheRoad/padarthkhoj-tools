@@ -29,7 +29,7 @@ The app shows its version in the sidebar.
 - **Reset app** deletes only what this version saved. **Layout & look only** now keeps every saved template, the open plotter project and the open figure, as its text says; before, some of them were deleted.
 
 ### Article and citation
-- The article about Padarthkhoj Tools (*ACS Applied Energy Materials*, in press) is shown on Home and the developer page. **Cite** in the bottom bar copies the citation or BibTeX.
+- The article about Padarthkhoj Tools (*ACS Applied Energy Materials*, in press) is shown on Home and the developer page. **Cite**, at the top of every page, copies the citation or BibTeX.
 
 ### Quantum ESPRESSO inputs
 - **Cell in QE input:** full or primitive, with the reason when the primitive cell does not fit. Two atoms closer than 0.1 Å stop the input.

@@ -364,7 +364,7 @@ If you use Padarthkhoj Tools in your research, please cite the article, and give
 }
 ```
 
-The same details are in [`CITATION.cff`](./CITATION.cff), and behind **Cite** in the bottom bar of the app.
+The same details are in [`CITATION.cff`](./CITATION.cff), and behind **Cite** at the top of every page in the app.
 
 ## Verification
 
