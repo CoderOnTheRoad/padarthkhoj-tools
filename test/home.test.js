@@ -22,3 +22,10 @@ test('the logo files used by the app exist', () => {
   for (const file of ['padarthkhoj-logo.webp', 'padarthkhoj-symbol.png', 'apple-touch-icon.png', 'og-card.png']) assert.ok(fs.existsSync(new URL(`../public/${file}`, import.meta.url)), file);
   assert.match(html, /class="app-logo"[^>]*><img src="\.\/padarthkhoj-logo\.webp"/);
 });
+test('Home and the version menu lead to the download page, the installation guide and the manual', async () => {
+  const { siteLinks, versionMenu } = await import('../src/lib/versionMenu.js'), site = 'https://coderontheroad.github.io/padarthkhoj-tools/';
+  assert.deepEqual(siteLinks(`${site}v2/`), { download: `${site}versions/`, install: `${site}install/`, manual: `${site}downloads/padarthkhoj-tools-installation-manual.pdf` });
+  assert.equal(siteLinks('http://localhost:8102/').install, `${site}install/`);   // the downloaded app uses the website
+  assert.ok(versionMenu('2.0.0', `${site}v2/`).includes(`href="${site}install/"`));
+  const home = read('src/pages/Home.js'); for (const name of ['download', 'install', 'manual']) assert.ok(home.includes(`site.${name}`), name);
+});

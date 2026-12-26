@@ -19,12 +19,13 @@ The app shows its version in the sidebar.
 
 ### Home page (new)
 - The app opens on **Home**: two start buttons, four common tasks, all 18 tools with one line each, the article to cite, and links. The first sidebar item, the logo and the name lead back to it.
+- **Download and installation:** Home and the version menu lead to the download page and to the installation guide for Mac and Windows; Home also has the PDF manual.
 - **New logo:** the Padarthkhoj logo in the sidebar, on Home and in link previews, its sun-and-atom symbol in the browser tab.
 - **Lab name:** EMat-AI Lab is now **Padarthkhoj Lab**; the link to the lab website is the same.
 - **Themes with group colours:** Plotting has its own colour, and the Quantum ESPRESSO group shows its colour again.
 
 ### Versions side by side (new)
-- **Version menu:** click the version in the bottom bar to open version 1.0.0 or the download page in a new tab.
+- **Version menu:** click the version in the bottom bar to open version 1.0.0, the download page or the installation guide in a new tab.
 - **Own settings:** this version uses its own names in the browser's storage. On the first start it copies the look and the DOS and Orbital Metrics templates of 1.0.0 once; after that the two versions do not affect each other.
 - **Reset app** deletes only what this version saved. **Layout & look only** now keeps every saved template, the open plotter project and the open figure, as its text says; before, some of them were deleted.
 

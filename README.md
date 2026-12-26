@@ -6,7 +6,7 @@ Padarthkhoj Tools is a browser-based computational materials-science workbench f
 
 The article about Padarthkhoj Tools is accepted in *ACS Applied Energy Materials* (DOI: 10.1021/acsaem.6c03654). See [Citation](#citation).
 
-What has changed since version 1.0.0 is listed in [CHANGELOG.md](./CHANGELOG.md). Both versions can be opened or downloaded: [Versions and downloads](https://coderontheroad.github.io/padarthkhoj-tools/versions/).
+What has changed since version 1.0.0 is listed in [CHANGELOG.md](./CHANGELOG.md). Both versions can be opened or downloaded: [Downloads](https://coderontheroad.github.io/padarthkhoj-tools/versions/). Step-by-step help for Mac and Windows: [Installation guide](https://coderontheroad.github.io/padarthkhoj-tools/install/).
 
 The application is a static, client-side SPA built with vanilla JavaScript, Vite, Three.js, and JSZip. Uploaded scientific files remain in the browser; no backend is required.
 

@@ -11,6 +11,8 @@
 .home .home-lead { margin-top: 12px; max-width: 34em; font-size: 1.125rem; line-height: 1.5; color: var(--text-mid); }
 .home-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .home-btn { height: 40px; padding: 0 20px; border-radius: 8px; border: 1px solid var(--border-hi, var(--border)); background: transparent; color: var(--text); font-size: var(--fs-lg); font-weight: 600; }
+a.home-btn { display: inline-flex; align-items: center; border-radius: var(--sci-r, 8px); text-decoration: none; }
+.home-facts a { color: var(--accent); }
 .home-btn:hover { background: var(--bg-hover); }
 .home-btn.is-main { border-color: transparent; background: #315b7d; color: #fff; }
 :root:not(.light-mode) .home-btn.is-main { background: var(--accent); color: #0b1118; }
