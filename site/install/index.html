@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="../v2/padarthkhoj-symbol.png" type="image/png">
+  <title>Install — Padarthkhoj Tools</title>
+  <meta name="description" content="How to install Padarthkhoj Tools on Mac and Windows, step by step, with a PDF manual.">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<main>
+  <img class="logo" src="../v2/padarthkhoj-logo.webp" width="1128" height="524" alt="Padarthkhoj: AI-DFT Platform for Materials Discovery">
+  <h1>Install Padarthkhoj Tools</h1>
+  <p class="lead">Every step for version {{v2.number}}, starting from a computer without Node.js or npm.</p>
+
+  <div class="quick">
+    <div><h2>You can skip the installation</h2><p>The app also runs online, and your files stay on your computer there too. Install it to work without the internet.</p></div>
+    <div class="actions"><a class="btn main" href="../v2/">Use it online</a><a class="btn" href="../downloads/{{manual.file}}" download>PDF manual ({{manual.size}})</a></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Your computer" hidden><button type="button" role="tab" data-tab="mac" aria-controls="mac">Mac</button><button type="button" role="tab" data-tab="windows" aria-controls="windows">Windows</button></div>
+  {{guide.mac}}
+  {{guide.windows}}
+
+  <section class="version"><h2>Still not working?</h2>{{guide.help}}</section>
+  <section class="version"><h2>Linux and version {{v1.number}}</h2><p>On Linux, install Node.js or Python 3, unzip the app and run <code>sh start-linux.sh</code>. Version {{v1.number}} is installed in the same way as version {{v2.number}}. All files are on the <a href="../versions/">download page</a>.</p></section>
+  <footer>The pictures are simplified drawings, so your screen can look a little different. · <a href="../versions/">Downloads</a> · <a href="https://github.com/CoderOnTheRoad/padarthkhoj-tools">GitHub</a></footer>
+</main>
+<script>
+  const tabs = [...document.querySelectorAll('[data-tab]')], parts = [...document.querySelectorAll('.os-part')];
+  const show = os => { tabs.forEach(tab => { const on = tab.dataset.tab === os; tab.setAttribute('aria-selected', on); tab.tabIndex = on ? 0 : -1; }); parts.forEach(part => { part.hidden = part.dataset.os !== os; }); };
+  const fromAddress = () => /^#(mac|windows)/.exec(location.hash)?.[1];
+  document.querySelector('.tabs').hidden = false;
+  show(fromAddress() || (/mac|iphone|ipad/i.test(navigator.userAgentData?.platform || navigator.platform || '') ? 'mac' : 'windows'));
+  const jump = () => { const os = fromAddress(); if (os) { show(os); document.getElementById(location.hash.slice(1))?.scrollIntoView(); } };
+  addEventListener('hashchange', jump); if (location.hash.includes('-')) jump();
+  tabs.forEach((tab, i) => { tab.addEventListener('click', () => { show(tab.dataset.tab); history.replaceState(null, '', `#${tab.dataset.tab}`); });
+    tab.addEventListener('keydown', event => { if (/^Arrow(Left|Right)$/.test(event.key)) { const next = tabs[1 - i]; next.click(); next.focus(); } }); });
+  document.querySelectorAll('.cmd').forEach(line => { const button = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Copy' });
+    button.setAttribute('aria-label', `Copy ${line.textContent}`); line.append(button);
+    button.addEventListener('click', async () => { try { await navigator.clipboard.writeText(line.querySelector('code').textContent); button.textContent = 'Copied'; setTimeout(() => { button.textContent = 'Copy'; }, 1500); } catch { getSelection().selectAllChildren(line.querySelector('code')); } }); });
+</script>
+</body>
+</html>

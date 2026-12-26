@@ -43,14 +43,39 @@ jobs:
       - name: Test and build version 2
         working-directory: v2
         run: npm ci && npm run check
+      - name: Get Node.js for the Windows download
+        run: node v1/site/get-node.mjs node-windows
       - name: Put the website together
-        run: node v1/site/build-site.mjs v1 v2 _site
+        run: node v1/site/build-site.mjs v1 v2 _site node-windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-zips
+          path: _site/downloads/padarthkhoj-tools-v*.zip
+          retention-days: 3
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
 
-  deploy:
+  # Unzips the downloads on a real Mac and a real Windows computer and opens the app with the start files.
+  start-files:
     needs: build
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-zips
+          path: zips
+      - run: node site/check-start-files.mjs zips
+
+  deploy:
+    needs: [build, start-files]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

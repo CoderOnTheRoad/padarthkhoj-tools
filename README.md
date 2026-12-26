@@ -2,7 +2,7 @@
 
 Article accepted in ACS Applied Energy Materials. DOI: 10.1021/acsaem.6c03654. See [Citation](#citation).
 
-**This branch holds version 1.0.0.** Version 2.0.0 is on the branch [`v2`](https://github.com/CoderOnTheRoad/padarthkhoj-tools/tree/v2). Open or download either one: [Versions and downloads](https://coderontheroad.github.io/padarthkhoj-tools/versions/).
+**This branch holds version 1.0.0.** Version 2.0.0 is on the branch [`v2`](https://github.com/CoderOnTheRoad/padarthkhoj-tools/tree/v2). Open or download either one: [Downloads](https://coderontheroad.github.io/padarthkhoj-tools/versions/). Step-by-step help for Mac and Windows: [Installation guide](https://coderontheroad.github.io/padarthkhoj-tools/install/), also as a [PDF manual](https://coderontheroad.github.io/padarthkhoj-tools/downloads/padarthkhoj-tools-installation-manual.pdf).
 
 Padarthkhoj Tools is a browser-based computational materials-science workbench from Padarthkhoj Lab. It combines crystal editing and visualization, preset and custom reaction-pathway construction, Quantum ESPRESSO input/output workflows, QE and VASP Bader-charge analysis, QE and VASP projected density-of-states analysis, DOS plotting, orbital metrics, vibrational thermochemistry, and free-energy diagrams.
 
@@ -100,8 +100,9 @@ The website holds both versions, each as its own app with its own saved settings
 | https://coderontheroad.github.io/padarthkhoj-tools/v1/ | Version 1.0.0 (branch `main`) |
 | https://coderontheroad.github.io/padarthkhoj-tools/v2/ | Version 2.0.0 (branch `v2`) |
 | https://coderontheroad.github.io/padarthkhoj-tools/versions/ | All versions and downloads |
+| https://coderontheroad.github.io/padarthkhoj-tools/install/ | Installation guide for Mac and Windows |
 
-The `Deploy GitHub Pages` workflow on `main` tests and builds both branches and publishes them together with `site/build-site.mjs`; when a check fails, the published website stays as it is. It runs on every push to `main`. After a push to `v2`, start it by hand: Actions → Deploy GitHub Pages → Run workflow (branch `main`). In repository Settings → Pages, the deployment source must be **GitHub Actions**. The default version is one line in `site/index.html`.
+The `Deploy GitHub Pages` workflow on `main` tests and builds both branches and publishes them together with `site/build-site.mjs`; It also opens the app from the zip files on a Mac and a Windows computer of GitHub (`site/check-start-files.mjs`). When a check fails, the published website stays as it is. The text of the installation guide is in `site/install/guide.mjs`: the web page and the PDF manual are both made from it. The Windows zip holds Node.js; its version and checksum are in `site/get-node.mjs`. It runs on every push to `main`. After a push to `v2`, start it by hand: Actions → Deploy GitHub Pages → Run workflow (branch `main`). In repository Settings → Pages, the deployment source must be **GitHub Actions**. The default version is one line in `site/index.html`.
 
 ## License
 
