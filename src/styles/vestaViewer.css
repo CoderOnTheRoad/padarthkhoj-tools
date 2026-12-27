@@ -192,6 +192,8 @@ canvas.pk-dragging-atoms { cursor: grabbing !important; }
 .pk-btn-label { display: block; font: 600 9.5px/1 var(--font-ui, sans-serif); letter-spacing: .01em; white-space: nowrap; opacity: .9; }
 .vesta-dock .vesta-abc { line-height: 18px; }
 .vesta-dock [hidden] { display: none !important; }
+/* while placeDock measures, nothing inside may be half-way through a size change */
+.vesta-dock.pk-dock-measuring * { transition: none !important; }
 /* not enough height: icons only */
 .vesta-dock.vesta-compact .pk-btn-label { display: none; }
 .vesta-dock.vesta-compact .pk-rail > button, .vesta-dock.vesta-compact .pk-rail > .vesta-item > button, .vesta-dock.vesta-compact > .vesta-item > button,

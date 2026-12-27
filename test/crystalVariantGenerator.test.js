@@ -8,7 +8,7 @@ test('selecting a parsed CIF atom displays replacement controls and accepts an e
   const parsed = parseCIF(readFileSync(new URL('./fixtures/nacl-symmetry.cif', import.meta.url), 'utf8'));
   assert.equal(typeof parsed.atoms[0].x, 'number');
   const nodes = new Map();
-  for (const id of ['#vg-sel-count', '#vg-sel-list', '#vg-sub-meta', '#vg-sub-body', '#vg-ctrl-body']) {
+  for (const id of ['#vg-sel-count', '#vg-sel-list', '#vg-sub-meta', '#vg-sub-body', '#vg-ctrl-body', '#vg-ctrl-panel']) {
     nodes.set(id, { innerHTML: '', textContent: '', querySelectorAll: () => [], querySelector: () => null });
   }
   const page = Object.create(VisMultiCifGeneratorPage.prototype);
@@ -17,7 +17,9 @@ test('selecting a parsed CIF atom displays replacement controls and accepts an e
   page._refreshRight();
   assert.equal(nodes.get('#vg-sel-count').textContent, '1 selected');
   assert.match(nodes.get('#vg-sub-body').innerHTML, /id="vg-inp-0"/);
+  assert.equal(nodes.get('#vg-ctrl-panel').hidden, true, 'nothing to generate yet');
   page._addSub(0, 'Fe');
+  assert.equal(nodes.get('#vg-ctrl-panel').hidden, false, 'Generate appears with the first element, without another click on an atom');
   assert.deepEqual(page._state.substitutions.get(0), ['Fe']);
   assert.match(nodes.get('#vg-sub-body').innerHTML, /data-elem="Fe"/);
   assert.match(nodes.get('#vg-ctrl-body').innerHTML, /vg-gen-btn/);

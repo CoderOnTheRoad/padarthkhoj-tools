@@ -676,6 +676,8 @@ export function placeDock(viewer) {
   const st = dock.pkDock || { side: 'left' }, side = st.side || 'left', margin = 10, gap = 8;
   if (st.hidden) return;
   const horizontal = side === 'top' || side === 'bottom';
+  // Measure final sizes: a size change still animating would answer “does it fit?” differently every time
+  dock.classList.add('pk-dock-measuring');
   dock.classList.toggle('vesta-compact', false);
   let left, top;
   dock.style.maxWidth = horizontal ? `${Math.round(box.width - 2 * margin)}px` : '';
@@ -716,6 +718,8 @@ export function placeDock(viewer) {
     top = height <= free ? best[0] + (free - height) / 2 : Math.max(margin, Math.min(best[0], box.height - height - margin));
     left = right ? box.width - dock.offsetWidth - edge : edge;
   }
+  void dock.offsetHeight;
+  dock.classList.remove('pk-dock-measuring');
   Object.assign(dock.style, { left: `${Math.round(left)}px`, top: `${Math.round(top)}px`, right: 'auto', bottom: 'auto' });
   // menus open away from the edge: beside a column, below / above a row; floating: towards the wider side
   const opensLeft = side === 'right' || (side === 'float' && left + dock.offsetWidth / 2 > box.width / 2);

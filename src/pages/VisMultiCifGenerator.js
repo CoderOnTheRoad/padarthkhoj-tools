@@ -436,7 +436,7 @@ export class VisMultiCifGeneratorPage {
         const curr   = this._state.substitutions.get(atomId) || [];
         this._state.substitutions.set(atomId, curr.filter(e => e !== elem));
         if (!this._state.substitutions.get(atomId).length) this._state.substitutions.delete(atomId);
-        this._renderSubPanel(); this._renderControls();
+        this._refreshRight();
       });
     });
 
@@ -462,7 +462,7 @@ export class VisMultiCifGeneratorPage {
     const curr = this._state.substitutions.get(atomId) || [];
     if (curr.includes(elem)) return;
     this._state.substitutions.set(atomId, [...curr, elem]);
-    this._renderSubPanel(); this._renderControls();
+    this._refreshRight();   // also shows the Generate step
   }
 
   _renderControls() {
