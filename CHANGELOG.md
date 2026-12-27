@@ -32,6 +32,12 @@ The app shows its version in the sidebar.
 ### Article and citation
 - The article about Padarthkhoj Tools (*ACS Applied Energy Materials*, in press) is shown on Home and the developer page. **Cite**, at the top of every page, copies the citation or BibTeX.
 
+### Structure Image Studio: highlight groups (new)
+- **Several highlights in different colours:** every selection you highlight becomes a group with its own halo colour, its own atom colour, or both. Rename a group, select its atoms again, add atoms or remove it. An atom is in one group.
+- **Legend** (off by default): names the groups on the picture, in a column or a row. Drag it to move it; exported images contain it.
+- **Focus mode** keeps all groups clear. The highlight settings moved from the Annotate tab to the Atoms tab.
+- Projects from before open with their highlighted atoms as one group in the old colour. **Remove highlight** replaces the second click on Highlight.
+
 ### Quantum ESPRESSO inputs
 - **Cell in QE input:** full or primitive, with the reason when the primitive cell does not fit. Two atoms closer than 0.1 Å stop the input.
 - **Relaxation mode:** variable cell and atoms (`vc-relax`, default) or atoms only in a fixed cell (`relax`). A warning appears when a slab, wire or molecule is relaxed with a variable cell.

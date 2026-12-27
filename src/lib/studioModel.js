@@ -16,6 +16,7 @@ import { atomColour } from './atomColours.js';
 import { isMetal, looksIonic } from './bonding.js';
 import { neighbourPairs } from './descriptors.js';
 import { defaultKeyStyle } from './elementKey.js';
+import { defaultLegend, groupLook, tidyGroups } from './highlightGroups.js';
 
 export const STUDIO_FORMAT = 'padarthkhoj-image-studio';
 export const TEMPLATE_FORMAT = 'padarthkhoj-image-template';
@@ -45,14 +46,15 @@ export function defaultGlobal() {
     triad: { show: true, corner: 'bl', size: 1 },
     scaleBar: { show: false, length: 5 },
     text: { size: 14, colour: '#111111', bold: false, font: 'arial' },
-    highlight: { colour: '#ffcc00' },
+    highlight: { colour: '#ffcc00' },   // halo of projects from before highlight groups
+    groupLegend: defaultLegend(),
     elementKey: defaultKeyStyle(),
   };
 }
 
 export function createState() {
   return {
-    global: defaultGlobal(), elements: {}, atoms: {}, pairs: {}, bonds: {},
+    global: defaultGlobal(), elements: {}, atoms: {}, pairs: {}, bonds: {}, groups: [],
     annotations: { texts: [], measures: [], key: [] }, views: [],
   };
 }
@@ -229,8 +231,9 @@ export function resolveAtom(atom, state, values = null) {
   else if (style === 'stick') radius = g.stickRadius * Math.min(1.6, scale);
   else if (style === 'wire') radius = 0.06;
   else radius = ballRadius(atom.el) * scale;
-  let colour = o.colour || e.colour || atomColour(atom.el);
-  if (values && g.colourBy.mode !== 'none' && Number.isFinite(values[atom.index]) && !o.colour) {
+  const group = groupLook(state, o.highlight);
+  let colour = group.colour || o.colour || e.colour || atomColour(atom.el);
+  if (values && g.colourBy.mode !== 'none' && Number.isFinite(values[atom.index]) && !o.colour && !group.colour) {
     colour = colourMap(g.colourBy.map, values.norm(values[atom.index]));
   }
   let opacity = o.opacity ?? e.opacity ?? 1;
@@ -238,7 +241,7 @@ export function resolveAtom(atom, state, values = null) {
   return {
     style, radius, colour, opacity,
     hidden: Boolean(o.hidden ?? e.hidden ?? false),
-    highlight: Boolean(o.highlight), label: o.label || '',
+    highlight: Boolean(o.highlight), halo: group.halo, label: o.label || '',
   };
 }
 
@@ -392,7 +395,7 @@ export function buildTemplate(name, state, { includeAtoms = false, includeCamera
   return {
     format: TEMPLATE_FORMAT, version: 1, name, created: new Date().toISOString(),
     global: clone(state.global), elements: clone(state.elements), pairs: clone(state.pairs),
-    ...(includeAtoms ? { atoms: clone(state.atoms), bonds: clone(state.bonds), atomCount: includeAtoms } : {}),
+    ...(includeAtoms ? { atoms: clone(state.atoms), bonds: clone(state.bonds), groups: clone(state.groups || []), atomCount: includeAtoms } : {}),
     ...(includeCamera ? { camera: clone(includeCamera) } : {}),
   };
 }
@@ -410,8 +413,8 @@ export function applyTemplate(state, template, atomCount) {
   next.global = mergeDeep(defaultGlobal(), template.global || {});
   next.elements = clone(template.elements || {});
   next.pairs = clone(template.pairs || {});
-  if (template.atoms && template.atomCount === atomCount) { next.atoms = clone(template.atoms); next.bonds = clone(template.bonds || {}); }
-  return next;
+  if (template.atoms && template.atomCount === atomCount) { next.atoms = clone(template.atoms); next.bonds = clone(template.bonds || {}); next.groups = clone(template.groups || []); }
+  return tidyGroups(next);
 }
 
 export function mergeDeep(base, extra) {
@@ -433,7 +436,7 @@ export function parseProject(input) {
   // Version 2 holds several structures; version 1 held one.
   const raw = Array.isArray(data.items) ? data.items : [{ structure: data.structure, state: data.state, camera: data.camera, reference: data.reference, userValues: data.userValues }];
   if (!raw.length || raw.some(it => !it?.structure?.atoms?.length)) throw new Error('This is not an Image Studio project file.');
-  const items = raw.map(it => ({ ...it, state: { ...createState(), ...it.state, global: mergeDeep(defaultGlobal(), it.state?.global || {}) } }));
+  const items = raw.map(it => ({ ...it, state: tidyGroups({ ...createState(), ...it.state, global: mergeDeep(defaultGlobal(), it.state?.global || {}) }) }));
   return { ...data, items, active: Math.min(items.length - 1, Math.max(0, data.active | 0)) };
 }
 

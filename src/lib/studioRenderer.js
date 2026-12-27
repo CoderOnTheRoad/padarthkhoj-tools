@@ -183,7 +183,7 @@ export class StudioRenderer {
   }
 
   /**
-   * scene: { atoms:[{x,y,z}], looks:[{radius,colour,opacity,hidden,highlight,style}], bonds:[{a,b,look}],
+   * scene: { atoms:[{x,y,z}], looks:[{radius,colour,opacity,hidden,halo,style}], bonds:[{a,b,look}],
    *          centre:[x,y,z], cell:{edges:[[p,q]...], colour, width, dashed} | null,
    *          polyhedra:[{points:[[x,y,z]...], colour, opacity, edges}], arrows:[{from,to,colour,width}] }
    */
@@ -214,9 +214,10 @@ export class StudioRenderer {
       this.root.add(mesh); this.picking.push(mesh);
       if (outline && op >= 1) this.root.add(this._shell(list.map(i => [scene.atoms[i], scene.looks[i].radius + outline.w * 2]), outline.colour, 1));
     }
-    // Highlight halos
-    const halos = scene.atoms.map((a, i) => [a, i]).filter(([, i]) => scene.looks[i].highlight && !scene.looks[i].hidden);
-    if (halos.length) this.root.add(this._shell(halos.map(([a, i]) => [a, scene.looks[i].radius * 1.3 + 0.12]), new THREE.Color(g.highlight?.colour || '#ffcc00'), 0.5));
+    // Highlight halos, one set per colour
+    const halos = new Map();
+    scene.atoms.forEach((a, i) => { const l = scene.looks[i]; if (l.halo && !l.hidden) halos.set(l.halo, [...(halos.get(l.halo) || []), [a, l.radius * 1.3 + 0.12]]); });
+    halos.forEach((items, c) => this.root.add(this._shell(items, new THREE.Color(c), 0.5)));
 
     // Bonds: two half-cylinders per bond, grouped by opacity
     const halves = new Map();

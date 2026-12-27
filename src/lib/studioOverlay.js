@@ -8,6 +8,7 @@
 import { COLOUR_MAPS } from './studioModel.js';
 import { figureFont } from './figureStyle.js';
 import { drawElementKey } from './elementKey.js';
+import { drawGroupLegend } from './highlightGroups.js';
 
 /** Fonts offered for figure text (the shared figure font list). Bookman and Calibri fall back to a close match if not installed. */
 export const STUDIO_FONTS = {
@@ -63,6 +64,13 @@ export function drawOverlay(ctx, rect, o) {
   let keyHits = [];
   if (o.elementKey?.items?.length) keyHits = drawElementKey(ctx, rect, o.elementKey, { ...o.elementKey.env, fontStack: FONT, textColour: T.colour, darkBackground: o.darkBackground });
 
+  // Legend of the highlight groups
+  let legendBox = null;
+  if (o.groupLegend?.entries.length) {
+    const L = o.groupLegend;
+    legendBox = drawGroupLegend(ctx, rect, L, { ...L.env, fontStack: FONT, text: (str, x, y) => text(str, x, y, L.textSize || 16, T.colour, 'left', L.bold) });
+  }
+
   // Axis triad
   if (o.triad) {
     const size = 55 * (o.triad.size || 1) * s, pad = 22 * s + size;
@@ -103,5 +111,5 @@ export function drawOverlay(ctx, rect, o) {
     if (cb.label) text(cb.label, x + w / 2, y - 14 * s, T.size * 0.85, T.colour, 'center', T.bold, 'bottom');
   }
   ctx.restore();
-  return { keyHits };
+  return { keyHits, legendBox };
 }

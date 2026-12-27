@@ -146,3 +146,10 @@
 .ist-key input[type=color]{width:26px;height:24px;padding:0;border:0;background:none}
 .ist-key select{grid-column:2 / span 3;min-width:0}
 .ist-key .ist-x,.ist-key .ist-mini{justify-self:end}
+.ist-hg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;align-items:center;padding:8px 0;border-top:1px solid var(--border)}
+.ist-hg:first-child{border-top:0;padding-top:0}
+.ist-hg input[type=text]{min-width:0;height:28px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg-panel,var(--panel));color:var(--text);font:600 var(--fs-sm) var(--font-ui)}
+.ist-hg-look{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:var(--fs-sm)}
+.ist-hg-look label{display:inline-flex;align-items:center;gap:4px}
+.ist-hg-look input[type=color]{width:28px;height:24px;padding:0;border:1px solid var(--border);border-radius:6px;background:none;cursor:pointer}
+.ist-hg-look .ist-mini{margin-left:auto}

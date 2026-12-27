@@ -18,6 +18,7 @@ import {
 import { StudioRenderer, LIGHTS, FINISHES } from '../lib/studioRenderer.js';
 import { drawOverlay, STUDIO_FONTS, fontStack } from '../lib/studioOverlay.js';
 import { arrangeKey, autoBallSize, defaultKeyStyle, keyElements, keyItem, KEY_CORNERS, KEY_LAYOUTS, KEY_TEXT_POS } from '../lib/elementKey.js';
+import { groupAtoms, groupKeys, LEGEND_LAYOUTS, legendEntries, removeGroup, tidyGroups, ungroupAtoms } from '../lib/highlightGroups.js';
 import { canvasToFile } from '../lib/imageEncode.js';
 import { loadStructure, STRUCTURE_ACCEPT } from '../lib/structureLoader.js';
 import { takePendingStructure } from '../lib/structureHandoff.js';
@@ -187,7 +188,8 @@ export class ImageStudioPage {
         <div class="ist-row"><label>Opacity</label><input type="range" data-sel="opacity" min="0.05" max="1" step="0.05" value="1"><output data-selout="opacity">100%</output></div>
         <div class="ist-btns">
           <button type="button" data-act="selhide">Hide</button>
-          <button type="button" data-act="selhighlight">Highlight</button>
+          <button type="button" data-act="selhighlight" title="Make a new highlight group from these atoms, in the next colour">Highlight</button>
+          <button type="button" data-act="selunhighlight" hidden>Remove highlight</button>
           <button type="button" data-act="selbondshide">Hide their bonds</button>
           <button type="button" data-act="selbondsshow">Show their bonds</button>
           <button type="button" data-act="selreset">Reset style</button>
@@ -202,6 +204,14 @@ export class ImageStudioPage {
           <button type="button" data-act="showhidden" title="Show every hidden atom again">Unhide all</button>
         </div>
         <div class="ist-chips" data-elchips></div>
+      </div>
+      <div class="ist-card" data-groupcard>
+        <div class="ist-h">Highlight groups</div>
+        <div class="ist-list" data-grouplist></div>
+        <div class="ist-row"><label>Legend</label><input type="checkbox" data-g="groupLegend.show" aria-label="Show the legend"><select data-g="groupLegend.layout" aria-label="Legend layout">${Object.entries(LEGEND_LAYOUTS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
+        <div class="ist-row"><label>Legend text</label><input type="number" data-g="groupLegend.textSize" min="6" max="60" title="Legend text size"><label class="ist-inline"><input type="checkbox" data-g="groupLegend.bold"> bold</label></div>
+        <div class="ist-row"><label>Focus mode</label><input type="checkbox" data-g="focus.on" aria-label="Focus mode"><input type="range" data-g="focus.fade" min="0.05" max="0.8" step="0.05" title="Opacity of the other atoms"></div>
+        <p class="ist-note">Focus fades every atom that is in no group. Drag the legend on the picture to move it.</p>
       </div>
       <div class="ist-card">
         <div class="ist-h">All atoms</div>
@@ -304,12 +314,6 @@ export class ImageStudioPage {
         <div class="ist-btns"><button type="button" data-act="measure">Add from selection</button></div>
         <p class="ist-note">Select 2 atoms for a distance or 3 for an angle (in click order).</p>
         <div class="ist-list" data-measures></div>
-      </div>
-      <div class="ist-card">
-        <div class="ist-h">Highlight</div>
-        <div class="ist-row"><label>Halo colour</label><input type="color" data-g="highlight.colour"></div>
-        <div class="ist-row"><label>Focus mode</label><input type="checkbox" data-g="focus.on"><input type="range" data-g="focus.fade" min="0.05" max="0.8" step="0.05" title="Opacity of the other atoms"></div>
-        <p class="ist-note">Focus fades every atom except highlighted ones.</p>
       </div>
       <div class="ist-card">
         <div class="ist-h">Colour by value</div>
@@ -437,6 +441,7 @@ export class ImageStudioPage {
     stage.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.files.length) this._openFiles([...e.dataTransfer.files]); });
     this._bindPointer();
     this._bindKey();
+    this._bindGroups();
     this._onKey = e => {
       if (!this.container.isConnected || /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) return;
       const mod = e.ctrlKey || e.metaKey;
@@ -528,7 +533,7 @@ export class ImageStudioPage {
       sellayer: () => this._select([...selectLayer(this.atoms, this.selection)]),
       showhidden: () => { Object.values(this.state.atoms).forEach(o => { delete o.hidden; }); Object.values(this.state.elements).forEach(o => { delete o.hidden; }); this._rebuildSoon(true); this._renderElements(); },
       selhide: () => this._styleSelection({ hidden: true }),
-      selhighlight: () => { const on = ![...this.selection].every(i => this.state.atoms[this.atoms[i].key]?.highlight); this._styleSelection({ highlight: on || undefined }); },
+      selhighlight: () => { const g = groupAtoms(this.state, this._selectedKeys()); this._groupsChanged(); this._showGroup(g?.id); }, selunhighlight: () => { ungroupAtoms(this.state, this._selectedKeys()); this._groupsChanged(); },
       selbondshide: () => this._selectionBonds(true), selbondsshow: () => this._selectionBonds(false),
       selreset: () => { [...this.selection].forEach(i => { delete this.state.atoms[this.atoms[i].key]; }); this._rebuildSoon(true); },
       labelel: () => this._label(i => this.atoms[i].el), labelnum: () => this._label(i => `${this.atoms[i].el}${this.atoms[i].base + 1}`),
@@ -557,7 +562,7 @@ export class ImageStudioPage {
   // ── Pointer: picking, box select, dragging notes ─────────────────────────
   _bindPointer() {
     const stage = this.$('[data-stage]'), box = this.$('[data-box]');
-    let start = null, noteDrag = null, keyDrag = null;
+    let start = null, noteDrag = null, keyDrag = null, legendDrag = null;
     stage.addEventListener('pointerdown', e => {
       if (!this.structure || e.button !== 0 || e.target.closest('.ist-empty')) return;
       const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -575,6 +580,11 @@ export class ImageStudioPage {
         else { sel.clear(); sel.add(keyHit.i); list = [keyHit.i]; }          // one box
         keyDrag = { list, x, y }; this.renderer.controls.enabled = false; stage.setPointerCapture(e.pointerId); this._keySelected = keyHit.i; this._renderKey(); return;
       }
+      const L = this._legendBox;
+      if (L && x >= L.x0 && x <= L.x1 && y >= L.y0 && y <= L.y1) {
+        const f = this.frameRect; legendDrag = { dx: x - L.x0, dy: y - L.y0, w: (L.x1 - L.x0) / f.w, h: (L.y1 - L.y0) / f.h };
+        this.renderer.controls.enabled = false; stage.setPointerCapture(e.pointerId); return;
+      }
       const note = this._noteAt(x, y);
       if (note !== null) { noteDrag = { index: note, x, y }; this.renderer.controls.enabled = false; stage.setPointerCapture(e.pointerId); return; }
       start = { x, y, cx: e.clientX, cy: e.clientY, shift: e.shiftKey, alt: e.altKey, ctrl: e.ctrlKey || e.metaKey };
@@ -583,6 +593,10 @@ export class ImageStudioPage {
     stage.addEventListener('pointermove', e => {
       const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
       if (keyDrag) { this._keyMove(keyDrag.list, (x - keyDrag.x) / this.frameRect.w, (y - keyDrag.y) / this.frameRect.h); keyDrag.x = x; keyDrag.y = y; this._redraw(); return; }
+      if (legendDrag) {
+        const f = this.frameRect, d = legendDrag, inside = (v, size) => +Math.max(0, Math.min(1 - size, v)).toFixed(4);
+        Object.assign(this.state.global.groupLegend, { x: inside((x - d.dx - f.x) / f.w, d.w), y: inside((y - d.dy - f.y) / f.h, d.h) }); this._redraw(); return;
+      }
       // show the group handle while the pointer is over the key
       const near = this._keyBounds && x >= this._keyBounds.x0 - 24 && x <= this._keyBounds.x1 + 12 && y >= this._keyBounds.y0 - 24 && y <= this._keyBounds.y1 + 12;
       if (near !== Boolean(this._keyHover)) { this._keyHover = near; this._redraw(); }
@@ -597,6 +611,7 @@ export class ImageStudioPage {
     });
     stage.addEventListener('pointerup', e => {
       if (keyDrag) { keyDrag = null; this.renderer.controls.enabled = this.mode === 'rotate'; this._commit(); return; }
+      if (legendDrag) { legendDrag = null; this.renderer.controls.enabled = this.mode === 'rotate'; this._commit(); return; }
       if (noteDrag) { noteDrag = null; this.renderer.controls.enabled = this.mode === 'rotate'; this._commit(); return; }
       if (!start) return;
       const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
@@ -825,6 +840,7 @@ export class ImageStudioPage {
 
   _rebuild() {
     if (!this.structure) return;
+    tidyGroups(this.state);
     const g = this.state.global, keys = new Set([...this.selection].map(i => this.atoms?.[i]?.key));
     const view = this._viewStructure();
     this.view = view;
@@ -886,6 +902,7 @@ export class ImageStudioPage {
       : view.slab ? `Surface cell: a′ = [${view.slab.inPlane[0].join(' ')}], b′ = [${view.slab.inPlane[1].join(' ')}], stacking [${view.slab.stack.join(' ')}] · layer spacing ${view.slab.layerSpacing.toFixed(3)} Å · ${view.structure.atoms.length} atoms per layer cell · thickness ≈ ${(view.slab.layerSpacing * view.repeat[2]).toFixed(1)} Å`
         : 'Builds a real slab with flat (h k l) faces, like VESTA or ASE. Termination picks which atomic layer is on top.';
     this._updateSelectionCard();
+    if (this._groupSign() !== this._groupShown) this._renderGroups();
     this._updateFrame();
   }
 
@@ -1040,7 +1057,7 @@ export class ImageStudioPage {
     const text = dark && g.text.colour === '#111111' ? { ...g.text, colour: '#f2f4f7' } : g.text;
     const elementKey = this._keyOverlay(rect, pxPerA);
     return {
-      project, text, labels, measures, notes: this.state.annotations.texts, triad, elementKey,
+      project, text, labels, measures, notes: this.state.annotations.texts, triad, elementKey, groupLegend: this._legendOverlay(),
       scaleBar: g.scaleBar.show && pxPerA ? { length: g.scaleBar.length, pxPerA } : null,
       colourBar: this.values && g.colourBy.bar ? { map: g.colourBy.map, min: this.values.min, max: this.values.max, label: g.colourBy.label } : null,
       darkBackground: dark,
@@ -1062,7 +1079,7 @@ export class ImageStudioPage {
     const pxPerA = this.renderer.pixelsPerAngstrom(height);
     const project = p => this.renderer.project(p);
     const drawn = drawOverlay(ctx, rect, this._overlayItems(project, rect, pxPerA));
-    this._keyHits = drawn?.keyHits || [];
+    this._keyHits = drawn?.keyHits || []; this._legendBox = drawn?.legendBox || null;
     this._drawKeyGuides(ctx);
     // note hit boxes (approximate, screen only)
     const s = rect.w / 1000, size = (this.state.global.text.size || 14) * 1.2 * s;
@@ -1110,7 +1127,7 @@ export class ImageStudioPage {
     this._syncExport();
     this.$$('[data-f]').forEach(el => { el.value = this.figureOpt[el.dataset.f]; });
     this.$$('[data-a]').forEach(el => { el.value = this.animOpt[el.dataset.a]; });
-    this._renderElements(); this._renderPairs(); this._renderChips(); this._renderNotes(); this._renderMeasures(); this._renderKey();
+    this._renderElements(); this._renderPairs(); this._renderChips(); this._renderNotes(); this._renderMeasures(); this._renderKey(); this._renderGroups();
     this._renderViews(); this._renderTemplates(); this._renderPanels(); this._renderStrip(); this._updateSelectionCard();
     this.$('[data-refinfo]').textContent = this.reference ? `Reference: ${this.reference.name} (${this.reference.atoms.length} atoms)` : 'No reference loaded.';
     this.$('[data-valuesinfo]').textContent = this._valuesInfo();
@@ -1128,6 +1145,8 @@ export class ImageStudioPage {
     card.hidden = !n;
     this._hint();
     if (!n) return;
+    const lit = this._selectedKeys().some(key => this.state.atoms[key]?.highlight);
+    this.$('[data-act="selunhighlight"]').hidden = !lit;
     this.$('[data-selcount]').textContent = `${n} atom${n > 1 ? 's' : ''} selected`;
     const first = [...this.selection][0], o = this.state.atoms[this.atoms[first]?.key] || {};
     this.$('[data-sel="colour"]').value = toHex(this.looks[first]?.colour || '#888888');
@@ -1303,6 +1322,51 @@ export class ImageStudioPage {
       const sel = (this._keySel ||= new Set());
       if (e.ctrlKey || e.metaKey || e.shiftKey) { if (sel.has(i)) sel.delete(i); else sel.add(i); } else { sel.clear(); sel.add(i); }
       this._keySelected = i; row.parentElement.querySelectorAll('[data-keyi]').forEach(r => r.classList.toggle('on', sel.has(Number(r.dataset.keyi)))); this._redraw();
+    });
+  }
+
+  // ── Highlight groups ────────────────────────────────────────────────────
+  _selectedKeys() { return [...this.selection].map(i => this.atoms[i].key); }
+  _groupsChanged() { this._rebuildSoon(true); this._renderGroups(); }
+  /** Open the card if it is folded, and bring the group into view. */
+  _showGroup(id) {
+    const card = this.$('[data-groupcard]'), head = card?.querySelector('.ist-h'); if (!card || !id) return;
+    if (card.classList.contains('pk-folded')) { card.classList.remove('pk-folded'); head.setAttribute('aria-expanded', 'true'); }
+    card.querySelector(`[data-group="${id}"]`)?.scrollIntoView({ block: 'nearest' });
+  }
+  /** Changes when a group gets or loses atoms, so the list is drawn again only then (and keeps the cursor while typing). */
+  _groupSign() { return JSON.stringify(this.state.groups.map(g => [g.id, groupKeys(this.state, g.id).length])); }
+  _legendOverlay() {
+    const g = this.state.global, L = g.groupLegend; if (!L?.show || !this.atoms) return null;
+    const ids = new Set(this.atoms.map((a, i) => (this.looks[i].hidden ? null : this.state.atoms[a.key]?.highlight)));
+    return { ...L, entries: legendEntries(this.state, ids), env: { finish: g.finish, outline: g.outline } };
+  }
+  _renderGroups() {
+    const host = this.$('[data-grouplist]'); if (!host) return;
+    this._groupShown = this._groupSign();
+    host.innerHTML = this.state.groups.map(g => { const n = groupKeys(this.state, g.id).length, name = esc(g.name); return `<div class="ist-hg" data-group="${g.id}">
+        <input type="text" data-gr="name" value="${name}" maxlength="60" aria-label="Name of the group">
+        <button type="button" class="ist-link" data-grsel title="Select these atoms again">${n} atom${n > 1 ? 's' : ''}</button><button type="button" class="ist-x" data-grdel title="Remove this group" aria-label="Remove ${name}">✕</button>
+        <div class="ist-hg-look"><label><input type="checkbox" data-gr="halo" ${g.halo ? 'checked' : ''}> Halo</label><input type="color" data-gr="haloColour" value="${esc(toHex(g.haloColour))}" aria-label="Halo colour of ${name}">
+          <label><input type="checkbox" data-gr="paint" ${g.paint ? 'checked' : ''}> Atoms</label><input type="color" data-gr="colour" value="${esc(toHex(g.colour))}" aria-label="Atom colour of ${name}">
+          <button type="button" class="ist-mini" data-gradd title="Move the selected atoms into this group">+ Selected</button></div>
+      </div>`; }).join('') || '<p class="ist-note">Select atoms and click <b>Highlight</b>. Each new selection gets its own colour.</p>';
+  }
+  _bindGroups() {
+    const card = this.$('[data-groupcard]'); if (!card) return;
+    const groupOf = t => { const row = t.closest('[data-group]'); return row && this.state.groups.find(g => g.id === Number(row.dataset.group)); };
+    const change = (e, done) => {
+      const t = e.target, k = t.dataset.gr, g = k && groupOf(t); if (!g || (t.type === 'checkbox' && !done)) return;
+      g[k] = t.type === 'checkbox' ? t.checked : t.value;
+      if (t.type === 'color') { const on = k === 'colour' ? 'paint' : 'halo'; if (!g[on]) { g[on] = true; t.closest('[data-group]').querySelector(`[data-gr="${on}"]`).checked = true; } }   // choosing a colour switches it on
+      if (k === 'name' && !done) this._redrawSoon(); else this._rebuildSoon(done);
+    };
+    card.addEventListener('input', e => change(e, false)); card.addEventListener('change', e => change(e, true));
+    card.addEventListener('click', e => {
+      const g = groupOf(e.target); if (!g) return;
+      if (e.target.closest('[data-grsel]')) { const keys = new Set(groupKeys(this.state, g.id)); this._select(this.atoms.map((a, i) => (keys.has(a.key) ? i : -1)).filter(i => i >= 0)); }
+      else if (e.target.closest('[data-grdel]')) { removeGroup(this.state, g.id); this._groupsChanged(); }
+      else if (e.target.closest('[data-gradd]')) { if (!this.selection.size) { showMessage('Select the atoms to add first.', 'warning'); return; } groupAtoms(this.state, this._selectedKeys(), g.id); this._groupsChanged(); }
     });
   }
 

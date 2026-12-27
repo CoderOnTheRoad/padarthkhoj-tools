@@ -170,6 +170,7 @@ The **Structure Image Studio** produces journal-quality images of crystal struct
 
 - **Selecting atoms:** click, Shift-click or drag a box; select by element, distance or layer.
 - **Styling:** change the colour, size, style and opacity of the selected atoms; hide them; set bond widths and colours.
+- **Highlight groups:** highlight several selections, each with its own halo colour, atom colour or both, with an optional legend.
 - **Scene:**
   - finishes, lighting and soft shadows;
   - supercells, cuts and (h k l) surface slabs;
