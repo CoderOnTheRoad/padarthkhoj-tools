@@ -15,6 +15,7 @@ import {
 } from '../lib/figureModel.js';
 import { readPicture, PICTURE_ACCEPT, loadImage, clipboardPictures, pictureKind, pictureFromSvg, pictureFromDataUrl } from '../lib/figureImages.js';
 import { storeFigure, loadFigure } from '../lib/figureStore.js';
+import { copyDpi, fileMark, pictureMark, sameMark, selectionDoc, trimCanvas, writePicture } from '../lib/figureClipboard.js';
 import { JOURNALS, checkFigure, pagePixels, MAX_PIXELS, templateOf, journalPages } from '../lib/figureExport.js';
 import { VectorContext } from '../lib/vectorCanvas.js';
 import { withPngDpi } from '../lib/pngExport.js';
@@ -61,8 +62,9 @@ const TOOL_KEYS = Object.fromEntries(TOOLS.map(([k, , key]) => [key.toLowerCase(
 const BOX_TOOLS = new Set(['rect', 'roundrect', 'ellipse', 'polygon', 'panel']);
 const HANDLES = { nw: [0, 0], n: [0.5, 0], ne: [1, 0], e: [1, 0.5], se: [1, 1], s: [0.5, 1], sw: [0, 1], w: [0, 0.5] };
 const CURSORS = { nw: 'nwse-resize', se: 'nwse-resize', ne: 'nesw-resize', sw: 'nesw-resize', n: 'ns-resize', s: 'ns-resize', e: 'ew-resize', w: 'ew-resize' };
-let CLIPBOARD = null, CLIP_MARK = '';   // copied objects, kept while the app is open; CLIP_MARK: text put on the system clipboard on copy, so a paste knows the objects are newer than any picture there
-const CLIP_TAG = 'padarthkhoj-figure-objects:';
+let CLIPBOARD = null;   // copied objects, kept while the app is open
+let CLIP_PICTURE = null;   // the picture of them on the computer's clipboard: a promise of its mark, or of null when it could not be put there
+let CLIP_WRITING = 0;   // pictures of objects on their way to the clipboard
 
 export class FigureMakerPage {
   /** ✦ Assistant: what may be changed here, and applying the checked changes. */
@@ -179,10 +181,8 @@ export class FigureMakerPage {
       if (!this.container.isConnected) return;
       const t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA)$/.test(t.tagName))) return;
       this._pasteSeen = true;
-      const text = e.clipboardData?.getData('text/plain') || '';
-      const ours = CLIPBOARD && (!CLIP_MARK || text.startsWith(CLIP_TAG));   // our objects were copied last: an old picture on the clipboard must not win
-      const pics = ours ? [] : clipboardPictures(e);
-      if (pics.length) { e.preventDefault(); this.importFiles(pics.map((f, i) => (f.name && f.name !== 'image.png' ? f : new File([f], `pasted-${i + 1}.png`, { type: f.type })))); }
+      const pics = clipboardPictures(e);
+      if (pics.length) { e.preventDefault(); this._pastePictures(pics); }
       else if (CLIPBOARD) { e.preventDefault(); this.paste(); }
     };
     document.addEventListener('paste', this._onPaste);
@@ -347,11 +347,33 @@ export class FigureMakerPage {
   _nearAnchor(x, y, tol, exclude) { let best = null, bd = tol; for (const [ax, ay] of this._anchorPts(exclude)) { const d = Math.hypot(ax - x, ay - y); if (d <= bd) { bd = d; best = [ax, ay]; } } return best; }
   _one() { return this.sel.length === 1 ? this.doc.objects.find(o => o.id === this.sel[0]) : null; }
   _selObjs() { return topLevel(this.doc, this.sel); }
+  /** Copy the selection: the objects for this app, and a picture of them for other programs. */
   copy() {
-    CLIPBOARD = clone(this._selObjs());
-    CLIP_MARK = CLIP_TAG + Date.now();
-    try { navigator.clipboard.writeText(CLIP_MARK).catch(() => { CLIP_MARK = ''; }); } catch { CLIP_MARK = ''; }
-    this._toast(`${CLIPBOARD.length} object${CLIPBOARD.length === 1 ? '' : 's'} copied`); }
+    CLIPBOARD = clone(this._selObjs()); if (!CLIPBOARD.length) return null;
+    const n = `${CLIPBOARD.length} object${CLIPBOARD.length === 1 ? '' : 's'} copied`, doc = selectionDoc(this.doc, CLIPBOARD, this.measure);
+    return this._toClipboard(async () => {
+      const cv = doc && trimCanvas(await this._raster(doc, copyDpi(doc.page.w, doc.page.h), true)); if (!cv) throw new Error('There is nothing visible to copy.'); return cv;
+    }).then(() => this._toast(`${n}. Paste them here, or as a picture in PowerPoint or Word.`), () => this._toast(`${n}. Paste them here. For other programs use Export: the browser did not allow a picture on the clipboard.`));
+  }
+  /** The whole page as a picture on the clipboard. */
+  async copyPage({ dpi = 300, transparent = false } = {}) {
+    this._commitText();
+    const at = copyDpi(this.doc.page.w, this.doc.page.h, dpi, 32e6);
+    await this._toClipboard(() => this._raster(this.doc, at, transparent), true); return at;
+  }
+  _toClipboard(make, page = false) {
+    let mark = null;
+    const done = writePicture(async () => { const cv = await make(); mark = pictureMark(cv, cv.width, cv.height); return cv; });
+    if (!page) { CLIP_WRITING++; const end = () => { CLIP_WRITING--; }; done.then(end, end); }
+    CLIP_PICTURE = page ? done.then(() => ({ page: true }), () => null) : done.then(() => mark, () => null);
+    return done;
+  }
+  /** A picture on the clipboard: our own stands for the copied objects, any other is newer and is placed on the page. */
+  async _pastePictures(pics) {
+    if (CLIPBOARD && CLIP_WRITING) { this.paste(); return; }   // copied a moment ago: the picture on the clipboard is still the one before
+    if (CLIPBOARD) { const mark = await CLIP_PICTURE; if (!mark || (!mark.page && pics.length === 1 && sameMark(mark, await fileMark(pics[0])))) { this.paste(); return; } }
+    this.importFiles(pics.map((f, i) => (f.name && f.name !== 'image.png' ? f : new File([f], `pasted-${i + 1}.png`, { type: f.type }))));
+  }
   paste() {
     if (!CLIPBOARD?.length) return;
     this._record();
@@ -478,7 +500,7 @@ export class FigureMakerPage {
           <p class="fm-note" data-info></p>
           ${this._exportExtrasHtml()}
         </div>
-      </div>`, '<span></span><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="button" class="btn btn-primary" data-go>Export</button>', 'fm-expdlg');
+      </div>`, '<button type="button" class="btn btn-ghost" data-copypage title="The whole page on the clipboard, with the resolution and background above">Copy page as picture</button><span></span><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="button" class="btn btn-primary" data-go>Export</button>', 'fm-expdlg');
     const q = sel => m.el.querySelector(sel);
     const refresh = () => {
       const j = J[o.journal] || J.none, vec = o.format === 'pdf' || o.format === 'svg', px = pagePixels(this.doc, +o.dpi);
@@ -508,6 +530,8 @@ export class FigureMakerPage {
     m.el.addEventListener('click', async e => {
       const ex = e.target.closest('[data-extra]');
       if (ex) { ex.disabled = true; try { await this._exportExtra(ex.dataset.extra, o); } catch (err) { showMessage(err.message || String(err)); } ex.disabled = false; return; }
+      const cp = e.target.closest('[data-copypage]');
+      if (cp) { cp.disabled = true; try { const at = await this.copyPage(o); m.close(); this._toast(`Page copied as a picture (${at} dpi). Paste it in PowerPoint or Word.`); } catch (err) { showMessage(err.message || 'The page could not be copied: use Export instead.'); } cp.disabled = false; return; }
       const sh = e.target.closest('[data-showc]'), fx = e.target.closest('[data-fixc]');
       if (sh) { const ids = this._checks[+sh.dataset.showc].ids; m.close(); this.select(this._topIds(ids)); this._toast('Selected. Press Ctrl/⌘+E to open Export again.'); return; }
       if (fx) { const f = this._checks[+fx.dataset.fixc].fix; if (f.kind === 'width') { this._record(); this.doc.page.w = f.value; this.doc.page.preset = 'custom'; this.fit(); this._changed(); this._toast(`Page width set to ${f.value} cm. Move or resize the contents to fit the new width.`); } refresh(); return; }
@@ -527,12 +551,24 @@ export class FigureMakerPage {
     const ctx = cv.getContext('2d'); if (!ctx) return; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     drawDoc(ctx, transparent ? { ...d, page: { ...d.page, transparent: true } } : d, { k, measure: this.measure, clip: true, images: id => this._imgSrc(id) });
   }
+  /** A document with its pictures loaded, ready to draw. */
+  async _readyDoc(d0, transparent) {
+    const imgs = new Map(), measure = d0 === this.doc ? this.measure : textMeasurer(document.createElement('canvas').getContext('2d'), d0);
+    for (const o of walk(d0.objects)) if (isImage(o) && !imgs.has(o.asset) && d0.assets?.[o.asset]) imgs.set(o.asset, await loadImage(d0.assets[o.asset].data));
+    return { d: { ...d0, page: { ...d0.page, transparent: Boolean(transparent) } }, images: id => imgs.get(id) || null, measure };
+  }
+  /** A page drawn on a canvas at a resolution. */
+  async _raster(doc, dpi, transparent) {
+    const { d, images, measure } = await this._readyDoc(doc, transparent), px = pagePixels(d, dpi);
+    if (px.w * px.h > MAX_PIXELS) throw new Error('That size and resolution exceed 64 megapixels: choose a lower resolution.');
+    const cv = document.createElement('canvas'); cv.width = px.w; cv.height = px.h;
+    const ctx = cv.getContext('2d'); if (!ctx) throw new Error('The browser could not make a picture this large.');
+    drawDoc(ctx, d, { k: px.w / d.page.w, measure, clip: true, images }); return cv;
+  }
   /** The figure as a file: { blob, ext }. opts: { format pdf | svg | png | tiff, dpi, transparent }. */
   async exportBlob({ format = 'pdf', dpi = 600, transparent = false, doc = null } = {}) {
     this._commitText();
-    const d0 = doc || this.doc, imgs = new Map(), measure = doc ? textMeasurer(document.createElement('canvas').getContext('2d'), doc) : this.measure;
-    for (const o of walk(d0.objects)) if (isImage(o) && !imgs.has(o.asset) && d0.assets?.[o.asset]) imgs.set(o.asset, await loadImage(d0.assets[o.asset].data));
-    const d = { ...d0, page: { ...d0.page, transparent: Boolean(transparent) } }, images = id => imgs.get(id) || null;
+    const { d, images, measure } = await this._readyDoc(doc || this.doc, transparent);
     if (format === 'svg' || format === 'pdf') {
       const k = 72 / 2.54, W = d.page.w * k, H = d.page.h * k, vc = new VectorContext(W, H);
       drawDoc(vc, d, { k, measure, clip: true, images });
@@ -540,11 +576,8 @@ export class FigureMakerPage {
       const pdf = await vc.toPDF({ widthPt: W, heightPt: H, title: d.name || 'Figure' });
       return { blob: pdf instanceof Blob ? pdf : new Blob([pdf], { type: 'application/pdf' }), ext: 'pdf' };
     }
-    const px = pagePixels(d, dpi); if (px.w * px.h > MAX_PIXELS) throw new Error('That size and resolution exceed 64 megapixels: choose a lower resolution.');
-    const cv = document.createElement('canvas'); cv.width = px.w; cv.height = px.h;
-    const ctx = cv.getContext('2d'); if (!ctx) throw new Error('The browser could not make a picture this large.');
-    drawDoc(ctx, d, { k: px.w / d.page.w, measure, clip: true, images });
-    if (format === 'tiff') { const img = ctx.getImageData(0, 0, px.w, px.h), out = encodeTiff(img.data, px.w, px.h, { dpi, alpha: Boolean(transparent) }); return { blob: out instanceof Blob ? out : new Blob([out], { type: 'image/tiff' }), ext: 'tif' }; }
+    const cv = await this._raster(doc || this.doc, dpi, transparent);
+    if (format === 'tiff') { const img = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height), out = encodeTiff(img.data, cv.width, cv.height, { dpi, alpha: Boolean(transparent) }); return { blob: out instanceof Blob ? out : new Blob([out], { type: 'image/tiff' }), ext: 'tif' }; }
     const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (!blob) throw new Error('The browser could not make the PNG.');
     const withDpi = await withPngDpi(blob, dpi);
     return { blob: withDpi instanceof Blob ? withDpi : new Blob([withDpi], { type: 'image/png' }), ext: 'png' };
@@ -1205,6 +1238,7 @@ export class FigureMakerPage {
         <button type="button" class="btn btn-ghost" data-cmd="group" ${n < 2 ? 'disabled' : ''}>Group</button>
         <button type="button" class="btn btn-ghost" data-cmd="ungroup" ${objs.some(isGroup) ? '' : 'disabled'}>Ungroup</button>
         ${objs.filter(isPanel).length >= 2 ? '<button type="button" class="btn btn-ghost" data-cmd="merge" title="Join the selected panels into one">Merge panels</button>' : ''}
+        <button type="button" class="btn btn-ghost" data-cmd="copy" title="Copy for this page, or as a picture for PowerPoint and Word (Ctrl/⌘+C)">Copy</button>
         <button type="button" class="btn btn-ghost" data-cmd="duplicate">Duplicate</button>
         <button type="button" class="btn btn-ghost" data-cmd="saveshape" title="Keep the selection in Shapes › My shapes, to use in any figure">Save as my shape…</button>
         <button type="button" class="btn btn-ghost" data-cmd="lock">${objs.every(o => o.locked) ? 'Unlock' : 'Lock'}</button>
@@ -1447,6 +1481,7 @@ export class FigureMakerPage {
     else if (cmd === 'split') { const o = this._one(); if (!isPanel(o)) return; this._record(); this.sel = splitPanel(this.doc, o.id, this.splitRows || 1, this.splitCols || 2, this.layGap ?? 0.3); this._changed(); }
     else if (cmd === 'group') this.groupSel();
     else if (cmd === 'ungroup') this.ungroupSel();
+    else if (cmd === 'copy') this.copy();
     else if (cmd === 'duplicate') this.duplicateSel();
     else if (cmd === 'delete') this.deleteSel();
     else if (cmd === 'lock') { this._record(); const objs = this._selObjs(), to = !objs.every(o => o.locked); objs.forEach(o => { o.locked = to; }); this._changed(); }
