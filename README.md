@@ -348,7 +348,7 @@ The files sit in `public/examples/` and download only when the button is pressed
 
 ## Data privacy and scientific responsibility
 
-Uploaded structures and result files are processed locally in the browser. The static application does not require a server-side upload service. Users remain responsible for validating pseudopotentials, convergence parameters, magnetic states, k-point paths, adsorption geometries, charge conventions, and all generated scientific results before using them in research.
+Uploaded structures and result files are processed locally in the browser. The static application does not require a server-side upload service. The public website counts visits and opened tools with [GoatCounter](https://www.goatcounter.com), without cookies and without anything from your files; Home has a switch to turn this off. The downloaded app counts nothing. Users remain responsible for validating pseudopotentials, convergence parameters, magnetic states, k-point paths, adsorption geometries, charge conventions, and all generated scientific results before using them in research.
 
 ## Citation
 

@@ -29,6 +29,10 @@ The app shows its version in the sidebar.
 - **Own settings:** this version uses its own names in the browser's storage. On the first start it copies the look and the DOS and Orbital Metrics templates of 1.0.0 once; after that the two versions do not affect each other.
 - **Reset app** deletes only what this version saved. **Layout & look only** now keeps every saved template, the open plotter project and the open figure, as its text says; before, some of them were deleted.
 
+### Visit counter on the website (new)
+- The public website counts visits and opened tools with GoatCounter, without cookies. File names, structures, results and typed text are never sent. Home says so and has a switch; browsers that ask not to be tracked are not counted.
+- The downloaded app counts nothing.
+
 ### Article and citation
 - The article about Padarthkhoj Tools (*ACS Applied Energy Materials*, in press) is shown on Home and the developer page. **Cite**, at the top of every page, copies the citation or BibTeX.
 

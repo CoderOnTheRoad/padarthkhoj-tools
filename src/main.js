@@ -1,5 +1,6 @@
 import { openCite } from './lib/paper.js';
 import { adoptV1Settings } from './lib/ownStorage.js';
+import { countTool, countVisit } from './lib/visitCount.js';
 import { bindVersionMenu, versionMenu } from './lib/versionMenu.js';
 import { enhanceSidePanel } from './lib/sidePanel.js';
 import { applyPendingReset, openResetDialog } from './lib/appReset.js';
@@ -235,6 +236,7 @@ function navigate(pageId) {
     currentPage = page;
     content.pkPage = page;   // the open tool, for debugging and the browser tests
     page.render();
+    if (pageId !== 'home' && pageId !== 'developer-profile') countTool(pageId, config.title);
     panelChrome?.dispose(); panelChrome = enhanceSidePanel(content, pageId);
     mainActions?.dispose(); mainActions = watchMainAction(content, pageId);
     startScreen?.dispose(); startScreen = watchStartScreen(content, pageId);
@@ -477,7 +479,7 @@ function init() {
   window.addEventListener('pk-open-builder', event => { appState.pendingStructure = { target: 'structure-builder', ...event.detail }; navigate('structure-builder'); });
   // a builder window popped out into its own browser window
   if (/^#builder-popout=/.test(location.hash)) { document.documentElement.classList.add('pk-popout'); navigate('structure-builder'); }
-  else navigate('home');  // default page
+  else { countVisit(); navigate('home'); }  // default page
 }
 
 init();

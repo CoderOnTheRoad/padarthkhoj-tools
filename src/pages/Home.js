@@ -3,6 +3,7 @@ import { BENCHMARK, TASKS, TOOL_LINES } from '../lib/homeContent.js';
 import { escapeHTML } from '../lib/html.js';
 import { bindPaper, paperCard } from '../lib/paper.js';
 import { siteLinks } from '../lib/versionMenu.js';
+import { bindCountNote, countNote } from '../lib/visitCount.js';
 
 /** Groups and tools as the sidebar shows them, so names and icons are the same in both places. */
 function sidebarTools() {
@@ -34,9 +35,9 @@ export class HomePage {
           <button type="button" class="home-tool" data-go="${t.id}"><span class="home-icon">${t.icon}</span><span><b>${escapeHTML(t.name)}</b><small>${escapeHTML(TOOL_LINES[t.id] || '')}</small></span></button>`).join('')}</div></div>`).join('')}</section>
       <section aria-labelledby="home-paper"><h2 id="home-paper">Cite this work</h2>${paperCard()}</section>
       <footer class="home-foot"><p>${BENCHMARK.checks} benchmark checks in ${BENCHMARK.suites} suites pass in this version.</p>
-        <p>${away(site.download, 'Download')}${away(site.install, 'Installation guide')}${away(site.manual, 'PDF manual')}<a href="https://sites.google.com/view/ematailab/home" target="_blank" rel="noopener">Padarthkhoj Lab</a><button type="button" data-go="developer-profile">Developer</button><a href="https://github.com/CoderOnTheRoad/padarthkhoj-tools" target="_blank" rel="noopener">GitHub</a><span>${escapeHTML(version)}</span></p></footer>
+        <p>${away(site.download, 'Download')}${away(site.install, 'Installation guide')}${away(site.manual, 'PDF manual')}<a href="https://sites.google.com/view/ematailab/home" target="_blank" rel="noopener">Padarthkhoj Lab</a><button type="button" data-go="developer-profile">Developer</button><a href="https://github.com/CoderOnTheRoad/padarthkhoj-tools" target="_blank" rel="noopener">GitHub</a><span>${escapeHTML(version)}</span></p>${countNote()}</footer>
     </div></div>`;
-    bindPaper(this.container);
+    bindPaper(this.container); bindCountNote(this.container);
     this.container.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => this.navigate(b.dataset.go)));
     this.container.querySelector('[data-example]').addEventListener('click', () => { this.appState.openExample = true; this.navigate('cif-editor'); });
   }

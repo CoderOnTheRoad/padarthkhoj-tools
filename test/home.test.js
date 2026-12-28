@@ -12,7 +12,7 @@ test('Home describes every sidebar tool, and nothing else', () => {
   for (const id of TASKS.flatMap(t => t.tools)) assert.ok(tools.includes(id), id);
 });
 test('the app opens on Home, and Home is the first sidebar item', () => {
-  assert.match(main, /else navigate\('home'\)/);
+  assert.match(main, /else \{ countVisit\(\); navigate\('home'\); \}/);
   assert.equal(html.match(/class="nav-item[^"]*" data-page="([^"]+)"/)[1], 'home');
 });
 test('the benchmark numbers on Home are those of the newest changelog entry', () => {
