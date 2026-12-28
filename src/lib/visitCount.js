@@ -1,5 +1,5 @@
 // Counts visits and opened tools on the public website (GoatCounter, no cookies). Nothing else is sent: no file names,
-// structures, results or typed text. The downloaded app and local copies never count.
+// structures, results or typed text. Home shows the number of visits. The downloaded app and local copies never count.
 export const COUNTER = 'https://padarthkhojtools.goatcounter.com/count';
 const OFF = 'skipgc';   // GoatCounter's own name for "do not count me"; the download and installation pages read it too
 
@@ -47,7 +47,26 @@ export function countNote() {
 }
 const noteText = () => countingOff() ? 'Your visits are not counted.' : 'This website counts visits and opened tools, without cookies. Your files are never sent.';
 const switchText = () => countingOff() ? 'Count my visits' : 'Do not count my visits';
+
+/** "1,240 visits since December 2026", or nothing while the number is small or unreadable. GoatCounter sends text such as "1 240". */
+export const SHOW_FROM = 100;
+export function visitsText(answer) {
+  const digits = String(answer?.count ?? '').replace(/[\s\u202f\u00a0,.'’]/g, ''), n = /^\d+$/.test(digits) ? Number(digits) : 0;
+  return n >= SHOW_FROM ? `${n.toLocaleString('en-US')} visits since December 2026.` : '';
+}
+let visits = null;   // asked once for each time the app is loaded; asking counts nothing
+function loadVisits() {
+  visits ??= fetch(`${COUNTER.replace(/count$/, 'counter/')}${encodeURIComponent('/v2/')}.json`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(r => (r.ok ? r.json() : null)).then(visitsText).catch(() => '');   // switched off, blocked or offline: no line
+  return visits;
+}
+async function showVisits(root) {
+  const line = root.querySelector('.home-count'); if (!line || !isWebsite()) return;
+  const text = await loadVisits(); if (text && line.isConnected) line.prepend(Object.assign(document.createElement('span'), { className: 'home-visits', textContent: text }));
+}
+
 export function bindCountNote(root) {
+  showVisits(root);
   const button = root.querySelector('[data-count-switch]');
   button?.addEventListener('click', () => {
     if (!setCountingOff(!countingOff())) { button.previousElementSibling.textContent = 'Your browser blocks saved settings, so this choice cannot be kept.'; return; }

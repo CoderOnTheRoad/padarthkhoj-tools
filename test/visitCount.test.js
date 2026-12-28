@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { COUNTER, browserSaysNo, cameFrom, countNote, countURL, countingOff, isWebsite, setCountingOff } from '../src/lib/visitCount.js';
+import { COUNTER, browserSaysNo, cameFrom, countNote, countURL, countingOff, isWebsite, setCountingOff, visitsText } from '../src/lib/visitCount.js';
 
 const memory = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) }; };
 
@@ -20,6 +20,10 @@ test('the source of a visit survives the forwarding from the main address, and t
   const s = memory(), own = 'https://coderontheroad.github.io/padarthkhoj-tools/';
   s.setItem('pk-came-from', 'https://www.linkedin.com/'); assert.equal(cameFrom(own, s), 'https://www.linkedin.com/'); assert.equal(cameFrom(own, s), '');
   s.setItem('pk-came-from', ''); assert.equal(cameFrom(own, s), ''); assert.equal(cameFrom('https://doi.org/', memory()), 'https://doi.org/');
+});
+test('Home shows the number of visits from 100 on, and nothing for an answer it cannot read', () => {
+  for (const [count, text] of [['1\u202f240', '1,240'], ['1,240', '1,240'], ['1.240', '1,240'], ['100', '100'], [2500000, '2,500,000']]) assert.equal(visitsText({ count }), `${text} visits since December 2026.`);
+  for (const answer of [{ count: '99' }, { count: '0' }, { count: '<b>500</b>' }, { count: '' }, {}, null]) assert.equal(visitsText(answer), '');
 });
 test('the visitor and the browser can say no', () => {
   const s = memory(); assert.equal(countingOff(s), false); setCountingOff(true, s); assert.equal(countingOff(s), true); setCountingOff(false, s); assert.equal(countingOff(s), false);
