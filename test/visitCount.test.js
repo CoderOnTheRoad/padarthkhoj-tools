@@ -21,9 +21,13 @@ test('the source of a visit survives the forwarding from the main address, and t
   s.setItem('pk-came-from', 'https://www.linkedin.com/'); assert.equal(cameFrom(own, s), 'https://www.linkedin.com/'); assert.equal(cameFrom(own, s), '');
   s.setItem('pk-came-from', ''); assert.equal(cameFrom(own, s), ''); assert.equal(cameFrom('https://doi.org/', memory()), 'https://doi.org/');
 });
-test('Home shows the number of visits from 100 on, and nothing for an answer it cannot read', () => {
-  for (const [count, text] of [['1\u202f240', '1,240'], ['1,240', '1,240'], ['1.240', '1,240'], ['100', '100'], [2500000, '2,500,000']]) assert.equal(visitsText({ count }), `${text} visits since December 2026.`);
-  for (const answer of [{ count: '99' }, { count: '0' }, { count: '<b>500</b>' }, { count: '' }, {}, null]) assert.equal(visitsText(answer), '');
+test('Home shows the visits and all counts, and nothing for an answer it cannot read', () => {
+  const line = (visits, all) => visitsText({ count: visits }, all === undefined ? null : { count: all });
+  assert.equal(line('90', '348'), '90 visits · 348 page views, tool opens and downloads since 28 December 2026');
+  for (const text of ['1\u202f240', '1,240', '1.240']) assert.equal(line(text), '1,240 visits since 28 December 2026');
+  assert.equal(line('1', '1'), '1 visit since 28 December 2026');
+  assert.equal(line('90', '40'), '90 visits since 28 December 2026');   // the two numbers are up to four hours apart
+  for (const answer of [{ count: '0' }, { count: '<b>500</b>' }, { count: '' }, {}, null]) assert.equal(visitsText(answer, { count: '348' }), '');
 });
 test('the visitor and the browser can say no', () => {
   const s = memory(); assert.equal(countingOff(s), false); setCountingOff(true, s); assert.equal(countingOff(s), true); setCountingOff(false, s); assert.equal(countingOff(s), false);

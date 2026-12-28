@@ -48,18 +48,18 @@ export function countNote() {
 const noteText = () => countingOff() ? 'Your visits are not counted.' : 'This website counts visits and opened tools, without cookies. Your files are never sent.';
 const switchText = () => countingOff() ? 'Count my visits' : 'Do not count my visits';
 
-/** "1,240 visits since December 2026", or nothing while the number is small or unreadable. GoatCounter sends text such as "1 240". */
-export const SHOW_FROM = 100;
-export function visitsText(answer) {
-  const digits = String(answer?.count ?? '').replace(/[\s\u202f\u00a0,.'’]/g, ''), n = /^\d+$/.test(digits) ? Number(digits) : 0;
-  return n >= SHOW_FROM ? `${n.toLocaleString('en-US')} visits since December 2026.` : '';
+/** GoatCounter sends a number as text such as "1 240"; anything unreadable is 0. */
+const readCount = answer => { const digits = String(answer?.count ?? '').replace(/[\s\u202f\u00a0,.'’]/g, ''); return /^\d+$/.test(digits) ? Number(digits) : 0; };
+/** The line with the numbers. `all` adds up every count: visits, other pages, opened tools and downloads, so one person is in it several times. */
+export function visitsText(visitAnswer, allAnswer) {
+  const visits = readCount(visitAnswer), all = readCount(allAnswer), n = x => x.toLocaleString('en-US');
+  if (!visits) return '';
+  return `${n(visits)} ${visits === 1 ? 'visit' : 'visits'}${all > visits ? ` · ${n(all)} page views, tool opens and downloads` : ''} since 28 December 2026`;
 }
-let visits = null;   // asked once for each time the app is loaded; asking counts nothing
-function loadVisits() {
-  visits ??= fetch(`${COUNTER.replace(/count$/, 'counter/')}${encodeURIComponent('/v2/')}.json`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
-    .then(r => (r.ok ? r.json() : null)).then(visitsText).catch(() => '');   // switched off, blocked or offline: no line
-  return visits;
-}
+const ask = path => fetch(`${COUNTER.replace(/count$/, 'counter/')}${encodeURIComponent(path)}.json`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+  .then(r => (r.ok ? r.json() : null)).catch(() => null);   // switched off, blocked or offline: no number
+let numbers = null;   // asked once for each time the app is loaded; asking counts nothing
+const loadVisits = () => (numbers ??= Promise.all([ask('/v2/'), ask('TOTAL')]).then(answers => visitsText(...answers)));
 async function showVisits(root) {
   const line = root.querySelector('.home-count'); if (!line || !isWebsite()) return;
   const text = await loadVisits(); if (text && line.isConnected) line.prepend(Object.assign(document.createElement('span'), { className: 'home-visits', textContent: text }));

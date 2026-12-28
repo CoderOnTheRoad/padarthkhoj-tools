@@ -50,6 +50,7 @@ a.home-btn { display: inline-flex; align-items: center; border-radius: var(--sci
 .home-foot { padding-top: 16px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: var(--fs-md); color: var(--text-dim); }
 .home-foot p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
 .home-foot .home-count { flex-basis: 100%; }
+.home-foot .home-visits { flex-basis: 100%; color: var(--text); font-weight: 600; }
 .home-foot :is(a, button) { padding: 0; border: 0; background: none; color: var(--accent); font-size: inherit; text-decoration: none; }
 .home-foot :is(a, button):hover { text-decoration: underline; }
 

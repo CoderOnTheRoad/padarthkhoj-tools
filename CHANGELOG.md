@@ -31,7 +31,7 @@ The app shows its version in the sidebar.
 
 ### Visit counter on the website (new)
 - The public website counts visits and opened tools with GoatCounter, without cookies. File names, structures, results and typed text are never sent. Home says so and has a switch; browsers that ask not to be tracked are not counted.
-- From 100 visits on, Home on the website shows the number of visits since December 2026.
+- Home on the website shows the number of visits, and of all page views, tool opens and downloads, since 28 December 2026.
 - The downloaded app counts nothing.
 
 ### Article and citation
