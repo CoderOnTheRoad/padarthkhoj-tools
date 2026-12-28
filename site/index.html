@@ -15,6 +15,7 @@
   <script>
     // The version that the main address opens: 'v1/' or 'v2/'. Change it here only.
     const DEFAULT_VERSION = 'v2/';
+    try { sessionStorage.setItem('pk-came-from', document.referrer); } catch { /* storage blocked */ }   // for the visit count of version 2
     location.replace(DEFAULT_VERSION + location.search + location.hash);
   </script>
 </head>

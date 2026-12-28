@@ -50,3 +50,5 @@ kbd { padding: 1px 7px; border: 1px solid var(--line); border-radius: 5px; backg
 dt { font-weight: 650; } dd { margin: 0; max-width: 42em; } @media (max-width: 700px) { .rows > div { grid-template-columns: 1fr; } }
 .os-part section + section { margin-top: 48px; } .os-part[hidden] { display: none; }
 .jump { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 14px; }
+.count-note { margin: 10px 0 0; font-size: .875rem; }
+.count-note button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }

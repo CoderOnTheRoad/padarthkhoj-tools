@@ -26,6 +26,7 @@
   <section class="version"><h2>Still not working?</h2>{{guide.help}}</section>
   <section class="version"><h2>Linux and version {{v1.number}}</h2><p>On Linux, install Node.js or Python 3, unzip the app and run <code>sh start-linux.sh</code>. Version {{v1.number}} is installed in the same way as version {{v2.number}}. All files are on the <a href="../versions/">download page</a>.</p></section>
   <footer>The pictures are simplified drawings, so your screen can look a little different. · <a href="../versions/">Downloads</a> · <a href="https://github.com/CoderOnTheRoad/padarthkhoj-tools">GitHub</a></footer>
+  <p class="count-note" hidden></p>
 </main>
 <script>
   const tabs = [...document.querySelectorAll('[data-tab]')], parts = [...document.querySelectorAll('.os-part')];
@@ -41,5 +42,6 @@
     button.setAttribute('aria-label', `Copy ${line.textContent}`); line.append(button);
     button.addEventListener('click', async () => { try { await navigator.clipboard.writeText(line.querySelector('code').textContent); button.textContent = 'Copied'; setTimeout(() => { button.textContent = 'Copy'; }, 1500); } catch { getSelection().selectAllChildren(line.querySelector('code')); } }); });
 </script>
+<script src="../count.js"></script>
 </body>
 </html>

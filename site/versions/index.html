@@ -61,6 +61,7 @@
     <p>{{citation}}</p>
   </section>
   <footer><a href="https://github.com/CoderOnTheRoad/padarthkhoj-tools">GitHub</a> · <a href="https://sites.google.com/view/ematailab/home">Padarthkhoj Lab</a> · Free software under the GNU GPL, version 3</footer>
+  <p class="count-note" hidden></p>
 </main>
 <script>
   // Marks the row of the visitor's own system. Phones and tablets use the app online.
@@ -68,5 +69,6 @@
   const os = touch ? '' : /win/i.test(system) ? 'windows' : /mac/i.test(system) ? 'mac' : /linux/i.test(system) ? 'linux' : '';
   if (os) document.querySelectorAll(`[data-os="${os}"]`).forEach(row => { row.classList.add('yours'); row.querySelector('strong').insertAdjacentHTML('beforeend', '<br><span>Your computer</span>'); });
 </script>
+<script src="../count.js"></script>
 </body>
 </html>

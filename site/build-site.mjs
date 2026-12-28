@@ -64,7 +64,7 @@ for (const v of versions) {
 const { PAPER, citationText, paperStatus } = await import(pathToFileURL(path.join(v1, 'src/lib/paper.js')));
 const values = { paperStatus: html(paperStatus()), citation: html(citationText()).replace(html(PAPER.doi), PAPER.online ? `<a href="https://doi.org/${html(PAPER.doi)}">${html(PAPER.doi)}</a>` : html(PAPER.doi)) };
 for (const v of versions) Object.assign(values, { [`${v.id}.date`]: v.date ? `Released ${v.date}` : '' }, Object.fromEntries(['number', 'zip', 'size', 'winZip', 'winSize', 'source'].map(key => [`${v.id}.${key}`, v[key]])));
-fs.copyFileSync(path.join(here, 'site.css'), path.join(out, 'site.css')); fs.cpSync(path.join(here, 'fonts'), path.join(out, 'fonts'), { recursive: true });
+for (const file of ['site.css', 'count.js']) fs.copyFileSync(path.join(here, file), path.join(out, file)); fs.cpSync(path.join(here, 'fonts'), path.join(out, 'fonts'), { recursive: true });
 
 // The installation guide: one text, once with links inside the website and once for the PDF.
 const guideFor = root => { const v = versions.at(-1); return { ...v, port: port(v.id), online: `${root}${v.id}/`, zip: `${root}downloads/${v.zip}`, winZip: `${root}downloads/${v.winZip}` }; };
