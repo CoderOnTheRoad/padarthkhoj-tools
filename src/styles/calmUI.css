@@ -509,9 +509,9 @@ body[data-group="qe"]     { --grp: var(--grp-qe, var(--accent)); }
 .pk-paper-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; font-size: var(--fs-xs); color: var(--text-dim); }
 .pk-paper-row > span { margin-right: auto; user-select: text; }
 .pk-paper-row a { color: var(--accent); }
-.pk-paper-row button { height: 26px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--border-hi, var(--border)); background: transparent; color: var(--text); font-size: var(--fs-xs); cursor: pointer; }
-.pk-paper-row button:hover { background: var(--bg-hover); }
-.pk-paper-row button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pk-paper-row button, .paper-files button { height: 26px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--border-hi, var(--border)); background: transparent; color: var(--text); font-size: var(--fs-xs); cursor: pointer; }
+.pk-paper-row button:hover, .paper-files button:hover { background: var(--bg-hover); }
+.pk-paper-row button:focus-visible, .paper-files button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pk-cite-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 37px; }
 .pk-cite-btn span:first-child { color: var(--accent); font-size: 1.7em; line-height: 0; transform: translateY(.2em); }
 @media (max-width: 900px) { .pk-cite-label { display: none; } }
@@ -522,4 +522,8 @@ body[data-group="qe"]     { --grp: var(--grp-qe, var(--accent)); }
 .pk-cite [data-close] { width: 28px; height: 28px; border: 0; background: none; color: var(--text-dim); font-size: 1.2rem; cursor: pointer; }
 .pk-cite-text { margin: 12px 0; font-size: var(--fs-sm); line-height: 1.55; user-select: text; overflow-wrap: anywhere; }
 .pk-cite-text a { color: var(--accent); }
+.paper-files { margin-top: 10px; font-size: var(--fs-sm); }
+.paper-files summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.paper-files ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.paper-files span { color: var(--text-dim); }
 .pk-cite-note { margin: 0; font-size: var(--fs-xs); color: var(--text-dim); }

@@ -4,12 +4,13 @@
 // CITATION.cff and README.md hold the same details; test/paper.test.js fails when they differ.
 // ───────────────────────────────────────────────────────
 import { escapeHTML } from './html.js';
+import { bindCitationFiles, citationFilesHTML } from './paperFiles.js';
 
 export const PAPER = Object.freeze({
   title: 'Padarthkhoj Tools: Platform-Independent Web-Based, Plugin for AI/ML-Assisted Pipeline in Material Discovery',
   authors: [['Ghosh', 'Sourav'], ['Jadhav', 'Om'], ['Thapa', 'Ranjit']],
   journal: 'ACS Applied Energy Materials', journalShort: 'ACS Appl. Energy Mater.',
-  doi: '10.1021/acsaem.6c03654', online: true, year: '2026', month: '12', issn: '2574-0962', volume: '', issue: '', pages: '',
+  doi: '10.1021/acsaem.6c03654', online: true, year: '2026', month: '12', published: '2026-12-29', issn: '2574-0962', volume: '', issue: '', pages: '',
 });
 
 const initials = given => given.split(/[\s-]+/).map(w => `${w[0]}.`).join(' ');
@@ -34,7 +35,7 @@ export function paperCard(p = PAPER) {
   return `<section class="pk-paper" aria-label="Article about Padarthkhoj Tools"><p class="pk-paper-status">${escapeHTML(paperStatus(p))}</p>
     <p class="pk-paper-title">${escapeHTML(p.title)}</p><p class="pk-paper-authors">${escapeHTML(p.authors.map(([family, given]) => `${given} ${family}`).join(', '))}</p>
     <div class="pk-paper-row"><span>DOI: ${p.online ? link(p, p.doi) : escapeHTML(p.doi)}</span>
-    <button type="button" data-copy-paper="text">Copy citation</button><button type="button" data-copy-paper="bibtex">BibTeX</button></div></section>`;
+    <button type="button" data-copy-paper="text">Copy citation</button><button type="button" data-copy-paper="bibtex">Copy BibTeX</button></div>${p.online ? citationFilesHTML() : ''}</section>`;
 }
 
 async function copy(text) {
@@ -45,9 +46,10 @@ async function copy(text) {
 }
 /** Make the copy buttons inside `root` work. */
 export function bindPaper(root) {
+  bindCitationFiles(root, PAPER, bibtex());
   root.querySelectorAll('[data-copy-paper]').forEach(button => button.addEventListener('click', async event => {
     event.preventDefault(); event.stopPropagation();
-    const label = button.dataset.copyPaper === 'text' ? 'Copy citation' : 'BibTeX', text = button.dataset.copyPaper === 'text' ? citationText() : bibtex();
+    const label = button.dataset.copyPaper === 'text' ? 'Copy citation' : 'Copy BibTeX', text = button.dataset.copyPaper === 'text' ? citationText() : bibtex();
     if (await copy(text)) { button.textContent = 'Copied ✓'; setTimeout(() => { button.textContent = label; }, 1600); } else window.prompt('Copy the citation:', text.replace(/\n\s*/g, ' '));
   }));
 }

@@ -35,7 +35,7 @@ The app shows its version in the sidebar.
 - The downloaded app counts nothing.
 
 ### Article and citation
-- The article about Padarthkhoj Tools (*ACS Applied Energy Materials*, 2026, https://doi.org/10.1021/acsaem.6c03654) is shown on Home and the developer page. **Cite**, at the top of every page, copies the citation or BibTeX.
+- The article about Padarthkhoj Tools (*ACS Applied Energy Materials*, 2026, https://doi.org/10.1021/acsaem.6c03654) is shown on Home and the developer page. **Cite**, at the top of every page, copies the citation or BibTeX and downloads the citation file for Zotero, Reference Manager, EasyBib, Bookends, Mendeley, Papers, EndNote, EndNote Fusion and BibTeX.
 
 ### Structure Image Studio: highlight groups (new)
 - **Several highlights in different colours:** every selection you highlight becomes a group with its own halo colour, its own atom colour, or both. Rename a group, select its atoms again, add atoms or remove it. An atom is in one group.
