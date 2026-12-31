@@ -19,6 +19,12 @@
 .paper-card p { color:var(--text-mid); line-height:1.6; margin:8px 0; }
 .paper-card .paper-status { color:var(--accent); }
 .paper-card a, .paper-full-citation a { color:var(--accent); }
+.paper-files { margin-top:14px; }
+.paper-files summary { width:fit-content; color:var(--accent); cursor:pointer; }
+.paper-files ul { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; padding:0; list-style:none; }
+.paper-files button { padding:6px 10px; border:1px solid var(--border); border-radius:6px; background:transparent; color:var(--text); font:inherit; font-size:.875rem; cursor:pointer; }
+.paper-files button:hover { border-color:var(--accent); }
+.paper-files span { color:var(--text-dim); }
 .paper-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
 .paper-copy-status:empty { display:none; }
 .paper-card .paper-copy-status { color:var(--text-dim); }

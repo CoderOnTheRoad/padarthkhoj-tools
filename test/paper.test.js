@@ -72,7 +72,7 @@ test('copy controls report success only after clipboard or fallback succeeds', a
     Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { clipboard } });
     Object.defineProperty(globalThis, 'document', { configurable: true, value: document });
     Object.defineProperty(globalThis, 'setTimeout', { configurable: true, value: () => {} });
-    bindPaperButtons({ querySelectorAll: () => [button] });
+    bindPaperButtons({ querySelectorAll: selector => (selector === '[data-paper-copy]' ? [button] : []) });
     await button.click();
     assert.equal(copiedText, citationText());
     assert.equal(button.textContent, 'Copied ✓');

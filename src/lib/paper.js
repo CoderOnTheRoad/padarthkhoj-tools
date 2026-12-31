@@ -1,4 +1,5 @@
 import { escapeHTML } from './html.js';
+import { bindCitationFiles, citationFilesHTML } from './paperFiles.js';
 
 export const PAPER = {
   title: 'Padarthkhoj Tools: Platform-Independent Web-Based, Plugin for AI/ML-Assisted Pipeline in Material Discovery',
@@ -7,7 +8,7 @@ export const PAPER = {
   journalShort: 'ACS Appl. Energy Mater.',
   doi: '10.1021/acsaem.6c03654',
   online: true,
-  year: '2026', month: '12', issn: '2574-0962', volume: '', issue: '', pages: '',
+  year: '2026', month: '12', published: '2026-12-29', issn: '2574-0962', volume: '', issue: '', pages: '',
 };
 
 export function paperStatus(paper = PAPER) {
@@ -69,8 +70,9 @@ export function paperCardHTML(paper = PAPER) {
     <p>DOI: ${doiHTML}</p>
     <div class="paper-actions">
       <button type="button" class="btn" data-paper-copy="citation">Copy citation</button>
-      <button type="button" class="btn" data-paper-copy="bibtex">BibTeX</button>
+      <button type="button" class="btn" data-paper-copy="bibtex">Copy BibTeX</button>
     </div>
+    ${paper.online ? citationFilesHTML() : ''}
     <p class="paper-copy-status" role="status" aria-live="polite"></p>
   </section>`;
 }
@@ -100,6 +102,7 @@ async function copyText(text) {
 }
 
 export function bindPaperButtons(root, paper = PAPER) {
+  bindCitationFiles(root, paper, paperBibTeX(paper));
   root.querySelectorAll('[data-paper-copy]').forEach(button => {
     button.addEventListener('click', async () => {
       button.disabled = true;

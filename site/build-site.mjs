@@ -61,8 +61,11 @@ for (const v of versions) {
   v.source = `${REPO}/archive/refs/heads/${v.id === 'v1' ? 'main' : v.id}.zip`; v.sourceFolder = `padarthkhoj-tools-${v.id === 'v1' ? 'main' : v.id.slice(1)}`;
 }
 
-const { citationHTML, paperStatus } = await import(pathToFileURL(path.join(v1, 'src/lib/paper.js')));
-const values = { paperStatus: html(paperStatus()), citation: citationHTML() };
+const { PAPER, citationHTML, paperBibTeX, paperStatus } = await import(pathToFileURL(path.join(v1, 'src/lib/paper.js')));
+const { CITATION_FILES, citationFile, citationFileName } = await import(pathToFileURL(path.join(v1, 'src/lib/paperFiles.js')));
+for (const ending of new Set(CITATION_FILES.map(([, e]) => e))) fs.writeFileSync(path.join(out, 'downloads', citationFileName(ending)), citationFile(ending, PAPER, paperBibTeX()));
+const citationFiles = CITATION_FILES.map(([name, ending]) => `<li><a href="../downloads/${citationFileName(ending)}" download>${name}</a> (.${ending})</li>`).join('');
+const values = { paperStatus: html(paperStatus()), citation: citationHTML(), citationFiles };
 for (const v of versions) Object.assign(values, { [`${v.id}.date`]: v.date ? `Released ${v.date}` : '' }, Object.fromEntries(['number', 'zip', 'size', 'winZip', 'winSize', 'source'].map(key => [`${v.id}.${key}`, v[key]])));
 for (const file of ['site.css', 'count.js']) fs.copyFileSync(path.join(here, file), path.join(out, file)); fs.cpSync(path.join(here, 'fonts'), path.join(out, 'fonts'), { recursive: true });
 
