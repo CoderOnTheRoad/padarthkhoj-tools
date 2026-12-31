@@ -1,5 +1,4 @@
-import { paperCardHTML, bindPaperButtons, citationText } from './lib/paper.js';
-import { escapeHTML } from './lib/html.js';
+import { paperCardHTML, bindPaperButtons, citationHTML } from './lib/paper.js';
 import { HomePage } from './pages/Home.js';
 import { CifEditorPage } from './pages/CifEditor.js';
 import { InputEditorPage } from './pages/InputEditor.js';
@@ -201,7 +200,7 @@ function setupStatusbar() {
   dialog.setAttribute('aria-label', 'Cite Padarthkhoj Tools');
   dialog.innerHTML = `<form method="dialog"><button class="btn paper-close" aria-label="Close citation window">Close</button></form>
     ${paperCardHTML()}
-    <p class="paper-full-citation">${escapeHTML(citationText())}</p>
+    <p class="paper-full-citation">${citationHTML()}</p>
     <p>Please also give the version you used (v1.0.0).</p>`;
   document.body.appendChild(dialog);
   bindPaperButtons(dialog);

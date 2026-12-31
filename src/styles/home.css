@@ -18,7 +18,7 @@
 .paper-card h2 { font-size:1.1rem; line-height:1.5; margin:10px 0; }
 .paper-card p { color:var(--text-mid); line-height:1.6; margin:8px 0; }
 .paper-card .paper-status { color:var(--accent); }
-.paper-card a { color:var(--accent); }
+.paper-card a, .paper-full-citation a { color:var(--accent); }
 .paper-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
 .paper-copy-status:empty { display:none; }
 .paper-card .paper-copy-status { color:var(--text-dim); }

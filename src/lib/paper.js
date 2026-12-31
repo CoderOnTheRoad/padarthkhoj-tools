@@ -6,13 +6,15 @@ export const PAPER = {
   journal: 'ACS Applied Energy Materials',
   journalShort: 'ACS Appl. Energy Mater.',
   doi: '10.1021/acsaem.6c03654',
-  online: false,
-  year: '', volume: '', issue: '', pages: '',
+  online: true,
+  year: '2026', month: '12', issn: '2574-0962', volume: '', issue: '', pages: '',
 };
 
 export function paperStatus(paper = PAPER) {
   return `${paper.online ? 'Published in' : 'Accepted in'} ${paper.journal}`;
 }
+
+export const paperURL = (paper = PAPER) => `https://doi.org/${paper.doi}`;
 
 export function citationText(paper = PAPER) {
   const authors = paper.authors.map(name => {
@@ -24,7 +26,15 @@ export function citationText(paper = PAPER) {
   const details = paper.online
     ? [paper.year, volume, paper.pages].filter(Boolean).join(', ')
     : 'in press';
-  return `${authors} ${paper.title}. ${paper.journalShort}${details ? `, ${details}` : ''}. DOI: ${paper.doi}`;
+  return `${authors} ${paper.title}. ${paper.journalShort}${details ? `${paper.online ? ' ' : ', '}${details}` : ''}. ${paper.online ? paperURL(paper) : `DOI: ${paper.doi}`}`;
+}
+
+const paperLink = (paper, text) => `<a href="${escapeHTML(paperURL(paper))}" target="_blank" rel="noopener noreferrer">${escapeHTML(text)}</a>`;
+
+/** The citation for a page, with the DOI as a link. */
+export function citationHTML(paper = PAPER) {
+  const text = escapeHTML(citationText(paper));
+  return paper.online ? text.replace(escapeHTML(paperURL(paper)), paperLink(paper, paperURL(paper))) : text;
 }
 
 export function paperBibTeX(paper = PAPER) {
@@ -38,19 +48,20 @@ export function paperBibTeX(paper = PAPER) {
     ['journal', paper.journal],
   ];
   if (paper.online) {
-    for (const [key, value] of [['year', paper.year], ['volume', paper.volume], ['number', paper.issue], ['pages', paper.pages]]) {
+    for (const [key, value] of [['year', paper.year], ['month', paper.month], ['volume', paper.volume], ['number', paper.issue], ['pages', paper.pages]]) {
       if (value) fields.push([key, value]);
     }
   } else fields.push(['note', 'in press']);
+  if (paper.issn) fields.push(['issn', paper.issn]);
   fields.push(['doi', paper.doi]);
+  if (paper.online) fields.push(['url', paperURL(paper)]);
   return `@article{ghosh_padarthkhoj_tools,\n${fields.map(([key, value]) => `  ${key.padEnd(7)} = {${value}}`).join(',\n')}\n}`;
 }
 
 export function paperCardHTML(paper = PAPER) {
-  const doi = escapeHTML(paper.doi);
   const doiHTML = paper.online
-    ? `<a href="${escapeHTML(`https://doi.org/${paper.doi}`)}" target="_blank" rel="noopener noreferrer">${doi}</a>`
-    : doi;
+    ? paperLink(paper, paper.doi)
+    : escapeHTML(paper.doi);
   return `<section class="paper-card" aria-label="Recommended article citation">
     <p class="paper-status">${escapeHTML(paperStatus(paper))}</p>
     <h2>${escapeHTML(paper.title)}</h2>

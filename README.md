@@ -1,6 +1,6 @@
 # Padarthkhoj Tools
 
-Article accepted in ACS Applied Energy Materials. DOI: 10.1021/acsaem.6c03654. See [Citation](#citation).
+Article published in *ACS Applied Energy Materials* (2026): [https://doi.org/10.1021/acsaem.6c03654](https://doi.org/10.1021/acsaem.6c03654). See [Citation](#citation).
 
 **This branch holds version 1.0.0.** Version 2.0.0 is on the branch [`v2`](https://github.com/CoderOnTheRoad/padarthkhoj-tools/tree/v2). Open or download either one: [Downloads](https://coderontheroad.github.io/padarthkhoj-tools/versions/). Step-by-step help for Mac and Windows: [Installation guide](https://coderontheroad.github.io/padarthkhoj-tools/install/), also as a [PDF manual](https://coderontheroad.github.io/padarthkhoj-tools/downloads/padarthkhoj-tools-installation-manual.pdf).
 
@@ -43,15 +43,18 @@ Uploaded structures and result files are processed locally in the browser. The s
 
 Please cite the article below and give the software version or commit used. Citation metadata is provided in [`CITATION.cff`](./CITATION.cff).
 
-Ghosh, S.; Jadhav, O.; Thapa, R. Padarthkhoj Tools: Platform-Independent Web-Based, Plugin for AI/ML-Assisted Pipeline in Material Discovery. ACS Appl. Energy Mater., in press. DOI: 10.1021/acsaem.6c03654
+Ghosh, S.; Jadhav, O.; Thapa, R. Padarthkhoj Tools: Platform-Independent Web-Based, Plugin for AI/ML-Assisted Pipeline in Material Discovery. ACS Appl. Energy Mater. 2026. https://doi.org/10.1021/acsaem.6c03654
 
 ```bibtex
 @article{ghosh_padarthkhoj_tools,
   author  = {Ghosh, Sourav and Jadhav, Om and Thapa, Ranjit},
   title   = {Padarthkhoj Tools: Platform-Independent Web-Based, Plugin for {AI/ML}-Assisted Pipeline in Material Discovery},
   journal = {ACS Applied Energy Materials},
-  note    = {in press},
-  doi     = {10.1021/acsaem.6c03654}
+  year    = {2026},
+  month   = {12},
+  issn    = {2574-0962},
+  doi     = {10.1021/acsaem.6c03654},
+  url     = {https://doi.org/10.1021/acsaem.6c03654}
 }
 ```
 

@@ -1,15 +1,22 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { PAPER, paperStatus, citationText, paperBibTeX, paperCardHTML, bindPaperButtons } from '../src/lib/paper.js';
+import { PAPER, paperStatus, citationText, citationHTML, paperBibTeX, paperCardHTML, bindPaperButtons } from '../src/lib/paper.js';
+
+test('published article agrees with the publisher and links the DOI', () => {
+  assert.equal(paperStatus(), 'Published in ACS Applied Energy Materials');
+  assert.match(citationText(), /ACS Appl\. Energy Mater\. 2026\. https:\/\/doi\.org\/10\.1021\/acsaem\.6c03654$/);
+  for (const [key, value] of [['year', '2026'], ['month', '12'], ['issn', '2574-0962'], ['doi', PAPER.doi], ['url', `https://doi.org/${PAPER.doi}`]]) assert.match(paperBibTeX(), new RegExp(`${key}\\s+= \\{${value}\\}`));
+  assert.doesNotMatch(citationText() + paperBibTeX(), /in press|undefined|\{\}/);
+  for (const html of [paperCardHTML(), citationHTML()]) assert.match(html, /<a href="https:\/\/doi\.org\/10\.1021\/acsaem\.6c03654" target="_blank" rel="noopener noreferrer">/);
+});
 
 test('accepted article omits publication numbers and keeps DOI as text', () => {
-  assert.equal(paperStatus(), 'Accepted in ACS Applied Energy Materials');
-  assert.match(citationText(), /, in press\. DOI:/);
-  assert.match(paperBibTeX(), /note\s+= \{in press\}/);
-  assert.doesNotMatch(paperBibTeX(), /year\s+=/);
-  assert.doesNotMatch(paperCardHTML(), /href=/);
-  assert.doesNotMatch(citationText(), /undefined|2026/);
+  const paper = { ...PAPER, online: false, year: '', month: '' };
+  assert.equal(paperStatus(paper), 'Accepted in ACS Applied Energy Materials');
+  assert.match(citationText(paper), /, in press\. DOI: 10/);
+  assert.match(paperBibTeX(paper), /note\s+= \{in press\}/);
+  assert.doesNotMatch(paperCardHTML(paper) + citationHTML(paper), /href=/);
 });
 
 test('published article includes supplied metadata and secure DOI link', () => {
@@ -19,7 +26,7 @@ test('published article includes supplied metadata and secure DOI link', () => {
   const html = paperCardHTML(paper);
   assert.match(html, /href="https:\/\/doi.org\/10.1021\/acsaem.6c03654" target="_blank" rel="noopener noreferrer"/);
   for (const value of ['2027', '10', '2', '100–110']) assert.ok(paperBibTeX(paper).includes(`{${value}}`));
-  const empty = { ...PAPER, online: true };
+  const empty = { ...PAPER, year: '', month: '' };
   assert.doesNotMatch(citationText(empty), /undefined|\(\)|in press/);
   assert.doesNotMatch(paperBibTeX(empty), /\{\}|in press/);
 });
@@ -40,8 +47,8 @@ test('README reproduces the app citation and BibTeX exactly, with matching CFF m
   for (const value of [PAPER.title, PAPER.journal, PAPER.doi]) assert.ok(preferred.includes(`"${value}"`));
   const names = [...preferred.matchAll(/family-names: "([^"]+)"\n\s+given-names: "([^"]+)"/g)].map(([, family, given]) => `${given} ${family}`);
   assert.deepEqual(names, PAPER.authors);
-  assert.match(preferred, /status: in-press/);
-  assert.doesNotMatch(preferred, /year:/);
+  assert.doesNotMatch(preferred, /in-press/);
+  assert.match(preferred, new RegExp(`year: ${PAPER.year}\\n`));
   assert.match(cff, /version: "1.0.0"/);
   assert.match(cff, /date-released: "2026-09-29"/);
 });
