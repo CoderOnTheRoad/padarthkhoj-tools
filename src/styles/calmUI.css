@@ -520,5 +520,6 @@ body[data-group="qe"]     { --grp: var(--grp-qe, var(--accent)); }
 .pk-cite header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .pk-cite h2 { margin: 0; font-size: var(--fs-lg, 1.05rem); }
 .pk-cite [data-close] { width: 28px; height: 28px; border: 0; background: none; color: var(--text-dim); font-size: 1.2rem; cursor: pointer; }
-.pk-cite-text { margin: 12px 0; font-size: var(--fs-sm); line-height: 1.55; user-select: text; }
+.pk-cite-text { margin: 12px 0; font-size: var(--fs-sm); line-height: 1.55; user-select: text; overflow-wrap: anywhere; }
+.pk-cite-text a { color: var(--accent); }
 .pk-cite-note { margin: 0; font-size: var(--fs-xs); color: var(--text-dim); }

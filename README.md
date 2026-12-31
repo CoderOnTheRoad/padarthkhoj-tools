@@ -4,7 +4,7 @@
 
 Padarthkhoj Tools is a browser-based computational materials-science workbench from Padarthkhoj Lab. It combines crystal editing and visualization, a surface and molecule builder (slabs, molecules, clusters and heterostructures), a multi-structure gallery, publication-quality structure images, powder X-ray diffraction simulation, preset and custom reaction-pathway construction, Quantum ESPRESSO input/output workflows, QE and VASP Bader-charge analysis, QE and VASP projected density-of-states analysis, DOS plotting, orbital metrics, vibrational thermochemistry, and free-energy diagrams.
 
-The article about Padarthkhoj Tools is accepted in *ACS Applied Energy Materials* (DOI: 10.1021/acsaem.6c03654). See [Citation](#citation).
+The article about Padarthkhoj Tools is published in *ACS Applied Energy Materials* (2026): [https://doi.org/10.1021/acsaem.6c03654](https://doi.org/10.1021/acsaem.6c03654). See [Citation](#citation).
 
 What has changed since version 1.0.0 is listed in [CHANGELOG.md](./CHANGELOG.md). Both versions can be opened or downloaded: [Downloads](https://coderontheroad.github.io/padarthkhoj-tools/versions/). Step-by-step help for Mac and Windows: [Installation guide](https://coderontheroad.github.io/padarthkhoj-tools/install/).
 
@@ -354,15 +354,18 @@ Uploaded structures and result files are processed locally in the browser. The s
 
 If you use Padarthkhoj Tools in your research, please cite the article, and give the release or commit you used:
 
-> Ghosh, S.; Jadhav, O.; Thapa, R. Padarthkhoj Tools: Platform-Independent Web-Based, Plugin for AI/ML-Assisted Pipeline in Material Discovery. ACS Appl. Energy Mater., in press. DOI: 10.1021/acsaem.6c03654
+> Ghosh, S.; Jadhav, O.; Thapa, R. Padarthkhoj Tools: Platform-Independent Web-Based, Plugin for AI/ML-Assisted Pipeline in Material Discovery. ACS Appl. Energy Mater. 2026. https://doi.org/10.1021/acsaem.6c03654
 
 ```bibtex
 @article{ghosh_padarthkhoj_tools,
   author  = {Ghosh, Sourav and Jadhav, Om and Thapa, Ranjit},
   title   = {Padarthkhoj Tools: Platform-Independent Web-Based, Plugin for {AI/ML}-Assisted Pipeline in Material Discovery},
   journal = {ACS Applied Energy Materials},
-  note    = {in press},
-  doi     = {10.1021/acsaem.6c03654}
+  year    = {2026},
+  month   = {12},
+  issn    = {2574-0962},
+  doi     = {10.1021/acsaem.6c03654},
+  url     = {https://doi.org/10.1021/acsaem.6c03654}
 }
 ```
 
